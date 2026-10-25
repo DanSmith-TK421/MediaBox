@@ -31,17 +31,18 @@ Related docs: [BOM.md](BOM.md) (parts & upgrades) · [MEASUREMENTS.md](MEASUREME
 
 1. Unplug power. Remove the bottom cover, then **disconnect and remove the 51.3 Wh battery first**.
 2. Photograph every connector before unplugging it.
-3. **Remove the LTE / WWAN module (`21506W`):** Unclip its red/blue cellular antenna leads and unscrew the M2 screw. This frees the **M.2 Key-B slot** on the front-right of the motherboard for your internal **M.2 Key-B to USB 3.0 (5V boost) adapter**.
-4. **Salvage the Wi-Fi 6E / Bluetooth antennas (Upgrade #1):**
-   - Instead of cutting the black/grey coaxial cables coming from the Wi-Fi card (`CE UK`), unclip the display assembly and carefully peel the two flat foil antenna tabs out of the screen bezel. Keep them attached to the Wi-Fi card so they can stick directly to the inside wall of the 3D-printed case.
-5. **Salvage the original stereo speakers (Upgrade #4):**
+3. **Remove the LTE / WWAN module (`21506W`):** Unclip its red/blue cellular antenna leads and unscrew the M2 screw. Set the LTE module aside for resale. This frees the **M.2 Key-B slot** on the front-right of the motherboard for your internal **M.2 Key-B to USB 3.0 (5V boost) adapter**.
+4. **Keep the Display Assembly Intact for Resale:**
+   - Unclip the two coaxial antenna leads from the Wi-Fi 6E card (`CE UK`), unplug the eDP display cable from the motherboard, and unbolt the left and right hinge brackets (`HSN-Q27C-4`).
+   - Lift off the **entire top display assembly (lid + 14" LCD + bezel + webcam + hinges + factory antennas) in one untouched piece** so it can be sold as a complete OEM replacement assembly.
+5. **Salvage the original stereo speakers:**
    - Unclip the left and right rectangular speaker modules along the front edge and keep their 4-pin plug connected to the motherboard.
-6. **Refresh the CPU thermal paste (Upgrade #3):**
+6. **Refresh the CPU thermal paste:**
    - Loosen the captive heatsink screws in reverse-number order, lift the fan/heatsink assembly, clean off the factory paste with isopropyl alcohol, and apply **Honeywell PTM7950** or **Arctic MX-6** before re-securing the heatsink.
-7. Remove the motherboard and left I/O daughterboard (`DAX85AP18C0`, keeping its flat ribbon cable attached).
-8. **Bench test:** Place the board on a non-conductive surface with no battery and no LCD panel, plug in HDMI and 65W USB-C power, and verify it boots to the TV and detects your 2.5" 4 TB HDD via the **M.2 Key-B to USB 3.0 (5V boost) adapter**.
+7. Remove the motherboard and left I/O daughterboard (`DAX85AP18C0`, keeping its flat ribbon cable attached). Keep the **palmrest / keyboard / trackpad / bottom cover** and **RH03XL battery** intact for resale.
+8. **Bench test:** Snap your new **MHF4 internal Wi-Fi 6E antennas** onto the Wi-Fi card, place the board on a non-conductive surface with no battery and no LCD panel, plug in HDMI and 65W USB-C power, and verify it boots to the TV and detects your 2.5" 4 TB HDD via the **M.2 Key-B to USB 3.0 (5V boost) adapter**.
 
-✅ **Checkpoint 1:** Fresh thermal paste applied; Wi-Fi antennas and speakers salvaged; board boots on the TV without battery/screen and reads the 4 TB HDD via the WWAN USB 3.0 adapter.
+✅ **Checkpoint 1:** Screen assembly, battery, LTE module, and palmrest set aside intact for resale; fresh thermal paste applied; board boots on the TV and reads the 4 TB HDD via the WWAN USB 3.0 adapter.
 
 ---
 
@@ -71,9 +72,9 @@ Related docs: [BOM.md](BOM.md) (parts & upgrades) · [MEASUREMENTS.md](MEASUREME
 1. Mount the **12 mm momentary power button** in the front wall aperture and connect its two leads to the motherboard's power switch header/pads.
 2. Secure the **mainboard**, **left daughterboard**, and **blower fan** onto their M2 standoffs.
 3. Plug the **M.2 Key-B to USB 3.0 (5V boost) adapter** into the front-right WWAN slot and secure with an M2 screw.
-4. Snap the **original left and right stereo speakers** into their printed front-corner cradles (`spk_left_box` and `spk_right_box`), and stick the two **foil Wi-Fi/BT antennas** along the inside of the plastic front wall (away from metal shielding).
+4. Snap the **original left and right stereo speakers** into their printed front-corner cradles (`spk_left_box` and `spk_right_box`), and stick the two **new adhesive MHF4 internal Wi-Fi 6E / Bluetooth antennas** along the inside of the plastic front wall (away from metal shielding).
 5. Place the **2.5" 15 mm 4 TB HDD** onto 2 mm silicone pads in the front-left drive bay (connector facing right toward the center bay) and secure with 4× M3 screws through the slotted side rails.
-6. Plug the **SATA-to-USB 3.0 bridge** onto the right end of the 4 TB HDD and route its short USB 3.0 cable across the center zip-tie anchors directly into the internal **WWAN-to-USB 3.0 adapter** (or via a mini internal USB hub if also hiding your **2.4 GHz air-mouse receiver** inside the case).
+6. Plug the **SATA-to-USB 3.0 bridge** onto the right end of the 4 TB HDD and route its short USB 3.0 cable across the center zip-tie anchors **directly into the internal WWAN-to-USB 3.0 adapter** for maximum unshared 5 Gbps UASP bandwidth. Plug your **2.4 GHz air-mouse receiver** into one of the exterior USB-A ports.
 7. Secure all cables to the floor anchors with mini zip-ties so nothing can touch the blower fan intake.
 
 ✅ **Checkpoint 4:** 100% internal wiring with zero external cable loops; RJ-45 and all USB/HDMI ports align with the side wall cutouts.

@@ -13,8 +13,14 @@ Status key: **Have** = already owned · **Buy** = needs sourcing · **Free (Reus
 | **2.5" 4 TB HDD (15 mm)** | 1 | Have | Primary media storage (SFF-8201 SATA) |
 | **2.5" SATA SSD (7 mm)** | 1 | Have | Spare / optional secondary OS drive (can sit in the middle front bay if desired) |
 | **CR2032 RTC Battery** | 1 | Free (Reuse) | Keep connected to motherboard |
-| **Wi-Fi 6E / Bluetooth Foil Antennas** | 2 | Free (Reuse) | Carefully peel the two adhesive foil antennas from the top of the laptop screen bezel (do not cut the coaxial leads!) and stick them to the inside front wall of the 3D-printed case |
 | **Original Stereo Speakers** | 2 | Free (Reuse) | Snap into the printed front-left and front-right speaker cradles inside the base |
+
+> [!TIP]
+> **Parts to Keep Intact for Resale (~£80–£120 total value on eBay):**
+> - **Complete Top Screen Assembly** (14" FHD LCD + lid + hinges + bezel + factory antennas — do **not** open the bezel; just unclip the antenna leads from the motherboard cards and unbolt the hinges)
+> - **Original HP RH03XL 51.3 Wh Battery** (`M64307-2C1` / `TPN-DB0L`)
+> - **Palmrest + Keyboard + Trackpad + Bottom Cover** (`HSN-Q27C`)
+> - **LTE / WWAN M.2 Card** (`21506W`)
 
 ---
 
@@ -22,9 +28,10 @@ Status key: **Have** = already owned · **Buy** = needs sourcing · **Free (Reus
 
 | Part | Qty | Status | Spec / notes | Search terms |
 | :--- | :--- | :--- | :--- | :--- |
-| **WWAN (M.2 Key-B) to USB 3.0 Female Adapter (with 5V Boost)** | 1 | Buy | Plugs into the vacated LTE (`21506W`) M.2 Key-B slot on the front-right of the motherboard and provides an internal USB 3.0 Type-A female port with 3.3V→5V boost power. | `"ADT-Link R54SF"`, `"M.2 Key B to USB 3.0 female adapter 5V boost"`, `"NGFF B-Key Male to USB 3.0 Female laptop WWAN"` |
-| **SATA-to-USB 3.0 Bridge Adapter** | 1 | Buy | Compact plug-on board or short 15–20 cm cable with UASP (ASMedia ASM1153E or JMicron JMS578). Plugs directly into the internal WWAN-to-USB 3.0 port (or via a mini internal USB hub). | `"SATA to USB 3.0 adapter UASP 2.5 short cable"` |
-| **2.4 GHz USB Air-Mouse / Google-TV Style Remote** | 1 | Buy | Gives you a sofa D-pad for TiviMate/Android TV, gyro pointer for Windows, and works in the rEFInd boot menu before any OS loads. Its tiny USB receiver can plug into an internal mini USB hub or exterior port. | `"G20S Pro BT air mouse remote"`, `"WeChip W1 2.4GHz air mouse"` |
+| **WWAN (M.2 Key-B) to USB 3.0 Female Adapter (with 5V Boost)** | 1 | Buy | Plugs into the vacated LTE (`21506W`) M.2 Key-B slot on the front-right of the motherboard and provides a dedicated 5 Gbps internal USB 3.0 Type-A female port with 3.3V→5V boost power. | `"ADT-Link R54SF"`, `"M.2 Key B to USB 3.0 female adapter 5V boost"`, `"NGFF B-Key Male to USB 3.0 Female laptop WWAN"` |
+| **SATA-to-USB 3.0 Bridge Adapter** | 1 | Buy | Compact plug-on board or short 15–20 cm cable with UASP (ASMedia ASM1153E or JMicron JMS578). Plugs directly into the internal WWAN-to-USB 3.0 port for maximum unshared HDD bandwidth. | `"SATA to USB 3.0 adapter UASP 2.5 short cable"` |
+| **Internal Wi-Fi 6E / Bluetooth Antennas (IPEX MHF4)** | 1 pair | Buy | Pair of self-adhesive internal PCB/foil antennas with **MHF4 (IPEX Gen 4)** micro-coax snap connectors (~20–30 cm leads) for the M.2 2230 Wi-Fi 6E card. Keeps your original laptop screen assembly 100% intact for resale. | `"MHF4 internal wifi 6E antenna pair adhesive"`, `"IPEX4 M.2 NGFF wifi bluetooth internal antenna"` |
+| **2.4 GHz USB Air-Mouse / Google-TV Style Remote** | 1 | Buy | Gives you a sofa D-pad for TiviMate/Android TV, gyro pointer for Windows, and works in the rEFInd boot menu before any OS loads. Plugs into one of the external USB-A ports. | `"G20S Pro BT air mouse remote"`, `"WeChip W1 2.4GHz air mouse"` |
 | **Thermal Interface Material** | 1 | Buy | Fresh thermal compound or phase-change pad applied to the Ryzen APU while the board is out to drop temps 5–10 °C and keep the fan silent behind the TV. | `"Honeywell PTM7950 pad"` or `"Arctic MX-6 2g"` |
 | **12 mm Momentary Push Button** | 1 | Buy | Normally-open momentary metal push button, M12 thread, flush head. Optional LED ring (5V/3.3V). | `"12mm momentary push button switch metal flat"` |
 | **Silicone Hookup Wire** | ~30 cm | Have/Buy | 26–28 AWG flexible silicone wire for power switch solder connections | `"28 AWG silicone wire"` |

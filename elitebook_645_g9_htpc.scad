@@ -1,753 +1,396 @@
 // ===========================================================================
-// HP EliteBook 645 G9 Headless TV PC Enclosure (Parametric CAD v2)
-// Target Material: PETG / ASA / ABS | Layer Height: 0.20mm | Walls: 4
+// HP EliteBook 645 G9 Headless TV PC Enclosure - v3 (photo-based layout)
+// Target Material: PETG / ASA | Layer Height: 0.20mm | Walls: 4
+// ===========================================================================
+//
+// COORDINATE SYSTEM ("laptop frame", used for every hardware position below):
+//   Looking at the UNDERSIDE of the laptop (bottom cover removed) with the
+//   HINGE AT THE BOTTOM - i.e. exactly the view in Reference Pics photo
+//   PXL_20261025_100633829.jpg.
+//   X = mm from the laptop's LEFT outer edge  (daughterboard / RJ-45 side)
+//   Y = mm from the HINGE (rear) outer edge   (battery side is high Y)
+//   The enclosure keeps this orientation: the side you see in the photos faces
+//   the lid, so the fan draws air in through the lid grille as it did through
+//   the bottom cover.
+//
+// ALL HARDWARE POSITIONS ARE PHOTO ESTIMATES (+/-5 mm). Verify with the test
+// plates and calipers before printing the base. See docs/MEASUREMENTS.md.
 // ===========================================================================
 
-$fn = 64;
+$fn = 48;
 
 /* [Render Selection] */
-// Select "base", "lid", or "test_plate" to export STLs, or "assembly" / "open_view" / "internals" to inspect
-render_part = "assembly"; // ["assembly", "open_view", "internals", "base", "lid", "test_plate"]
-show_internals = true;    // Show 3D mockup of EliteBook 645 G9 motherboard, cooler, RAM, SSD & I/O board
+render_part    = "assembly"; // ["assembly", "open_view", "internals", "base", "lid", "test_plate_main", "test_plate_left"]
+show_internals = true;       // Show the hardware mockup in assembly/open_view
+keep_wwan      = true;       // WWAN (mobile data) card fitted? Not needed for a TV PC - can be removed
 
-/* [Enclosure Dimensions (mm)] */
-// Sized for EliteBook 645 G9 Mainboard + Left I/O Daughterboard + Blower Fan
-inner_length = 265.0; // X-axis (Left-to-Right width of boards)
-inner_width  = 155.0; // Y-axis (Front-to-Back depth of boards)
-inner_height = 24.0;  // Z-axis internal clearance
-wall_thick   = 3.2;   // Rigid perimeter walls
-floor_thick  = 3.6;   // Heavy baseplate for VESA load bearing
-corner_rad   = 6.0;   // Exterior fillet radius
+/* [Enclosure] */
+lap_origin   = [2.0, 2.0];  // Laptop-frame point that maps to the inner cavity's corner
+inner_length = 318.0;       // X: laptop X 2..320
+inner_width  = 214.0;       // Y: laptop Y 2..216 (slightly deeper than the laptop, for the 70 mm drive)
+inner_height = 20.0;        // Set by the 15 mm drive on 2 mm pads (+3 mm clearance)
+wall_thick   = 3.0;
+port_wall_t  = 1.4;         // Wall thinned to this around port cutouts so plugs seat fully
+floor_thick  = 3.0;
+lid_thick    = 2.5;
+corner_rad   = 5.0;
 
-/* [Standoffs & Heat-Set Inserts (mm)] */
-mb_standoff_h   = 5.0; // Clears bottom-mounted SMD components & solder joints
-mb_standoff_od  = 7.0; // Outer diameter of PCB standoff pillar
-m25_insert_id   = 3.4; // Hole for M2.5 heat-set insert (3.5mm OD brass)
-m3_insert_id    = 4.3; // Hole for M3 lid corner heat-set insert (4.5mm OD brass)
-m3_clearance_id = 3.4; // Lid through-hole for M3 screw
+/* [Board mounting] */
+standoff_h   = 4.0;   // Gap under the board (keyboard side faces the floor) - MEASURE components on that side
+pcb_th       = 1.2;   // Laptop boards are typically 1.0-1.2 mm
+pcb_top      = standoff_h + pcb_th;  // Height of board top surface above the inner floor
+standoff_od  = 6.0;
+m2_insert_id = 3.2;   // Hole for M2 heat-set insert (check your insert supplier's recommended hole)
+m3_insert_id = 4.0;   // Hole for M3 heat-set insert (check supplier)
+m3_clear     = 3.4;
 
-/* [Power Button, DC-In Cradle, CMOS Holder & Fan Shroud] */
-pwr_btn_x       = 78.0;  // X position of 12mm panel-mount power button on Front Wall (Y=0)
-pwr_btn_d       = 12.2;  // Clearance bore for standard M12 momentary pushbutton switch
-led_pipe_d      = 2.2;   // Bore for 1.75mm clear filament light-pipe
-cmos_center     = [58.0, 32.0]; // CR2032 coin-cell battery holder center (X, Y)
-cmos_id         = 20.8;  // Inner diameter for heat-shrunk CR2032 battery (20mm nominal)
-fan_shroud_h    = 8.5;   // Lid anti-recirculation shroud drop height (seals to blower fan)
-
-// Internal Zip-Tie Anchor Coordinates [X, Y, Rotation_Deg]
-ziptie_anchors = [
-    [ 80.0,  22.0,  0], // Front-left: Power button & CMOS battery leads
-    [ 46.0,  88.0, 90], // Mid-left: Main Wi-Fi coax lead (keeps clear of fan rotor)
-    [ 92.0,  78.0, 90], // Fan-right: Keyboard ZIF power switch harness
-    [218.0, 136.0,  0]  // Top-right: DC-in barrel jack braided harness
+// Main board outline (laptop frame) - photo estimate
+main_board_outline = [
+    [119, 148], [318, 148], [318, 28], [140, 28], [140, 42], [119, 62]
 ];
 
-/* [Motherboard & Daughterboard Mounting Coordinates (X, Y from Inside Bottom-Left)] */
-// NOTE: Verify against your specific G9 PCB revision via the flatbed scanner trick!
-// Right-justified Mainboard + Fan holes, Left-justified I/O Board holes
-board_standoffs = [
-    // Main System Board (Right & Center span)
-    [252.0,  18.0], // Bottom-Right (Near USB-A ports)
-    [252.0, 132.0], // Top-Right (Near DC-in / USB-C / HDMI)
-    [185.0,  15.0], // Bottom-Center (Near SODIMM RAM edge)
-    [178.0, 138.0], // Top-Center (Near Heatsink / CPU VRM)
-    [105.0,  22.0], // Bottom-Left of Main PCB (Near M.2 2280 SSD)
-    [110.0, 125.0], // Top-Left of Main PCB (Near Fan connector)
-
-    // Cooling Fan Housing Mounts
-    [ 72.0, 135.0], // Fan Top Mounting Tab
-    [ 68.0,  88.0], // Fan Bottom Mounting Tab
-
-    // Left I/O Daughterboard (RJ45 LAN + USB-A)
-    [ 14.0,  35.0], // I/O Board Bottom Mount
-    [ 14.0,  95.0]  // I/O Board Top Mount
+// Main board screw holes (copper-ringed holes visible in photos; HP uses M2 x 2.5 screws)
+main_board_holes = [
+    [121, 141],  // Front-left, next to the SSD connector
+    [206, 143],  // Front-middle, next to the battery connector
+    [276, 145],  // Front-right, near the WWAN slot
+    [153,  39],  // Rear-left, at the end of the VRM strip
+    [305,  32]   // Rear-right, near the Wi-Fi card / hinge  (least certain)
 ];
 
-/* [Port Cutout Definitions along Walls] */
-// Right Wall (X = inner_length): [Y_start, Z_offset_from_PCB, Width_Y, Height_Z]
-// Origin Y=0 is Front-Right, Y=inner_width is Rear-Right
-right_wall_ports = [
-    [ 22.0, -1.0, 15.0,  8.0], // USB-A 3.2 Gen 1 (Port 1)
-    [ 42.0, -1.0, 15.0,  8.0], // USB-A 3.2 Gen 1 (Powered Port 2)
-    [ 64.0, -1.0, 18.0,  8.5], // HDMI 2.1 Port
-    [ 88.0,  0.0, 11.0,  5.5], // SuperSpeed USB-C (10Gbps + PD + DP 1.4)
-    [106.0,  0.5,  8.0,  7.0], // 3.5mm Audio Combo Jack
-    [126.0,  0.0, 10.0,  9.0]  // 4.5mm HP Barrel DC-In Jack
+// Left I/O daughterboard (RJ-45 + USB-A + LAN magnetics), PCB X 7..33, Y 22..130
+daughter_outline = [[7, 22], [33, 22], [33, 130], [7, 130]];
+daughter_holes   = [[10.5, 124], [14.5, 50], [17, 26]];
+
+// Thermal module (fan + heatsink + 2 heat pipes - one rigid assembly screwed over the CPU)
+fan_center     = [80.6, 67.0];  // Impeller centre
+fan_intake_r   = 24.0;          // Radius of the fan's intake opening (impeller ~49 mm)
+fan_housing    = [[35, 30], [132, 113]];  // Bounding box of the fan housing
+fan_top_z      = 12.0;          // Top of the fan housing above the inner floor (MEASURE)
+fan_holes      = [[38, 108], [128, 110], [100, 33]];  // Fan/heatsink fixing points to chassis - GUESSES
+fin_stack      = [[48, 12], [136, 30]];   // Heatsink fins along the hinge, exhausting rearward (-Y)
+cpu_plate      = [[183, 50], [248, 84]];  // CPU cold plate / 4-screw frame
+
+// Other components (bounding boxes, laptop frame)
+ram_shield     = [[141, 87], [297, 138]];  // 2x DDR4 SODIMM under black shield
+ssd_box        = [[31, 118], [119, 138]];  // M.2 2280 NVMe, connector at right end (X~119)
+ssd_screw      = [33, 128];                // SSD far-end screw (goes into a chassis post, not the board)
+ssd_post_h     = pcb_top + 1.5;            // Post height for the SSD end screw - MEASURE
+wlan_box       = [[284, 46], [308, 72]];   // M.2 2230 Wi-Fi card
+wwan_box       = [[284, 149], [318, 190]]; // M.2 WWAN module (optional)
+wwan_screw     = [301, 188];
+ribbon_box     = [[33, 100], [121, 118]];  // Daughterboard FFC ribbon (runs under the SSD)
+
+/* [Ports] - [Y_centre, width, height, Z_centre above board top] */
+// Right wall, from hinge forward: USB-C, USB-A, USB-A, HDMI (from photos)
+right_ports = [
+    [ 45.5, 10.0,  4.6, 1.5],  // USB-C 10 Gbps (USB PD power input + DP 1.4)
+    [ 58.5, 14.6,  7.2, 2.0],  // USB-A 5 Gbps
+    [ 78.5, 14.6,  7.2, 2.0],  // USB-A 5 Gbps
+    [ 99.5, 16.2,  7.0, 2.0]   // HDMI 2.0
 ];
-
-// Left Wall (X = 0): RJ-45 Gigabit LAN + USB-A Daughterboard
-left_wall_ports = [
-    [ 42.0, -2.0, 18.0, 15.0], // RJ-45 Gigabit Ethernet (extra Z depth for drop-jaw)
-    [ 68.0, -1.0, 15.0,  8.0]  // Left USB-A 3.2 Gen 1
+// Left wall: RJ-45 (rear, drop-jaw) and USB-A on the daughterboard
+left_ports = [
+    [ 38.5, 17.0, 14.0, 1.8],  // RJ-45 Gigabit Ethernet
+    [ 64.0, 14.6,  7.2, 2.0]   // USB-A 5 Gbps
 ];
+// 3.5 mm audio jack: location not identified in the photos (possibly right side, ~Y 116)
+include_audio_cutout = false;
+audio_port = [116.0, 6.5, 6.5, 2.0];
 
-// Rear Wall (Y = inner_width): Heatsink Fin Exhaust Cutout
-exhaust_x_start = 115.0;
-exhaust_width   = 65.0;
-exhaust_height  = 14.0;
+/* [2.5" drive in the old battery bay] */
+drive_x0       = 24.0;    // Drive body start (connector end, facing left)
+drive_y0       = 143.0;
+drive_len      = 100.0;   // SFF-8201
+drive_wid      = 69.85;
+drive_thick    = 15.0;    // Your 4 TB drive (7 mm SSD also fits)
+drive_pad_h    = 2.0;     // Silicone anti-vibration pads under the drive
+drive_hole_dx  = [11.7, 88.3]; // Slot centres for side screws (slots cover 14.0/90.6 from either end)
+drive_cable_y  = 150.0;   // Left-wall slot for the USB cable to exit and loop to the left USB-A port
 
-// Fan Center for Lid Intake Grille (X, Y)
-fan_center = [85.0, 112.0];
-fan_radius = 28.0;
+/* [Power button & vents] */
+pwr_btn_x      = 200.0;   // On the FRONT wall (battery side), behind it is empty battery bay
+pwr_btn_z      = 10.0;
+pwr_btn_d      = 12.2;
+led_pipe_d     = 2.2;
+exhaust_x      = [46.0, 138.0];  // Rear-wall exhaust louvre, aligned with the fin stack
+exhaust_z      = [4.0, 17.0];
+cpu_grille     = [[215, 95], 32.0];  // Lid grille over CPU/RAM: [centre, radius]
+drive_grille   = [[74, 178], 26.0];  // Lid grille over the drive
+
+/* [VESA] */
+vesa_spacing   = 100;     // Ears sit at +/- vesa_spacing/2 in X. Pair with 2 flat bars (see BOM)
+
+// Zip-tie anchors [X, Y, rotation] (laptop frame)
+ziptie_anchors = [[45, 140, 0], [140, 152, 0], [280, 140, 90]];
 
 // ===========================================================================
-// MODULES
+// HELPERS
 // ===========================================================================
+
+// Place children at a laptop-frame XY position, Z above the inner floor
+module at(p, z = 0) {
+    translate([wall_thick + p[0] - lap_origin[0], wall_thick + p[1] - lap_origin[1], floor_thick + z])
+        children();
+}
+
+module box_at(b, z0, h) {
+    at(b[0], z0) cube([b[1][0] - b[0][0], b[1][1] - b[0][1], h]);
+}
 
 module rounded_box(l, w, h, r) {
     rad = max(0.1, r);
-    hull() {
-        for (x = [rad, l - rad]) {
-            for (y = [rad, w - rad]) {
-                translate([x, y, 0])
-                    cylinder(r = rad, h = h);
-            }
-        }
-    }
-}
-
-module vesa_flange_tabs(total_l, total_w, thick) {
-    // Integrated VESA 100x100mm and 75x75mm mounting ears + through-holes
-    center_x = total_l / 2;
-    center_y = total_w / 2;
-
-    // External mounting ears along Top/Bottom edges for VESA or Wall Screw access
-    for (dx = [-50, 50]) {
-        for (dy = [-1, 1]) {
-            ear_y = (dy < 0) ? -10 : total_w + 10;
-            hull() {
-                translate([center_x + dx, ear_y, 0])
-                    cylinder(d = 18, h = thick);
-                translate([center_x + dx, (dy < 0) ? 4 : total_w - 4, 0])
-                    cylinder(d = 22, h = thick);
-            }
-        }
-    }
-}
-
-module vesa_holes(total_l, total_w, thick) {
-    center_x = total_l / 2;
-    center_y = total_w / 2;
-
-    // Internal VESA 75x75 and 100x100 M4 clearance holes with countersinks
-    for (span = [75, 100]) {
-        for (dx = [-span/2, span/2]) {
-            for (dy = [-span/2, span/2]) {
-                translate([center_x + dx, center_y + dy, -0.5]) {
-                    cylinder(d = 4.5, h = thick + 5);
-                    translate([0, 0, thick - 1.5])
-                        cylinder(d1 = 4.5, d2 = 8.5, h = 2.1); // Countersink
-                }
-            }
-        }
-    }
-
-    // External Flange Mounting Holes (100mm X spacing, outside Y perimeter)
-    for (dx = [-50, 50]) {
-        for (ear_y = [-10, total_w + 10]) {
-            translate([center_x + dx, ear_y, -0.5])
-                cylinder(d = 4.8, h = thick + 2);
-        }
-    }
+    hull() for (x = [rad, l - rad], y = [rad, w - rad])
+        translate([x, y, 0]) cylinder(r = rad, h = h);
 }
 
 module hex_grille(radius, hex_d, spacing, h) {
     step_x = (hex_d + spacing) * cos(30);
     step_y = (hex_d + spacing);
-    intersection() {
-        cylinder(r = radius, h = h);
-        union() {
-            for (x = [-radius : step_x : radius]) {
-                for (y = [-radius : step_y : radius]) {
-                    offset_y = (round(x / step_x) % 2 == 0) ? 0 : step_y / 2;
-                    translate([x, y + offset_y, -0.5])
-                        cylinder(d = hex_d, h = h + 1, $fn = 6);
-                }
-            }
+    max_r = radius - hex_d / 2;
+    for (x = [-radius : step_x : radius], y = [-radius : step_y : radius]) {
+        off = (round(x / step_x) % 2 == 0) ? 0 : step_y / 2;
+        if (norm([x, y + off]) <= max_r) {
+            translate([x, y + off, -0.5]) cylinder(d = hex_d, h = h + 1, $fn = 6);
         }
     }
 }
 
-// Captive U-Shaped Cradle for the Corded 4.5mm HP DC-In Barrel Jack
-// Prevents the corded jack from sliding inward when plugging in the AC adapter
-module dc_jack_cradle() {
-    jack_y = 126.0;
-    jack_w = 10.0;
-    cradle_depth = 15.5;
-    wall_w = 2.2;
-    cradle_h = mb_standoff_h + 7.5;
-
-    translate([wall_thick + inner_length - cradle_depth, wall_thick + jack_y - wall_w, floor_thick - 0.1]) {
-        difference() {
-            // Solid block from floor up to top of DC-in jack
-            cube([cradle_depth + 0.1, jack_w + 2 * wall_w, cradle_h + 0.1]);
-
-            // Upper pocket for the DC-in jack body (above Z = mb_standoff_h)
-            translate([2.4, wall_w, mb_standoff_h + 0.1])
-                cube([cradle_depth, jack_w, 10.0]);
-
-            // Rear wire exit slot through the thrust-stop back wall (for 4-wire harness)
-            translate([-0.5, wall_w + 2.2, mb_standoff_h + 1.0])
-                cube([4.0, jack_w - 4.4, 9.0]);
-        }
-    }
-}
-
-// Snap-in C-Clip Holder for CR2032 RTC (CMOS) Battery
-module cmos_battery_holder() {
-    holder_h = 4.2;
-    wall_w   = 1.8;
-    translate([wall_thick + cmos_center[0], wall_thick + cmos_center[1], floor_thick - 0.1]) {
-        difference() {
-            cylinder(d = cmos_id + 2 * wall_w, h = holder_h + 0.1);
-            translate([0, 0, -0.5])
-                cylinder(d = cmos_id, h = holder_h + 1.5);
-            // Front thumb-notch & wire exit opening
-            translate([0, -5.0, -0.5])
-                cube([cmos_id, 10.0, holder_h + 1.5]);
-        }
-    }
-}
-
-// Low-Profile Slotted Zip-Tie Anchor Bridge (Accepts 2.5mm x 1.0mm micro zip-ties)
 module ziptie_anchor() {
-    bridge_l = 9.0;
-    bridge_w = 5.4;
-    bridge_h = 3.2;
-    slot_w   = 3.8;
-    slot_h   = 1.6;
     difference() {
-        translate([-bridge_l/2, -bridge_w/2, 0])
-            cube([bridge_l, bridge_w, bridge_h + 0.1]);
-        // Tunnel for zip-tie strap
-        translate([-slot_w/2, -bridge_w/2 - 0.5, 0.8])
-            cube([slot_w, bridge_w + 1.0, slot_h]);
+        translate([-4.5, -2.7, 0]) cube([9, 5.4, 3.3]);
+        translate([-1.9, -3.2, 0.8]) cube([3.8, 6.4, 1.6]);
+    }
+}
+
+module m2_standoff(h) {
+    difference() {
+        union() {
+            cylinder(d = standoff_od, h = h);
+            cylinder(d1 = standoff_od + 3, d2 = standoff_od, h = 1.5);
+        }
+        translate([0, 0, 0.6]) cylinder(d = m2_insert_id, h = h);
     }
 }
 
 // ===========================================================================
-// INTERNAL HARDWARE MOCKUP (HP EliteBook 645 G9 Internals)
+// ENCLOSURE BASE
 // ===========================================================================
-module internal_hardware_mockup(include_lid_antennas = false, lid_z_offset = 0) {
-    pcb_z  = floor_thick + mb_standoff_h;
-    pcb_th = 1.6;
+total_l = inner_length + 2 * wall_thick;
+total_w = inner_width  + 2 * wall_thick;
+total_h = floor_thick + inner_height;
 
-    translate([wall_thick, wall_thick, pcb_z]) {
+function cy(y) = wall_thick + y - lap_origin[1];   // laptop Y -> enclosure Y
+function cx(x) = wall_thick + x - lap_origin[0];   // laptop X -> enclosure X
 
-        // -------------------------------------------------------------------
-        // 1. MAIN SYSTEM BOARD PCB (HP Blue/Teal Solder Mask)
-        // -------------------------------------------------------------------
-        color("#0f4c81")
+module port_cut(side, p) {
+    // side: 1 = right wall, 0 = left wall. p = [y_centre, w, h, z_centre_above_board]
+    y0 = cy(p[0]) - p[1] / 2;
+    z0 = floor_thick + pcb_top + p[3] - p[2] / 2;
+    xo = (side == 1) ? total_l - wall_thick - 1 : -1;
+    // Through-cut
+    translate([xo, y0, z0]) cube([wall_thick + 2, p[1], p[2]]);
+    // Thin the wall around the port from the outside
+    xp = (side == 1) ? total_l - (wall_thick - port_wall_t) : -1;
+    translate([xp, y0 - 3, z0 - 3]) cube([wall_thick - port_wall_t + 1, p[1] + 6, p[2] + 6]);
+}
+
+module vesa_ears() {
+    for (dx = [-vesa_spacing / 2, vesa_spacing / 2], side = [0, 1]) {
+        ear_y = side == 0 ? -10 : total_w + 10;
+        edge  = side == 0 ? 4 : total_w - 4;
         difference() {
-            // Main board outline with cutout around the radial fan bay
-            linear_extrude(height = pcb_th)
-                polygon(points = [
-                    [ 98.0,  10.0],
-                    [263.0,  10.0],
-                    [263.0, 144.0],
-                    [115.0, 144.0],
-                    [102.0, 132.0],
-                    [116.0, 118.0],
-                    [116.0,  86.0],
-                    [ 98.0,  72.0]
-                ]);
-
-            // Mounting screw holes at the 6 mainboard standoffs
-            for (i = [0:5]) {
-                translate([board_standoffs[i][0], board_standoffs[i][1], -0.5])
-                    cylinder(d = 3.0, h = pcb_th + 1.0);
-            }
-        }
-
-        // Gold grounding rings & M2.5 pan-head screws on all 10 standoffs
-        for (pt = board_standoffs) {
-            color("#d4af37")
-            translate([pt[0], pt[1], pcb_th])
-                difference() {
-                    cylinder(d = 5.6, h = 0.15);
-                    translate([0, 0, -0.1]) cylinder(d = 2.8, h = 0.4);
-                }
-            color("#b0b5b9")
-            translate([pt[0], pt[1], pcb_th + 0.1])
-                cylinder(d = 4.6, h = 1.5);
-        }
-
-        // -------------------------------------------------------------------
-        // 2. RIGHT-EDGE I/O PORTS & DC-IN HARNESS
-        // -------------------------------------------------------------------
-        // 2x USB-A 3.2 Gen 1 Ports
-        for (py = [22.0, 42.0]) {
-            color("#c0c5ce")
-            translate([250.0, py + 0.5, -0.5])
-                cube([15.5, 14.0, 7.0]);
-            color("#1d1f21")
-            translate([258.0, py + 2.0, 2.5])
-                cube([7.6, 11.0, 2.2]);
-        }
-
-        // HDMI 2.1 Port
-        color("#c0c5ce")
-        translate([252.0, 64.5, -0.5])
-            cube([13.5, 16.5, 7.0]);
-
-        // SuperSpeed USB-C Port (10Gbps + PD + DP 1.4)
-        color("#d0d5dd")
-        translate([255.0, 88.8, 0.5])
-            cube([10.5, 9.4, 3.8]);
-
-        // 3.5mm Audio Combo Jack
-        color("#22252a")
-        translate([252.0, 106.8, 1.0])
-            cube([13.0, 6.4, 5.5]);
-
-        // 4.5mm HP Barrel DC-In Jack (Seated inside Captive Cradle) & Braided Cable
-        color("#1b1d20")
-        translate([252.2, 126.4, 0.2])
-            cube([13.2, 9.2, 7.2]);
-        color("#e5e7eb")
-        translate([232.0, 134.0, pcb_th])
-            cube([7.0, 5.0, 3.2]); // 4-pin DC-in board header
-        color("#2b2e33")
-        hull() {
-            translate([249.0, 131.0, 3.5]) sphere(d = 3.0);
-            translate([235.5, 136.5, 3.2]) sphere(d = 3.0);
-        }
-
-        // -------------------------------------------------------------------
-        // 3. AMD RYZEN 5000U APU, COPPER HEAT PIPE, FIN STACK & BLOWER FAN
-        // -------------------------------------------------------------------
-        // CPU Coldplate & Retention Frame
-        color("#2c3038")
-        translate([142.0, 94.0, pcb_th])
-            cube([32.0, 28.0, 2.2]);
-
-        // Rear Heatsink Fin Array (Aligned with Rear Exhaust Window X=115..180)
-        color("#b87333")
-        translate([exhaust_x_start + 1.0, 141.0, 0.0])
-            cube([exhaust_width - 2.0, 13.5, 1.2]); // Lower copper baseplate
-        color("#9ca3af")
-        for (fx = [exhaust_x_start + 2.0 : 2.2 : exhaust_x_start + exhaust_width - 2.0]) {
-            translate([fx, 141.0, 1.2])
-                cube([0.7, 13.5, 11.5]); // Individual cooling fins
-        }
-        color("#b87333")
-        translate([exhaust_x_start + 1.0, 141.0, 12.7])
-            cube([exhaust_width - 2.0, 13.5, 1.0]); // Upper copper shroud
-
-        // Dual Flattened Copper Heat Pipes (CPU -> Fin Stack -> Blower Exhaust)
-        color("#c87533") {
             hull() {
-                translate([150.0, 102.0, pcb_th + 2.2]) cylinder(d = 8.0, h = 2.6);
-                translate([150.0, 143.0, 10.5]) cylinder(d = 8.0, h = 2.6);
+                translate([total_l / 2 + dx, ear_y, 0]) cylinder(d = 18, h = floor_thick + 1.5);
+                translate([total_l / 2 + dx, edge,  0]) cylinder(d = 22, h = floor_thick + 1.5);
             }
-            hull() {
-                translate([150.0, 143.0, 10.5]) cylinder(d = 8.0, h = 2.6);
-                translate([118.0, 143.0, 10.5]) cylinder(d = 8.0, h = 2.6);
-            }
-            hull() {
-                translate([162.0, 102.0, pcb_th + 2.2]) cylinder(d = 7.0, h = 2.6);
-                translate([172.0, 143.0, 10.5]) cylinder(d = 7.0, h = 2.6);
-            }
-        }
-
-        // Radial Blower Fan Housing (Centered at fan_center = [85, 112], R = 28)
-        color("#25282c") {
-            difference() {
-                union() {
-                    // Main spiral scroll casing
-                    translate([fan_center[0], fan_center[1], 0])
-                        cylinder(r = fan_radius, h = 9.5);
-                    // Exhaust throat feeding into the rear fin stack
-                    hull() {
-                        translate([fan_center[0], fan_center[1] + 10.0, 0])
-                            cylinder(r = 18.0, h = 9.5);
-                        translate([115.0, 136.0, 0])
-                            cube([8.0, 18.0, 9.5]);
-                    }
-                    // Mounting tabs to standoffs [72, 135] and [68, 88]
-                    for (fpt = [[72.0, 135.0], [68.0, 88.0]]) {
-                        hull() {
-                            translate([fpt[0], fpt[1], 0]) cylinder(d = 8.5, h = pcb_th);
-                            translate([fan_center[0], fan_center[1], 0]) cylinder(d = 12.0, h = pcb_th);
-                        }
-                    }
-                }
-                // Open rotor intake cavity
-                translate([fan_center[0], fan_center[1], 1.2])
-                    cylinder(r = fan_radius - 3.2, h = 9.0);
-                // Standoff screw holes
-                for (fpt = [[72.0, 135.0], [68.0, 88.0]]) {
-                    translate([fpt[0], fpt[1], -0.5]) cylinder(d = 3.0, h = 5.0);
-                }
-            }
-        }
-
-        // Blower Fan Motor Hub & Impeller Blades
-        color("#3b4048")
-        translate([fan_center[0], fan_center[1], 1.2]) {
-            cylinder(d = 18.0, h = 7.2);
-            for (ang = [0 : 15 : 345]) {
-                rotate([0, 0, ang])
-                    translate([8.0, -0.6, 0])
-                        cube([fan_radius - 12.5, 1.1, 6.5]);
-            }
-        }
-        // Brushed Aluminum Hub Cap
-        color("#d1d5db")
-        translate([fan_center[0], fan_center[1], 8.4])
-            cylinder(d = 14.0, h = 0.4);
-
-        // -------------------------------------------------------------------
-        // 4. DUAL DDR4 SODIMM RAM SLOTS (Under Secondary Honeycomb Vent)
-        // -------------------------------------------------------------------
-        for (ry = [28.0, 64.0]) {
-            // Black SODIMM Edge Socket
-            color("#1f2328")
-            translate([166.0, ry, pcb_th])
-                cube([70.0, 4.5, 4.2]);
-            // Green DDR4 SODIMM Stick (67.6 x 30.0 mm)
-            color("#1e6f40")
-            translate([167.2, ry + 2.5, pcb_th + 2.0])
-                cube([67.6, 30.0, 1.2]);
-            // 4x Black DRAM ICs per stick
-            color("#181a1b")
-            for (ic_x = [172.0 : 15.5 : 220.0]) {
-                translate([ic_x, ry + 9.0, pcb_th + 3.2])
-                    cube([11.0, 14.0, 1.0]);
-            }
-            // Silver SODIMM Latches
-            color("#c0c5ce") {
-                translate([165.0, ry, pcb_th + 1.5]) cube([1.8, 32.5, 2.0]);
-                translate([235.2, ry, pcb_th + 1.5]) cube([1.8, 32.5, 2.0]);
-            }
-        }
-
-        // -------------------------------------------------------------------
-        // 5. M.2 SLOTS: PRIMARY 2280 NVMe SSD, SECONDARY 2242 SSD & WI-FI 6E
-        // -------------------------------------------------------------------
-        // Primary M.2 2280 NVMe SSD (22 x 80 mm)
-        color("#1f2328")
-        translate([112.0, 18.0, pcb_th])
-            cube([22.0, 4.0, 3.2]); // M.2 Key-M socket
-        color("#111827")
-        translate([112.0, 20.0, pcb_th + 1.8])
-            cube([22.0, 80.0, 1.4]); // 2280 NVMe PCB
-        color("#d4af37")
-        translate([115.0, 26.0, pcb_th + 3.2])
-            cube([16.0, 16.0, 0.9]); // NVMe Controller IC
-        color("#1f2937")
-        translate([114.0, 46.0, pcb_th + 3.2])
-            cube([18.0, 42.0, 0.9]); // NAND Flash packages
-
-        // Secondary M.2 2242 WWAN / 2nd NVMe Slot (22 x 42 mm)
-        color("#1f2328")
-        translate([138.0, 18.0, pcb_th])
-            cube([22.0, 4.0, 3.2]);
-        color("#047857")
-        translate([138.0, 20.0, pcb_th + 1.8])
-            cube([22.0, 42.0, 1.4]);
-
-        // M.2 2230 Wi-Fi 6E / Bluetooth 5.2 Module (22 x 30 mm)
-        color("#1f2328")
-        translate([138.0, 68.0, pcb_th])
-            cube([22.0, 4.0, 3.2]);
-        color("#065f46")
-        translate([138.0, 70.0, pcb_th + 1.8])
-            cube([22.0, 22.0, 1.2]);
-        color("#d1d5db")
-        translate([140.0, 73.0, pcb_th + 3.0])
-            cube([18.0, 15.0, 1.2]); // RF Shield Can
-
-        // -------------------------------------------------------------------
-        // 6. LEFT-SIDE I/O DAUGHTERBOARD (RJ45 LAN + USB-A) & FLEX RIBBON
-        // -------------------------------------------------------------------
-        // Daughterboard PCB (Mounted on [14, 35] and [14, 95])
-        color("#0f4c81")
-        difference() {
-            translate([2.0, 27.0, 0])
-                rounded_box(36.0, 76.0, pcb_th, 3.0);
-            for (i = [8:9]) {
-                translate([board_standoffs[i][0], board_standoffs[i][1], -0.5])
-                    cylinder(d = 3.0, h = pcb_th + 1.0);
-            }
-        }
-
-        // RJ-45 Gigabit Ethernet Drop-Jaw Port (Y = 42..60, recessed -2mm in Z)
-        color("#c0c5ce")
-        translate([-1.5, 43.0, -1.8])
-            cube([21.5, 16.0, 13.5]);
-
-        // Left USB-A 3.2 Gen 1 Port (Y = 68..83)
-        color("#c0c5ce")
-        translate([-1.5, 68.5, -0.5])
-            cube([15.5, 14.0, 7.0]);
-
-        // High-Speed ZIF Flex Ribbon Cable (Bridging Daughterboard to Mainboard)
-        color("#1f2328") {
-            translate([31.0, 52.0, pcb_th]) cube([4.0, 22.0, 1.8]); // Left ZIF connector
-            translate([100.0, 52.0, pcb_th]) cube([4.0, 22.0, 1.8]); // Mainboard ZIF connector
-        }
-        color("#d97706")
-        translate([34.0, 54.0, pcb_th + 0.4])
-            cube([67.0, 18.0, 0.4]); // Kapton/copper flex ribbon
-
-        // -------------------------------------------------------------------
-        // 7. RTC (CMOS) COIN-CELL BATTERY (Seated in Snap-In Holder)
-        // -------------------------------------------------------------------
-        color("#111827")
-        translate([cmos_center[0], cmos_center[1], -mb_standoff_h + 0.2])
-            cylinder(d = 20.2, h = 3.5);
-        color("#dc2626")
-        hull() {
-            translate([cmos_center[0] + 9.0, cmos_center[1], -mb_standoff_h + 2.0]) sphere(d = 1.6);
-            translate([98.0, 38.0, pcb_th + 1.0]) sphere(d = 1.6);
-        }
-
-        // -------------------------------------------------------------------
-        // 8. 12MM PANEL-MOUNT MOMENTARY POWER BUTTON & ZIF RIBBON HARNESS
-        // -------------------------------------------------------------------
-        btn_z = 12.0 - mb_standoff_h; // Centered at Z = floor_thick + 12.0
-        translate([pwr_btn_x, 0, btn_z]) {
-            // Exterior stainless bezel & glowing LED ring
-            color("#d1d5db")
-            rotate([90, 0, 0])
-                cylinder(d = 14.8, h = wall_thick + 1.5);
-            color("#10b981")
-            rotate([90, 0, 0])
-                cylinder(d = 9.5, h = wall_thick + 1.8);
-            // Internal threaded switch body & retention hex nut
-            color("#9ca3af")
-            rotate([-90, 0, 0])
-                cylinder(d = 11.8, h = 14.0);
-            color("#d4af37")
-            rotate([-90, 0, 0])
-                cylinder(d = 15.0, h = 2.8, $fn = 6);
-        }
-        // Keyboard ZIF Connector on Mainboard & 2-Wire Power Button Lead
-        color("#e5e7eb")
-        translate([102.0, 74.0, pcb_th])
-            cube([4.0, 12.0, 1.5]);
-        color("#10b981") {
-            hull() {
-                translate([pwr_btn_x, 14.0, btn_z]) sphere(d = 1.8);
-                translate([92.0, 22.0, -mb_standoff_h + 1.5]) sphere(d = 1.8);
-            }
-            hull() {
-                translate([92.0, 22.0, -mb_standoff_h + 1.5]) sphere(d = 1.8);
-                translate([92.0, 78.0, -mb_standoff_h + 1.5]) sphere(d = 1.8);
-            }
-            hull() {
-                translate([92.0, 78.0, -mb_standoff_h + 1.5]) sphere(d = 1.8);
-                translate([102.0, 80.0, pcb_th + 1.0]) sphere(d = 1.8);
-            }
-        }
-
-        // -------------------------------------------------------------------
-        // 9. LID-MOUNTED WI-FI 6E / BLUETOOTH 5.2 FOIL ANTENNAS (Optional)
-        // -------------------------------------------------------------------
-        if (include_lid_antennas) {
-            ant_z = (inner_height - mb_standoff_h) + lid_z_offset - 2.2;
-            // Copper Foil Antenna Patches on Underside of Plastic Lid
-            color("#d97706") {
-                translate([18.0, 118.0, ant_z]) cube([42.0, 14.0, 0.4]); // Main (Aux 1)
-                translate([200.0, 12.0, ant_z]) cube([42.0, 14.0, 0.4]); // Aux (Aux 2)
-            }
-            // Coaxial Leads from M.2 2230 Wi-Fi Card to Foil Patches
-            color("#374151") {
-                hull() {
-                    translate([145.0, 90.0, pcb_th + 3.0]) sphere(d = 1.4);
-                    translate([58.0, 125.0, ant_z]) sphere(d = 1.4);
-                }
-                hull() {
-                    translate([153.0, 90.0, pcb_th + 3.0]) sphere(d = 1.4);
-                    translate([200.0, 19.0, ant_z]) sphere(d = 1.4);
-                }
-            }
+            translate([total_l / 2 + dx, ear_y, -1]) cylinder(d = 4.6, h = 10);
         }
     }
 }
 
 module enclosure_base() {
-    total_l = inner_length + 2 * wall_thick;
-    total_w = inner_width  + 2 * wall_thick;
-    total_h = inner_height + floor_thick;
-    pcb_z   = floor_thick  + mb_standoff_h;
-
     difference() {
         union() {
-            // Main Shell
             rounded_box(total_l, total_w, total_h, corner_rad);
-            // VESA / Wall Mounting Ears
-            vesa_flange_tabs(total_l, total_w, floor_thick + 1.5);
+            vesa_ears();
         }
-
-        // Hollow Interior Cavity
+        // Cavity
         translate([wall_thick, wall_thick, floor_thick])
-            rounded_box(inner_length, inner_width, inner_height + 2.0, corner_rad - wall_thick);
+            rounded_box(inner_length, inner_width, inner_height + 1, corner_rad - wall_thick);
 
-        // VESA 75/100 & Flange Mounting Holes
-        vesa_holes(total_l, total_w, floor_thick + 2.0);
+        // Ports
+        for (p = right_ports) port_cut(1, p);
+        for (p = left_ports)  port_cut(0, p);
+        if (include_audio_cutout) port_cut(1, audio_port);
 
-        // Right Wall I/O Port Cutouts
-        for (p = right_wall_ports) {
-            translate([total_l - wall_thick - 1.0, wall_thick + p[0], pcb_z + p[1]])
-                cube([wall_thick + 2.0, p[2], p[3]]);
-        }
+        // Drive USB cable exit (left wall) - large enough to pass a USB-A plug
+        translate([-1, cy(drive_cable_y) - 8, floor_thick + 5]) cube([wall_thick + 2, 16, 10]);
 
-        // Right Wall Status LED Light-Pipe Bore (Next to DC-In Jack, Y=120mm)
-        translate([total_l - wall_thick - 1.0, wall_thick + 120.0, pcb_z + 2.5])
-            rotate([0, 90, 0])
-                cylinder(d = led_pipe_d, h = wall_thick + 2.0);
+        // Rear exhaust louvre (hinge side, Y = 0) aligned with the fin stack
+        for (x = [cx(exhaust_x[0]) : 6.5 : cx(exhaust_x[1]) - 4.5])
+            translate([x, -1, floor_thick + exhaust_z[0]]) cube([4.5, wall_thick + 2, exhaust_z[1] - exhaust_z[0]]);
 
-        // Left Wall I/O Port Cutouts
-        for (p = left_wall_ports) {
-            translate([-1.0, wall_thick + p[0], pcb_z + p[1]])
-                cube([wall_thick + 2.0, p[2], p[3]]);
-        }
-
-        // Rear Heatsink Exhaust Louver Window
-        translate([wall_thick + exhaust_x_start, total_w - wall_thick - 1.0, pcb_z - 1.0])
-            cube([exhaust_width, wall_thick + 2.0, exhaust_height]);
-
-        // Front Wall: 12mm Panel-Mount Momentary Power Button Bore (at X = pwr_btn_x)
-        translate([wall_thick + pwr_btn_x, -1.0, floor_thick + 12.0])
-            rotate([-90, 0, 0])
-                cylinder(d = pwr_btn_d, h = wall_thick + 2.0);
-
-        // Front Wall: Status LED Light-Pipe Bore (Next to Power Button)
-        translate([wall_thick + pwr_btn_x + 12.0, -1.0, floor_thick + 12.0])
-            rotate([-90, 0, 0])
-                cylinder(d = led_pipe_d, h = wall_thick + 2.0);
-
-        // Front Passive Intake Slots (Skips zone around the 12mm Power Button)
-        for (sx = [36 : 12 : 228]) {
-            if (abs(sx + 2.5 - pwr_btn_x) > 16.0) {
-                translate([wall_thick + sx, -1.0, floor_thick + 4.0])
-                    cube([5.0, wall_thick + 2.0, 12.0]);
-            }
-        }
+        // Front wall (battery side): power button, LED pipe, intake slots
+        translate([cx(pwr_btn_x), total_w + 1, floor_thick + pwr_btn_z]) rotate([90, 0, 0])
+            cylinder(d = pwr_btn_d, h = wall_thick + 2);
+        translate([cx(pwr_btn_x + 13), total_w + 1, floor_thick + pwr_btn_z]) rotate([90, 0, 0])
+            cylinder(d = led_pipe_d, h = wall_thick + 2);
+        for (x = [135 : 10 : 275]) if (abs(x + 2.5 - pwr_btn_x) > 18)
+            translate([cx(x), total_w - wall_thick - 1, floor_thick + 4]) cube([5, wall_thick + 2, 12]);
     }
 
-    // Add Captive U-Cradle for Corded 4.5mm HP DC-In Barrel Jack
-    dc_jack_cradle();
+    // Main board + daughterboard standoffs (M2 inserts)
+    for (p = concat(main_board_holes, daughter_holes)) at(p, -0.1) m2_standoff(standoff_h + 0.1);
+    // Thermal module fixing posts
+    for (p = fan_holes) at(p, -0.1) m2_standoff(standoff_h + 0.1);
+    // SSD end post
+    at(ssd_screw, -0.1) m2_standoff(ssd_post_h + 0.1);
+    // WWAN end post
+    if (keep_wwan) at(wwan_screw, -0.1) m2_standoff(ssd_post_h + 0.1);
 
-    // Add Snap-In C-Clip Holder for CR2032 CMOS Coin-Cell Battery
-    cmos_battery_holder();
-
-    // Add 4x Internal Zip-Tie Cable Routing Bridges
-    for (zt = ziptie_anchors) {
-        translate([wall_thick + zt[0], wall_thick + zt[1], floor_thick - 0.1])
-            rotate([0, 0, zt[2]])
-                ziptie_anchor();
-    }
-
-    // Add Motherboard, Fan, and Daughterboard Standoff Bosses
-    for (pt = board_standoffs) {
-        translate([wall_thick + pt[0], wall_thick + pt[1], floor_thick - 0.1])
-            difference() {
-                // Tapered base for shear strength
-                union() {
-                    cylinder(d = mb_standoff_od, h = mb_standoff_h + 0.1);
-                    cylinder(d1 = mb_standoff_od + 3.0, d2 = mb_standoff_od, h = 2.0);
-                }
-                translate([0, 0, 0.5])
-                    cylinder(d = m25_insert_id, h = mb_standoff_h + 1.0);
-            }
-    }
-
-    // Add 4x Corner Bosses for Lid M3 Heat-Set Inserts
-    corner_offsets = [
-        [wall_thick + 5, wall_thick + 5],
-        [total_l - wall_thick - 5, wall_thick + 5],
-        [wall_thick + 5, total_w - wall_thick - 5],
-        [total_l - wall_thick - 5, total_w - wall_thick - 5]
-    ];
-    for (c = corner_offsets) {
-        translate([c[0], c[1], floor_thick - 0.1]) {
-            difference() {
-                cylinder(d = 9.0, h = inner_height + 0.1);
-                translate([0, 0, inner_height - 10.0])
-                    cylinder(d = m3_insert_id, h = 11.0);
-            }
+    // Drive pocket: two side rails with slotted M3 holes + end stop
+    rail_h = drive_pad_h + 7;
+    for (side = [0, 1]) {
+        ry = side == 0 ? drive_y0 - 3.2 : drive_y0 + drive_wid + 0.2;
+        difference() {
+            at([drive_x0 - 2, ry], -0.1) cube([drive_len + 4, 3.0, rail_h + 0.1]);
+            for (dx = drive_hole_dx) hull() for (s = [-4, 4])
+                at([drive_x0 + dx + s, ry - 1], drive_pad_h + 3.0) rotate([-90, 0, 0]) cylinder(d = 3.4, h = 5);
         }
     }
+    at([drive_x0 + drive_len + 0.3, drive_y0 - 3.2], -0.1) cube([2.5, drive_wid + 6.6, rail_h + 0.1]);
+
+    // Zip-tie anchors
+    for (z = ziptie_anchors) at([z[0], z[1]], -0.1) rotate([0, 0, z[2]]) ziptie_anchor();
+
+    // Lid corner posts (M3 inserts)
+    for (c = [[wall_thick + 5, wall_thick + 5], [total_l - wall_thick - 5, wall_thick + 5],
+              [wall_thick + 5, total_w - wall_thick - 5], [total_l - wall_thick - 5, total_w - wall_thick - 5]])
+        translate([c[0], c[1], floor_thick - 0.1]) difference() {
+            cylinder(d = 9, h = inner_height + 0.1);
+            translate([0, 0, inner_height - 8]) cylinder(d = m3_insert_id, h = 9);
+        }
 }
 
+// ===========================================================================
+// LID
+// ===========================================================================
 module enclosure_lid() {
-    total_l = inner_length + 2 * wall_thick;
-    total_w = inner_width  + 2 * wall_thick;
-    lid_h   = 3.0;
-    lip_h   = 2.0;
-    tol     = 0.35; // 3D Print XY slip-fit tolerance
+    lip_h = 2.0;
+    tol   = 0.35;
+    shroud_h = inner_height - fan_top_z - 0.5;  // Seals down onto the fan housing
+    corners = [[wall_thick + 5, wall_thick + 5], [total_l - wall_thick - 5, wall_thick + 5],
+               [wall_thick + 5, total_w - wall_thick - 5], [total_l - wall_thick - 5, total_w - wall_thick - 5]];
+    fc = [cx(fan_center[0]), cy(fan_center[1])];
 
     difference() {
         union() {
-            // Top Flat Plate
-            rounded_box(total_l, total_w, lid_h, corner_rad);
-
-            // Inner Alignment Lip (Steps down into base)
-            translate([wall_thick + tol, wall_thick + tol, -lip_h])
-                difference() {
-                    rounded_box(inner_length - 2*tol, inner_width - 2*tol, lip_h + 0.5, corner_rad - wall_thick - tol);
-                    translate([2.0, 2.0, -0.5])
-                        rounded_box(inner_length - 2*tol - 4.0, inner_width - 2*tol - 4.0, lip_h + 1.5, corner_rad - wall_thick - tol - 2.0);
-                }
-
-            // Anti-Recirculation Fan Intake Shroud Ring (Seals lid grille to blower fan)
-            translate([wall_thick + fan_center[0], wall_thick + fan_center[1], -fan_shroud_h])
-                difference() {
-                    cylinder(d = 2 * fan_radius + 4.0, h = fan_shroud_h + 0.5);
-                    translate([0, 0, -0.5])
-                        cylinder(d = 2 * fan_radius - 1.6, h = fan_shroud_h + 1.5);
-                }
+            rounded_box(total_l, total_w, lid_thick, corner_rad);
+            // Locating lip
+            translate([wall_thick + tol, wall_thick + tol, -lip_h]) difference() {
+                rounded_box(inner_length - 2 * tol, inner_width - 2 * tol, lip_h + 0.5, 1.6);
+                translate([2, 2, -0.5]) rounded_box(inner_length - 2 * tol - 4, inner_width - 2 * tol - 4, lip_h + 1.5, 0.5);
+            }
+            // Fan intake shroud (stops hot air recirculating into the fan)
+            translate([fc[0], fc[1], -shroud_h]) difference() {
+                cylinder(r = fan_intake_r + 2.0, h = shroud_h + 0.5);
+                translate([0, 0, -0.5]) cylinder(r = fan_intake_r, h = shroud_h + 1.5);
+            }
         }
-
-        // Cut out Corner Boss Clearance on the Alignment Lip
-        corner_offsets = [
-            [wall_thick + 5, wall_thick + 5],
-            [total_l - wall_thick - 5, wall_thick + 5],
-            [wall_thick + 5, total_w - wall_thick - 5],
-            [total_l - wall_thick - 5, total_w - wall_thick - 5]
-        ];
-        for (c = corner_offsets) {
-            // Lip clearance around boss
-            translate([c[0], c[1], -lip_h - 0.5])
-                cylinder(d = 10.5, h = lip_h + 1.0);
-            // M3 Screw Through-Hole
-            translate([c[0], c[1], -lip_h - 1.0])
-                cylinder(d = m3_clearance_id, h = lid_h + lip_h + 2.0);
-            // M3 Socket Head Recess
-            translate([c[0], c[1], lid_h - 1.6])
-                cylinder(d = 6.2, h = 2.0);
+        for (c = corners) {
+            translate([c[0], c[1], -lip_h - 0.5]) cylinder(d = 10.5, h = lip_h + 1);
+            translate([c[0], c[1], -lip_h - 1]) cylinder(d = m3_clear, h = lid_thick + lip_h + 2);
+            translate([c[0], c[1], lid_thick - 1.6]) cylinder(d = 6.2, h = 2);
         }
-
-        // Honeycomb Intake Grille Directly Over the Blower Fan
-        translate([wall_thick + fan_center[0], wall_thick + fan_center[1], -lip_h - 0.5])
-            hex_grille(fan_radius, 5.5, 1.8, lid_h + lip_h + 1.0);
-
-        // Secondary Honeycomb Vent Over RAM / NVMe Zone
-        translate([wall_thick + 175.0, wall_thick + 65.0, -lip_h - 0.5])
-            hex_grille(32.0, 5.5, 1.8, lid_h + lip_h + 1.0);
+        translate([fc[0], fc[1], -lip_h - 0.5]) hex_grille(fan_intake_r, 5.0, 1.6, lid_thick + lip_h + 1);
+        translate([cx(cpu_grille[0][0]), cy(cpu_grille[0][1]), -0.5]) hex_grille(cpu_grille[1], 5.0, 1.6, lid_thick + 1);
+        translate([cx(drive_grille[0][0]), cy(drive_grille[0][1]), -0.5]) hex_grille(drive_grille[1], 5.0, 1.6, lid_thick + 1);
     }
 }
 
-// Fast 1.2mm Draft Test Plate (Phase 3 Metrology Check)
-module draft_test_plate() {
-    plate_h = 1.2;
-    difference() {
+// ===========================================================================
+// HARDWARE MOCKUP (photo-based)
+// ===========================================================================
+module internal_hardware_mockup() {
+    // Main board
+    color("#0f4c81") at([0, 0], standoff_h) difference() {
+        linear_extrude(pcb_th) polygon(main_board_outline);
+        for (p = main_board_holes) translate([p[0], p[1], -1]) cylinder(d = 2.4, h = 4);
+    }
+    // Daughterboard
+    color("#1d5c96") at([0, 0], standoff_h) linear_extrude(pcb_th) polygon(daughter_outline);
+    // Screws
+    color("#b87333") for (p = concat(main_board_holes, daughter_holes)) at(p, pcb_top) cylinder(d = 4.2, h = 1.0);
+
+    // Ports - right
+    for (p = right_ports) color("#c0c5ce")
+        at([316 - 14, p[0] - p[1] / 2], pcb_top + p[3] - p[2] / 2) cube([18, p[1], p[2]]);
+    // Ports - left
+    for (p = left_ports) color("#c0c5ce")
+        at([2, p[0] - p[1] / 2], pcb_top + p[3] - p[2] / 2) cube([p[1] > 16 ? 22 : 15, p[1], p[2]]);
+
+    // Thermal module
+    color("#25282c") difference() {
+        hull() {
+            at([fan_center[0], fan_center[1]], standoff_h - 0.5) cylinder(r = 36, h = fan_top_z - standoff_h + 0.5);
+            box_at([[fan_housing[0][0], fan_housing[0][1]], [fan_housing[1][0], fan_housing[0][1] + 20]], standoff_h - 0.5, fan_top_z - standoff_h + 0.5);
+        }
+        at(fan_center, fan_top_z - 1.5) cylinder(r = fan_intake_r, h = 3);
+    }
+    color("#3b4048") at(fan_center, standoff_h + 1) cylinder(r = fan_intake_r - 4, h = fan_top_z - standoff_h - 1.5);
+    color("#9ca3af") for (x = [fin_stack[0][0] : 1.8 : fin_stack[1][0] - 1])
+        at([x, fin_stack[0][1]], 3) cube([0.6, fin_stack[1][1] - fin_stack[0][1], 10]);
+    color("#2c3038") box_at(cpu_plate, pcb_top, 2.5);
+    color("#1f2328") for (dy = [0, 9]) hull() {
+        at([fin_stack[1][0] - 4, 24 + dy], 8) sphere(d = 6);
+        at([140, 46 + dy], pcb_top + 3.5) sphere(d = 6);
+    }
+    color("#1f2328") for (dy = [0, 9]) hull() {
+        at([140, 46 + dy], pcb_top + 3.5) sphere(d = 6);
+        at([cpu_plate[1][0] - 6, 58 + dy], pcb_top + 3.5) sphere(d = 6);
+    }
+
+    // RAM shield, SSD, ribbon, Wi-Fi, WWAN
+    color("#111111") box_at(ram_shield, pcb_top, 4.5);
+    color("#e8c9b0") box_at(ribbon_box, standoff_h - 1.0, 0.3);
+    color("#1f2937") box_at(ssd_box, pcb_top + 1.0, 2.3);
+    color("#f8fafc") box_at([[ssd_box[0][0] + 50, ssd_box[0][1] + 2], [ssd_box[1][0] - 8, ssd_box[1][1] - 2]], pcb_top + 3.3, 0.1);
+    color("#1e6f40") box_at(wlan_box, pcb_top + 1.0, 1.5);
+    if (keep_wwan) color("#a3a3a3") box_at(wwan_box, pcb_top + 1.0, 2.5);
+
+    // 2.5" drive + SATA-USB adapter + cable
+    color("#334155") at([drive_x0, drive_y0], drive_pad_h) rounded_box(drive_len, drive_wid, drive_thick, 1.5);
+    color("#f8fafc") at([drive_x0 + 12, drive_y0 + 8], drive_pad_h + drive_thick) cube([76, drive_wid - 16, 0.15]);
+    color("#111827") at([drive_x0 - 17, drive_y0 + 12], drive_pad_h + 2) cube([17, 45, 8]);
+    color("#2563eb") hull() {
+        at([drive_x0 - 17, drive_y0 + 20], drive_pad_h + 6) sphere(d = 4);
+        at([-2, drive_cable_y], 10) sphere(d = 4);
+    }
+
+    // Power button
+    color("#d1d5db") at([pwr_btn_x, 216], pwr_btn_z) rotate([90, 0, 0]) cylinder(d = 11.8, h = 16);
+}
+
+// ===========================================================================
+// TEST PLATES (1.2 mm - print first, lay on the real boards)
+// ===========================================================================
+module test_plate(holes, outline) {
+    minx = min([for (p = holes) p[0]]) - 8;  maxx = max([for (p = holes) p[0]]) + 8;
+    miny = min([for (p = holes) p[1]]) - 8;  maxy = max([for (p = holes) p[1]]) + 8;
+    translate([-minx, -miny, 0]) difference() {
         union() {
-            rounded_box(inner_length, inner_width, plate_h, max(0.5, corner_rad - wall_thick));
-            // Raised alignment rings around each mounting hole
-            for (pt = board_standoffs) {
-                translate([pt[0], pt[1], plate_h - 0.1])
-                    cylinder(d = 6.5, h = 1.3);
+            translate([minx, miny, 0]) cube([maxx - minx, maxy - miny, 1.2]);
+            for (p = holes) translate([p[0], p[1], 1.1]) cylinder(d = 6, h = 1.0);
+            // Raised board outline for checking the board edge
+            if (len(outline) > 0) intersection() {
+                translate([minx, miny, 0]) cube([maxx - minx, maxy - miny, 2]);
+                linear_extrude(1.8) difference() { offset(r = 0.6) polygon(outline); offset(r = -0.6) polygon(outline); }
             }
         }
-        // Through-holes at every M2.5 standoff coordinate
-        for (pt = board_standoffs) {
-            translate([pt[0], pt[1], -0.5])
-                cylinder(d = 2.6, h = plate_h + 3.0);
-        }
+        for (p = holes) translate([p[0], p[1], -1]) cylinder(d = 2.3, h = 5);
+        // Lightening windows
+        translate([minx + 15, miny + 15, -1]) cube([max(1, maxx - minx - 30), max(1, maxy - miny - 30), 5]);
     }
 }
 
@@ -757,25 +400,18 @@ module draft_test_plate() {
 if (render_part == "base") {
     enclosure_base();
 } else if (render_part == "lid") {
-    // Flip upside down for flat, support-free printing
-    translate([0, inner_width + 2*wall_thick, 3.0])
-        rotate([180, 0, 0])
-            enclosure_lid();
-} else if (render_part == "test_plate") {
-    draft_test_plate();
+    translate([0, total_w, lid_thick]) rotate([180, 0, 0]) enclosure_lid();
+} else if (render_part == "test_plate_main") {
+    test_plate(main_board_holes, main_board_outline);
+} else if (render_part == "test_plate_left") {
+    test_plate(concat(daughter_holes, fan_holes, [ssd_screw]), daughter_outline);
 } else if (render_part == "internals") {
-    internal_hardware_mockup(include_lid_antennas = true, lid_z_offset = 0);
+    internal_hardware_mockup();
 } else if (render_part == "open_view") {
     color("#2b2d2f") enclosure_base();
-    if (show_internals) {
-        internal_hardware_mockup(include_lid_antennas = false);
-    }
+    if (show_internals) internal_hardware_mockup();
 } else {
-    // Default "assembly": Base + Internal Hardware + Floating Semi-Transparent Lid
     color("#2b2d2f") enclosure_base();
-    if (show_internals) {
-        internal_hardware_mockup(include_lid_antennas = true, lid_z_offset = 28);
-    }
-    translate([0, 0, inner_height + floor_thick + 28])
-        color("#4a6b82", 0.55) enclosure_lid();
+    if (show_internals) internal_hardware_mockup();
+    translate([0, 0, total_h + 30]) color("#4a6b82", 0.55) enclosure_lid();
 }

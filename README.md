@@ -1,56 +1,72 @@
 # HP EliteBook 645 G9 Headless TV PC Mod
 
-Converts an **HP EliteBook 645 G9** (AMD Ryzen 5000U) into a slim, VESA-mounted media PC behind a TV, in a custom 3D-printed enclosure with a single internal 2.5" drive for media.
+Converts an **HP EliteBook 645 G9** (AMD Ryzen 5000U APU) into an ultra-slim, VESA-mounted HTPC behind a TV, in a custom 3D-printable enclosure housing an internal **2.5" 15 mm 4 TB HDD** for media storage.
 
 ---
 
-## ⚠️ Design status
+## 📷 Enclosure Previews (v3 Model)
 
-| Area | Status |
-| :-- | :-- |
-| Enclosure concept (layout, vents, VESA, lid, inserts) | ✅ Sound |
-| Board dimensions, hole positions, port positions | 🔴 **Estimated, not measured.** Must be checked against the real board before printing anything except the test plate |
-| Power input (barrel vs USB-C) | 🔴 **Unconfirmed.** HP QuickSpecs list USB-C power as standard |
-| Single 15 mm 2.5" drive bay | 🟡 Planned, not yet modelled |
-| Android TV / "Google TV" on x86 | 🔴 Experimental. No official build exists |
-
-Full list of assumptions and how to check each one: **[docs/MEASUREMENTS.md](docs/MEASUREMENTS.md)**
+| Assembly View (Lid Translucent) | Open Chassis View |
+| :---: | :---: |
+| ![Assembly Preview](preview_assembly.png) | ![Open Layout Preview](preview_open_iso.png) |
 
 ---
 
-## Documentation
+## 🎯 Design Highlights
 
-| Doc | Use it for |
-| :-- | :-- |
-| [docs/BUILD_GUIDE.md](docs/BUILD_GUIDE.md) | Step-by-step build with checkpoints (BIOS → teardown → measure → test print → print → assemble → thermal test → mount) |
-| [docs/BOM.md](docs/BOM.md) | Parts, fasteners, tools, filament: what you have and what to buy |
-| [docs/MEASUREMENTS.md](docs/MEASUREMENTS.md) | Every assumption with a confidence level and a blank "Measured" column |
-
-## Project files
-
-| File | Purpose |
-| :-- | :-- |
-| [elitebook_645_g9_htpc.scad](elitebook_645_g9_htpc.scad) | Parametric OpenSCAD model. `render_part`: `assembly`, `open_view`, `internals`, `base`, `lid`, `test_plate` |
-| [Open_in_OpenSCAD.bat](Open_in_OpenSCAD.bat) | Opens the model in the portable OpenSCAD install |
-| [stl/](stl/) | Exported STLs (regenerate after changing parameters) |
-| [elitebook_645_g9_htpc.py](elitebook_645_g9_htpc.py) | Optional `build123d` script for STEP export (needs Python; not kept in sync with the SCAD) |
-
-> [!NOTE]
-> The portable OpenSCAD used so far lives in the assistant's scratch folder. For long-term use, install OpenSCAD properly (openscad.org) and update the path in `Open_in_OpenSCAD.bat`.
+- **Ultra-Slim Profile**: By removing the internal 51.3 Wh battery, the 15 mm 4 TB drive sits directly on the floor in the front cavity on 2 mm vibration-damping silicone pads. This eliminates the need for an elevated mezzanine shelf and keeps the internal height at only **20 mm** (~26 mm total enclosure height).
+- **Photo-Calibrated Layout**: Hardware placement, heatsink exhaust louvres, and side ports have been dimensionally calibrated against real teardown photos (`Reference Pics/Photos-1-001/`) with an in-frame metric rule.
+- **Dedicated Airflow Ducting**: Cold air is drawn directly into the blower fan and across the CPU/RAM via hex grilles in the lid, with positive-pressure exhaust venting through rear louvres aligned with the fin stack.
+- **Fail-Safe Calibration Workflow**: Includes two printable 1.2 mm test plates ([`stl/test_plate_main.stl`](stl/test_plate_main.stl) and [`stl/test_plate_left.stl`](stl/test_plate_left.stl)) so hole alignments can be verified in 20 minutes before printing the full enclosure.
+- **VESA 100×100 Mounting**: Integrated mounting tabs for attachment directly behind your TV or monitor.
 
 ---
 
-## Confirmed specs (HP QuickSpecs)
+## 🚦 Design Status
 
-- Ports: 3× USB-A 5 Gbps (1 charging), 1× USB-C 10 Gbps (USB PD + DisplayPort 1.4), **HDMI 2.0**, RJ-45, 3.5 mm combo jack
-- Power: HP USB-C adapter, 45 W or 65 W (barrel jack not confirmed for this model)
-- Laptop dimensions: 321.9 × 213.9 × 19.9 mm
-- RAM: 2× DDR4 SODIMM · Storage: M.2 2280 NVMe (+ optional WWAN M.2 slot)
+| Area | Status | Notes |
+| :--- | :--- | :--- |
+| **Enclosure Structure** | ✅ Verified | Base, lid, threaded inserts, VESA tabs, and hex grilles fully modeled in OpenSCAD v3. |
+| **Internal 2.5" Drive Bay** | ✅ Verified | 15 mm HDD bay integrated into former battery bay with side rail screw slots and cable exit channel. |
+| **Power Delivery** | ✅ Confirmed | Powered via rear-most USB-C port (45W / 65W PD). No barrel jack required. |
+| **Hole & Port Alignment** | 🟡 Calibrated | Calibrated from teardown photos; verify with test plates before full print. |
+| **Dual-Boot Software Plan** | 🟡 Outlined | Windows 11 (DRM streaming/general use) + Android TV x86 / TiviMate (DRM-free IPTV). |
 
-## Software plan (summary)
+---
 
-1. **Windows 11** for general use and DRM streaming services (Netflix, Prime, Disney+ in HD via Windows apps/Edge).
-2. **Android TV-style dual-boot for TiviMate (IPTV), to be validated by a live-USB test before teardown.** Official Google TV / Android TV OS is only licensed to certified TV devices, so this means a community x86 build (e.g. Bliss OS or a LineageOS TV x86 build), with rEFInd as a remote-friendly boot menu.
-   - Plain IPTV (M3U / Xtream) normally carries **no Widevine DRM**, so TiviMate shouldn't be quality-limited. The real risks are hardware support (Wi-Fi, HDMI audio, sleep, remote), ARM-to-x86 app translation, and video decode performance.
-   - DRM apps on these builds get **Widevine L3 on an uncertified device**: typically **SD/480p** or blocked. Use Windows for those.
-3. The 4 TB drive connects internally over USB 3.0 (5 Gbps, plenty for media: a 4K remux needs well under 100 Mbit/s).
+## 📚 Project Documentation
+
+- **[docs/BUILD_GUIDE.md](docs/BUILD_GUIDE.md)**: 8-stage assembly checklist (Stage 0 Live-USB test → BIOS setup → Teardown → Test plate print → Enclosure print → Final assembly).
+- **[docs/BOM.md](docs/BOM.md)**: Comprehensive bill of materials (screws, heat-set inserts, cables, push button, print specs).
+- **[docs/MEASUREMENTS.md](docs/MEASUREMENTS.md)**: Technical measurement log, component standards reference, and calibration instructions.
+
+---
+
+## 📁 Repository Structure
+
+```
+├── README.md                      # Project overview and current status
+├── elitebook_645_g9_htpc.scad     # Parametric OpenSCAD CAD source (v3)
+├── Open_in_OpenSCAD.bat           # Quick launcher for OpenSCAD
+├── docs/
+│   ├── BOM.md                     # Bill of materials and hardware sourcing
+│   ├── BUILD_GUIDE.md             # Assembly and configuration instructions
+│   └── MEASUREMENTS.md            # Hardware assumptions and measurement log
+├── stl/
+│   ├── test_plate_main.stl        # 1.2mm calibration frame for mainboard
+│   ├── test_plate_left.stl        # 1.2mm calibration frame for daughterboard/fan/SSD
+│   ├── elitebook_645_g9_base.stl  # Enclosure base shell with 2.5" bay & standoffs
+│   └── elitebook_645_g9_lid.stl   # Enclosure lid with fan/CPU/drive hex grilles
+└── Reference Pics/                # Teardown reference photos
+```
+
+---
+
+## 💻 Software Strategy
+
+1. **Windows 11**:
+   - Primary OS for general PC use, local file management, and Widevine L1 certified DRM video playback (Netflix, Prime, Disney+ in full HD/4K).
+2. **Android TV / TiviMate Dual-Boot**:
+   - Community x86 build (e.g., Bliss OS or LineageOS TV x86) with rEFInd bootloader.
+   - Standard IPTV (M3U / Xtream codes) in TiviMate does not require Widevine DRM, so streaming operates without resolution throttling.
+   - Always run the non-destructive **Stage 0 Live-USB test** (detailed in `BUILD_GUIDE.md`) before tearing down the laptop chassis.

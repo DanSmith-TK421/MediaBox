@@ -120,7 +120,7 @@ spk_left_box   = [[4, 148], [16, 204]];
 spk_right_box  = [[238, 196], [280, 212]];
 
 /* [Power button & branding] */
-pwr_btn_x      = 255.0;   // Power button on right side of front wall
+pwr_btn_x      = 292.0;   // Power button near front-right corner (well clear of VESA ear at X=255)
 pwr_btn_z      = 9.5;     // Centred vertically on front face
 pwr_btn_d      = 12.2;    // M12 threaded momentary illuminated push button
 exhaust_x      = [46.0, 138.0];  // Rear-wall exhaust louvre, aligned with the fin stack

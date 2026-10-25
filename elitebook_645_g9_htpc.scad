@@ -20,9 +20,10 @@
 $fn = 48;
 
 /* [Render Selection] */
-render_part    = "assembly"; // ["assembly", "open_view", "internals", "base", "lid", "test_plate_main", "test_plate_left"]
-show_internals = true;       // Show the hardware mockup in assembly/open_view
-keep_wwan      = true;       // WWAN (mobile data) card fitted? Not needed for a TV PC - can be removed
+render_part       = "assembly"; // ["assembly", "open_view", "internals", "base", "lid", "test_plate_main", "test_plate_left"]
+show_internals    = true;       // Show the hardware mockup in assembly/open_view
+keep_wwan         = true;       // WWAN M.2 slot used for internal M.2-to-USB 3.0 (5V boost) adapter
+include_vesa_ears = true;       // Reinforced VESA mounting ears (can disable for pure tabletop print)
 
 /* [Enclosure] */
 lap_origin   = [2.0, 2.0];  // Laptop-frame point that maps to the inner cavity's corner
@@ -98,15 +99,18 @@ left_ports = [
 include_audio_cutout = false;
 audio_port = [116.0, 6.5, 6.5, 2.0];
 
-/* [2.5" drive in the old battery bay] */
-drive_x0       = 24.0;    // Drive body start (connector end, facing left)
+/* [2.5" drive in the old battery bay - connected internally to WWAN M.2-to-USB] */
+drive_x0       = 22.0;    // Drive body start (connector on RIGHT end at X = 122, facing WWAN slot)
 drive_y0       = 143.0;
 drive_len      = 100.0;   // SFF-8201
 drive_wid      = 69.85;
 drive_thick    = 15.0;    // Your 4 TB drive (7 mm SSD also fits)
 drive_pad_h    = 2.0;     // Silicone anti-vibration pads under the drive
 drive_hole_dx  = [11.7, 88.3]; // Slot centres for side screws (slots cover 14.0/90.6 from either end)
-drive_cable_y  = 150.0;   // Left-wall slot for the USB cable to exit and loop to the left USB-A port
+
+/* [Original Stereo Speakers (reused in front corners)] */
+spk_left_box   = [[4, 148], [16, 204]];
+spk_right_box  = [[238, 196], [280, 212]];
 
 /* [Power button & vents] */
 pwr_btn_x      = 200.0;   // On the FRONT wall (battery side), behind it is empty battery bay
@@ -116,13 +120,14 @@ led_pipe_d     = 2.2;
 exhaust_x      = [46.0, 138.0];  // Rear-wall exhaust louvre, aligned with the fin stack
 exhaust_z      = [4.0, 17.0];
 cpu_grille     = [[215, 95], 32.0];  // Lid grille over CPU/RAM: [centre, radius]
-drive_grille   = [[74, 178], 26.0];  // Lid grille over the drive
+drive_grille   = [[72, 178], 26.0];  // Lid grille over the drive
 
 /* [VESA] */
-vesa_spacing   = 100;     // Ears sit at +/- vesa_spacing/2 in X. Pair with 2 flat bars (see BOM)
+vesa_spacing   = 100;     // 100 mm standard VESA horizontal spacing
+vesa_center_x  = 205;     // Shifted right of the exhaust fin stack (ears at X=155 and X=255)
 
 // Zip-tie anchors [X, Y, rotation] (laptop frame)
-ziptie_anchors = [[45, 140, 0], [140, 152, 0], [280, 140, 90]];
+ziptie_anchors = [[45, 138, 0], [150, 152, 0], [210, 152, 0], [272, 160, 90]];
 
 // ===========================================================================
 // HELPERS
@@ -196,16 +201,40 @@ module port_cut(side, p) {
 }
 
 module vesa_ears() {
+    ear_h  = floor_thick + 5.0;  // 8.0 mm thick reinforced ear pad
+    guss_h = 18.0;               // Structural gusset height up the case wall
     for (dx = [-vesa_spacing / 2, vesa_spacing / 2], side = [0, 1]) {
-        ear_y = side == 0 ? -10 : total_w + 10;
-        edge  = side == 0 ? 4 : total_w - 4;
+        ear_y = side == 0 ? -11 : total_w + 11;
+        edge  = side == 0 ? 3 : total_w - 3;
+        cx_e  = vesa_center_x + dx;
         difference() {
-            hull() {
-                translate([total_l / 2 + dx, ear_y, 0]) cylinder(d = 18, h = floor_thick + 1.5);
-                translate([total_l / 2 + dx, edge,  0]) cylinder(d = 22, h = floor_thick + 1.5);
+            union() {
+                // Thickened base ear pad
+                hull() {
+                    translate([cx_e, ear_y, 0]) cylinder(d = 20, h = ear_h);
+                    translate([cx_e, edge,  0]) cylinder(d = 28, h = ear_h);
+                }
+                // Twin 45-degree vertical structural gusset ribs tying ear into the main wall
+                for (rx = [-8, 4.5]) hull() {
+                    translate([cx_e + rx, side == 0 ? -11 : total_w + 1, 0]) cube([3.5, 10, ear_h]);
+                    translate([cx_e + rx, side == 0 ? 0 : total_w - 3, 0])   cube([3.5, 3, guss_h]);
+                }
             }
-            translate([total_l / 2 + dx, ear_y, -1]) cylinder(d = 4.6, h = 10);
+            // M4 clearance through-hole + flat washer counterbore above the gussets
+            translate([cx_e, ear_y, -1]) cylinder(d = 4.5, h = guss_h + 2);
+            translate([cx_e, ear_y, ear_h]) cylinder(d = 10.5, h = guss_h);
         }
+    }
+}
+
+module speaker_cradle(b) {
+    // Low-profile 2.5 mm retention lip around original laptop speaker module
+    w = b[1][0] - b[0][0];
+    l = b[1][1] - b[0][1];
+    difference() {
+        at([b[0][0] - 1.4, b[0][1] - 1.4], -0.1) cube([w + 2.8, l + 2.8, 3.0]);
+        at([b[0][0], b[0][1]], -0.2) cube([w, l, 4.0]);
+        at([b[0][0] + 2, b[0][1] - 2], 0.5) cube([w - 4, l + 4, 3.5]);
     }
 }
 
@@ -213,19 +242,20 @@ module enclosure_base() {
     difference() {
         union() {
             rounded_box(total_l, total_w, total_h, corner_rad);
-            vesa_ears();
+            if (include_vesa_ears) vesa_ears();
         }
         // Cavity
         translate([wall_thick, wall_thick, floor_thick])
             rounded_box(inner_length, inner_width, inner_height + 1, corner_rad - wall_thick);
 
+        // Underside stick-on rubber foot recesses (for standalone tabletop use)
+        for (fx = [22, total_l - 22], fy = [22, total_w - 22])
+            translate([fx, fy, -0.1]) cylinder(d = 12.5, h = 0.7);
+
         // Ports
         for (p = right_ports) port_cut(1, p);
         for (p = left_ports)  port_cut(0, p);
         if (include_audio_cutout) port_cut(1, audio_port);
-
-        // Drive USB cable exit (left wall) - large enough to pass a USB-A plug
-        translate([-1, cy(drive_cable_y) - 8, floor_thick + 5]) cube([wall_thick + 2, 16, 10]);
 
         // Rear exhaust louvre (hinge side, Y = 0) aligned with the fin stack
         for (x = [cx(exhaust_x[0]) : 6.5 : cx(exhaust_x[1]) - 4.5])
@@ -236,8 +266,11 @@ module enclosure_base() {
             cylinder(d = pwr_btn_d, h = wall_thick + 2);
         translate([cx(pwr_btn_x + 13), total_w + 1, floor_thick + pwr_btn_z]) rotate([90, 0, 0])
             cylinder(d = led_pipe_d, h = wall_thick + 2);
-        for (x = [135 : 10 : 275]) if (abs(x + 2.5 - pwr_btn_x) > 18)
-            translate([cx(x), total_w - wall_thick - 1, floor_thick + 4]) cube([5, wall_thick + 2, 12]);
+        for (x = [135 : 10 : 275])
+            if (abs(x + 2.5 - pwr_btn_x) > 18 &&
+                (!include_vesa_ears || (abs(cx(x) + 2.5 - (vesa_center_x - vesa_spacing / 2)) > 16 &&
+                                        abs(cx(x) + 2.5 - (vesa_center_x + vesa_spacing / 2)) > 16)))
+                translate([cx(x), total_w - wall_thick - 1, floor_thick + 4]) cube([5, wall_thick + 2, 12]);
     }
 
     // Main board + daughterboard standoffs (M2 inserts)
@@ -246,10 +279,10 @@ module enclosure_base() {
     for (p = fan_holes) at(p, -0.1) m2_standoff(standoff_h + 0.1);
     // SSD end post
     at(ssd_screw, -0.1) m2_standoff(ssd_post_h + 0.1);
-    // WWAN end post
+    // WWAN end post (for M.2 Key-B to USB 3.0 5V boost adapter)
     if (keep_wwan) at(wwan_screw, -0.1) m2_standoff(ssd_post_h + 0.1);
 
-    // Drive pocket: two side rails with slotted M3 holes + end stop
+    // Drive pocket: two side rails with slotted M3 holes + LEFT end stop (connector faces RIGHT toward WWAN)
     rail_h = drive_pad_h + 7;
     for (side = [0, 1]) {
         ry = side == 0 ? drive_y0 - 3.2 : drive_y0 + drive_wid + 0.2;
@@ -259,7 +292,11 @@ module enclosure_base() {
                 at([drive_x0 + dx + s, ry - 1], drive_pad_h + 3.0) rotate([-90, 0, 0]) cylinder(d = 3.4, h = 5);
         }
     }
-    at([drive_x0 + drive_len + 0.3, drive_y0 - 3.2], -0.1) cube([2.5, drive_wid + 6.6, rail_h + 0.1]);
+    at([drive_x0 - 2.8, drive_y0 - 3.2], -0.1) cube([2.5, drive_wid + 6.6, rail_h + 0.1]);
+
+    // Original stereo speaker retention cradles
+    speaker_cradle(spk_left_box);
+    speaker_cradle(spk_right_box);
 
     // Zip-tie anchors
     for (z = ziptie_anchors) at([z[0], z[1]], -0.1) rotate([0, 0, z[2]]) ziptie_anchor();
@@ -357,16 +394,30 @@ module internal_hardware_mockup() {
     color("#1f2937") box_at(ssd_box, pcb_top + 1.0, 2.3);
     color("#f8fafc") box_at([[ssd_box[0][0] + 50, ssd_box[0][1] + 2], [ssd_box[1][0] - 8, ssd_box[1][1] - 2]], pcb_top + 3.3, 0.1);
     color("#1e6f40") box_at(wlan_box, pcb_top + 1.0, 1.5);
-    if (keep_wwan) color("#a3a3a3") box_at(wwan_box, pcb_top + 1.0, 2.5);
+    // WWAN M.2-to-USB 3.0 (5V Boost) adapter in WWAN slot
+    if (keep_wwan) {
+        color("#15803d") box_at(wwan_box, pcb_top + 1.0, 1.6);
+        color("#c0c5ce") at([wwan_box[0][0] + 2, wwan_box[0][1] + 10], pcb_top + 2.6) cube([16, 14.5, 7.0]);
+    }
 
-    // 2.5" drive + SATA-USB adapter + cable
+    // 2.5" drive + right-facing SATA-USB adapter + internal USB 3.0 cable to WWAN adapter
     color("#334155") at([drive_x0, drive_y0], drive_pad_h) rounded_box(drive_len, drive_wid, drive_thick, 1.5);
     color("#f8fafc") at([drive_x0 + 12, drive_y0 + 8], drive_pad_h + drive_thick) cube([76, drive_wid - 16, 0.15]);
-    color("#111827") at([drive_x0 - 17, drive_y0 + 12], drive_pad_h + 2) cube([17, 45, 8]);
-    color("#2563eb") hull() {
-        at([drive_x0 - 17, drive_y0 + 20], drive_pad_h + 6) sphere(d = 4);
-        at([-2, drive_cable_y], 10) sphere(d = 4);
+    color("#111827") at([drive_x0 + drive_len, drive_y0 + 12], drive_pad_h + 2) cube([16, 45, 8]);
+    color("#2563eb") {
+        hull() {
+            at([drive_x0 + drive_len + 16, drive_y0 + 22], drive_pad_h + 6) sphere(d = 3.8);
+            at([205, drive_y0 + 12], 5) sphere(d = 3.8);
+        }
+        hull() {
+            at([205, drive_y0 + 12], 5) sphere(d = 3.8);
+            at([wwan_box[0][0] + 2, wwan_box[0][1] + 17], pcb_top + 6) sphere(d = 3.8);
+        }
     }
+
+    // Reused original stereo speakers
+    color("#1e293b") box_at(spk_left_box, 0.5, 6.5);
+    color("#1e293b") box_at(spk_right_box, 0.5, 6.5);
 
     // Power button
     color("#d1d5db") at([pwr_btn_x, 216], pwr_btn_z) rotate([90, 0, 0]) cylinder(d = 11.8, h = 16);

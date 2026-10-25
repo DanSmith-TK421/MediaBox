@@ -9,7 +9,7 @@ Status key: **Have** = already owned · **Buy** = needs sourcing · **Free (Reus
 | Part | Qty | Status | Spec / notes |
 | :--- | :--- | :--- | :--- |
 | **HP EliteBook 645 G9** | 1 | Have | System board, blower fan, heatsink, DDR4 SODIMMs, M.2 NVMe SSD, Wi-Fi 6E module |
-| **Power Adapter** | 1 | Have | USB-C 65W Power Delivery (HP original or quality USB-PD brick) |
+| **Power Adapter** | 1 | Have | **Dual Power Support**: Use either an original HP 45W/65W 4.5 mm blue-tip AC barrel adapter (chassis features dedicated internal retention cradle & right-wall port) OR a standard 65W+ USB-C Power Delivery charger |
 | **2.5" 4 TB HDD (15 mm)** | 1 | Have | Primary media storage (SFF-8201 SATA) |
 | **2.5" SATA SSD (7 mm)** | 1 | Have | Spare / optional secondary OS drive (can sit in the middle front bay if desired) |
 | **CR2032 RTC Battery** | 1 | Free (Reuse) | Keep connected to motherboard |

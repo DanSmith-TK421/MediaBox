@@ -23,7 +23,8 @@ $fn = 48;
 render_part       = "assembly"; // ["assembly", "open_view", "internals", "base", "lid", "test_plate_main", "test_plate_left"]
 show_internals    = true;       // Show the hardware mockup in assembly/open_view
 keep_wwan         = true;       // WWAN M.2 slot used for internal M.2-to-USB 3.0 (5V boost) adapter
-include_vesa_ears = true;       // Reinforced VESA mounting ears (can disable for pure tabletop print)
+include_vesa_ears = false;      // External perimeter ears (false = sleek standalone console look)
+include_vesa_keyholes = true;   // Integrated 100x100mm underside VESA keyhole slots
 
 /* [Enclosure] */
 lap_origin   = [2.0, 2.0];  // Laptop-frame point that maps to the inner cavity's corner
@@ -85,11 +86,13 @@ ribbon_box     = [[33, 100], [121, 118]];  // Daughterboard FFC ribbon (runs und
 
 /* [Ports] - [Y_centre, width, height, Z_centre above board top] */
 // Right wall, from hinge (Y=0) forward (measured directly off close-up photo tape):
+//   18..26 mm  = 4.5 mm DC barrel input (centre 22.0)
 //   42..56 mm  = USB-A #1 (centre 49.0)
 //   63..77 mm  = USB-A #2 (centre 70.0)
 //   85..95 mm  = USB-C PD power + DP 1.4 (centre 90.0)
 //  100..116 mm = HDMI 2.0 (centre 108.0)
 right_ports = [
+    [ 22.0,  9.0,  9.0, 2.0],  // HP 4.5 mm DC-in barrel jack (9 mm clearance opening for blue-tip plug collar)
     [ 49.0, 14.6,  7.2, 2.0],  // USB-A 5 Gbps (#1, rear-most)
     [ 70.0, 14.6,  7.2, 2.0],  // USB-A 5 Gbps (#2, middle)
     [ 90.0, 10.0,  4.6, 1.5],  // USB-C 10 Gbps (USB PD power input + DP 1.4)
@@ -128,9 +131,11 @@ exhaust_z      = [4.0, 17.0];
 cpu_grille     = [[215, 95], 32.0];  // Lid grille over CPU/RAM: [centre, radius]
 drive_grille   = [[72, 178], 26.0];  // Lid grille over the drive
 
-/* [VESA] */
-vesa_spacing   = 100;     // 100 mm standard VESA horizontal spacing
-vesa_center_x  = 205;     // Shifted right of the exhaust fin stack (ears at X=155 and X=255)
+/* [VESA Mounts] */
+vesa_spacing      = 100;     // 100 mm standard VESA horizontal spacing (external ears)
+vesa_center_x     = 205;     // Shifted right of the exhaust fin stack (ears at X=155 and X=255)
+vesa_keyhole_cx   = 195.0;   // Underside VESA keyhole centre X (X holes at 145 and 245 mm)
+vesa_keyhole_cy   = 110.0;   // Underside VESA keyhole centre Y (Y holes at 60 and 160 mm)
 
 // Zip-tie anchors [X, Y, rotation] (laptop frame)
 ziptie_anchors = [[45, 138, 0], [150, 152, 0], [210, 152, 0], [272, 160, 90]];
@@ -259,6 +264,61 @@ module dandroid_tv_front_badge() {
     }
 }
 
+module vesa_boss(x, y) {
+    // Internal floor reinforcement boss around keyhole slot (rises 2.2 mm above floor, safely under board)
+    hull() {
+        translate([x, y, floor_thick - 0.1]) cylinder(d = 14.0, h = 2.3);
+        translate([x, y + 8.0, floor_thick - 0.1]) cylinder(d = 14.0, h = 2.3);
+    }
+}
+
+module vesa_keyhole(x, y) {
+    // Underside M4 keyhole slot (gravity pulls box downward, so screw shaft moves into narrow slot at +Y)
+    // 1. Through-entry hole for screw head (d=9.2 mm)
+    translate([x, y, -0.5]) cylinder(d = 9.2, h = floor_thick + 3.0);
+    // 2. Narrow slide slot for M4 shaft (d=4.6 mm, 8 mm slide)
+    hull() {
+        translate([x, y, -0.5]) cylinder(d = 4.6, h = floor_thick + 0.6);
+        translate([x, y + 8.0, -0.5]) cylinder(d = 4.6, h = floor_thick + 0.6);
+    }
+    // 3. Captive pocket for M4 screw head inside the floor boss
+    hull() {
+        translate([x, y, 2.5]) cylinder(d = 10.0, h = 4.0);
+        translate([x, y + 8.0, 2.5]) cylinder(d = 10.0, h = 4.0);
+    }
+}
+
+module dc_jack_cradle() {
+    // Retention pocket for the HP 4.5 mm blue-tip DC-in cable harness jack
+    // Jack body: ~9.2 mm wide (Y), ~10.5 mm deep (X), ~8.5 mm tall (Z)
+    // Sits against inner right wall at Y = cy(22.0)
+    jack_y_ctr = cy(22.0);
+    jack_w = 9.4;   // width along Y
+    jack_d = 10.5;  // depth inward from wall
+    jack_h = 8.5;   // height above floor
+    x_inner = total_l - wall_thick; // 321 mm
+
+    // Solid backing wall (prevents jack from pushing inward when plugging in)
+    translate([x_inner - jack_d - 2.5, jack_y_ctr - jack_w/2 - 2.0, floor_thick])
+        cube([2.5, jack_w + 4.0, jack_h]);
+
+    // Rear guide wall
+    translate([x_inner - jack_d - 2.5, jack_y_ctr - jack_w/2 - 2.0, floor_thick])
+        cube([jack_d + 2.5, 2.0, jack_h]);
+
+    // Front guide wall with wiring exit slot toward motherboard header
+    difference() {
+        translate([x_inner - jack_d - 2.5, jack_y_ctr + jack_w/2, floor_thick])
+            cube([jack_d + 2.5, 2.0, jack_h]);
+        translate([x_inner - jack_d - 3.0, jack_y_ctr + jack_w/2 - 0.5, floor_thick + 2.0])
+            cube([jack_d + 4.0, 3.0, jack_h]);
+    }
+
+    // Floor riser pad to align jack with the 9 mm port cutout
+    translate([x_inner - jack_d, jack_y_ctr - jack_w/2, floor_thick])
+        cube([jack_d, jack_w, 2.0]);
+}
+
 module speaker_cradle(b) {
     // Low-profile 2.5 mm retention lip around original laptop speaker module
     w = b[1][0] - b[0][0];
@@ -275,6 +335,11 @@ module enclosure_base() {
         union() {
             rounded_box(total_l, total_w, total_h, corner_rad);
             if (include_vesa_ears) vesa_ears();
+            // Underside VESA 100x100 internal boss reinforcement
+            if (include_vesa_keyholes) {
+                for (dx = [-50, 50], dy = [-50, 50])
+                    vesa_boss(vesa_keyhole_cx + dx, vesa_keyhole_cy + dy);
+            }
         }
         // Cavity
         translate([wall_thick, wall_thick, floor_thick])
@@ -283,6 +348,12 @@ module enclosure_base() {
         // Underside stick-on rubber foot recesses (for standalone tabletop use)
         for (fx = [22, total_l - 22], fy = [22, total_w - 22])
             translate([fx, fy, -0.1]) cylinder(d = 12.5, h = 0.7);
+
+        // Underside VESA 100x100 keyhole slots (sliding locking TV mount)
+        if (include_vesa_keyholes) {
+            for (dx = [-50, 50], dy = [-50, 50])
+                vesa_keyhole(vesa_keyhole_cx + dx, vesa_keyhole_cy + dy);
+        }
 
         // Ports
         for (p = right_ports) port_cut(1, p);
@@ -307,6 +378,9 @@ module enclosure_base() {
     at(ssd_screw, -0.1) m2_standoff(ssd_post_h + 0.1);
     // WWAN end post (for M.2 Key-B to USB 3.0 5V boost adapter)
     if (keep_wwan) at(wwan_screw, -0.1) m2_standoff(ssd_post_h + 0.1);
+
+    // HP 4.5 mm DC-in cable harness jack retention cradle
+    dc_jack_cradle();
 
     // Drive pocket: two side rails with slotted M3 holes + LEFT end stop (connector faces RIGHT toward WWAN)
     rail_h = drive_pad_h + 7;
@@ -408,6 +482,9 @@ module internal_hardware_mockup() {
     // Ports - right
     for (p = right_ports) color("#c0c5ce")
         at([316 - 14, p[0] - p[1] / 2], pcb_top + p[3] - p[2] / 2) cube([18, p[1], p[2]]);
+    // HP 4.5 mm DC-in blue-tip power connector mockup
+    color("#1e293b") at([318 - 10.5, 22 - 4.5], standoff_h) cube([10.5, 9.0, 8.5]);
+    color("#0284c7") at([318, 22], pcb_top + 2.0) rotate([0, 90, 0]) cylinder(d = 4.5, h = 6);
     // Ports - left
     for (p = left_ports) color("#c0c5ce")
         at([2, p[0] - p[1] / 2], pcb_top + p[3] - p[2] / 2) cube([p[1] > 16 ? 22 : 15, p[1], p[2]]);

@@ -54,11 +54,11 @@ All coordinates are in millimeters from the inside cavity datum:
 Measured from rear hinge ($Y=0$) towards the front ($+Y$):
 
 ```
-Rear (Hinge) ────────────────────────────────────────────────────────► Front
-[ 42..56 mm ]    [ 63..77 mm ]      [ 85..95 mm ]      [ 100..116 mm ]
-  USB-A #1         USB-A #2           USB-C              HDMI 2.0
-(Center: 49.0)   (Center: 70.0)     (Center: 90.0)     (Center: 108.0)
-Size: 14.6×7.2   Size: 14.6×7.2     Size: 10.0×4.6     Size: 16.2×7.0 mm
+Rear (Hinge) ────────────────────────────────────────────────────────────────────────► Front
+[ 18..26 mm ]      [ 42..56 mm ]      [ 63..77 mm ]      [ 85..95 mm ]      [ 100..116 mm ]
+  HP 4.5mm DC-In     USB-A #1           USB-A #2           USB-C              HDMI 2.0
+ (Center: 22.0)    (Center: 49.0)     (Center: 70.0)     (Center: 90.0)     (Center: 108.0)
+ Size: 9.0×9.0 mm  Size: 14.6×7.2 mm  Size: 14.6×7.2 mm  Size: 10.0×4.6 mm  Size: 16.2×7.0 mm
 ```
 
 ### Left Wall (Daughterboard I/O Edge)
@@ -77,9 +77,15 @@ RJ-45 Drop-Jaw Gigabit Ethernet          USB-A 3.0 (5 Gbps)
 ## 4. Front Wall & VESA Mount Dimensions
 
 * **Front Wall**:
-  * Center Power Button Aperture: $X = 200.0\text{ mm}$, $Z = 13.0\text{ mm}$ above bottom face, $\varnothing 12.2\text{ mm}$ bore for M12 switch.
-  * Status Light-Pipe Hole: $X = 213.0\text{ mm}$, $\varnothing 2.2\text{ mm}$.
-  * Intake Louvres: Spanned across $X = 135\dots 275\text{ mm}$ (skipping power button and VESA ear roots).
-* **VESA Mounts**:
-  * 4× M4 mounting ears spaced at standard **$100.0\text{ mm}$ horizontal spacing** ($X = 155.0\text{ mm}$ and $X = 255.0\text{ mm}$, centered at $X = 205.0\text{ mm}$ to remain completely clear of the rear exhaust fin stack).
-  * Ear thickness: $8.0\text{ mm}$ solid base pad with $\varnothing 4.5\text{ mm}$ clearance hole, $\varnothing 10.5\text{ mm}$ washer counterbore, and twin $18.0\text{ mm}$ tall $45^\circ$ vertical gusset webs.
+  * Power Button Aperture: **$X = 292.0\text{ mm}$**, $Z = 12.5\text{ mm}$ above bottom face, $\varnothing 12.2\text{ mm}$ bore for M12 stainless illuminated button (near front-right corner, cleanly avoiding all components).
+  * Debossed Front Emblem: Centered at $X = 120.0\text{ mm}$, featuring the custom "DANDROID TV" logotype and dual-antenna TV emblem.
+  * Sleek Solid Fascia: Front vertical intake slots removed for an executive, dust-resistant front profile (intake drawn through top lid hex grilles).
+* **VESA Mounting**:
+  * **Integrated Underside VESA $100 \times 100\text{ mm}$ Keyholes**:
+    * 4× M4 keyhole slots recessed directly into the base floor:
+      * $X$-coordinates: $145.0\text{ mm}$ and $245.0\text{ mm}$ ($100.0\text{ mm}$ spacing)
+      * $Y$-coordinates: $60.0\text{ mm}$ and $160.0\text{ mm}$ ($100.0\text{ mm}$ spacing)
+      * Entry hole $\varnothing 9.2\text{ mm}$ allows M4 pan head to insert; $8.0\text{ mm}$ slide slot along $+Y$ locks the unit onto the TV bolts under downward gravity.
+      * Internal $14.0\text{ mm}$ diameter floor boss with captive $10.0\text{ mm}$ pocket protects all electronics.
+    * Allows completely invisible mounting behind a TV with zero protruding external ears, preserving a sleek standalone media console profile on tabletops.
+  * **Optional Perimeter Ears**: Toggleable via `include_vesa_ears = true` in CAD for external perimeter flange mounting if required.

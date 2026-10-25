@@ -119,11 +119,10 @@ drive_hole_dx  = [11.7, 88.3]; // Slot centres for side screws (slots cover 14.0
 spk_left_box   = [[4, 148], [16, 204]];
 spk_right_box  = [[238, 196], [280, 212]];
 
-/* [Power button & vents] */
-pwr_btn_x      = 200.0;   // On the FRONT wall (battery side), behind it is empty battery bay
-pwr_btn_z      = 10.0;
-pwr_btn_d      = 12.2;
-led_pipe_d     = 2.2;
+/* [Power button & branding] */
+pwr_btn_x      = 255.0;   // Power button on right side of front wall
+pwr_btn_z      = 9.5;     // Centred vertically on front face
+pwr_btn_d      = 12.2;    // M12 threaded momentary illuminated push button
 exhaust_x      = [46.0, 138.0];  // Rear-wall exhaust louvre, aligned with the fin stack
 exhaust_z      = [4.0, 17.0];
 cpu_grille     = [[215, 95], 32.0];  // Lid grille over CPU/RAM: [centre, radius]
@@ -234,6 +233,32 @@ module vesa_ears() {
     }
 }
 
+module dandroid_tv_front_badge() {
+    // Debossed 0.8 mm into front wall (Y = total_w)
+    translate([120, total_w - 0.79, floor_thick + pwr_btn_z])
+    rotate([90, 0, 0])
+    linear_extrude(1.5) {
+        // Stylized TV & Android Antennas Logo Emblem
+        translate([-62, 0, 0]) {
+            // TV Screen Frame
+            difference() {
+                hull() for (dx = [-7, 7], dy = [-4.5, 4.5]) translate([dx, dy]) circle(r = 1.2);
+                hull() for (dx = [-5.5, 5.5], dy = [-3.0, 3.0]) translate([dx, dy]) circle(r = 0.8);
+            }
+            // Screen stand
+            translate([-3.5, -7.0]) square([7, 1.2]);
+            // Twin angled antennas
+            rotate([0, 0, 28])  translate([-0.6, 5.0]) square([1.2, 5.0]);
+            rotate([0, 0, -28]) translate([-0.6, 5.0]) square([1.2, 5.0]);
+            translate([-3.0, 9.8]) circle(r = 1.0);
+            translate([3.0, 9.8])  circle(r = 1.0);
+        }
+        // "DANDROID TV" Logotype
+        translate([-48, -2.8, 0])
+            text("DANDROID TV", size = 6.0, font = "Liberation Sans:style=Bold", spacing = 1.06);
+    }
+}
+
 module speaker_cradle(b) {
     // Low-profile 2.5 mm retention lip around original laptop speaker module
     w = b[1][0] - b[0][0];
@@ -268,16 +293,10 @@ module enclosure_base() {
         for (x = [cx(exhaust_x[0]) : 6.5 : cx(exhaust_x[1]) - 4.5])
             translate([x, -1, floor_thick + exhaust_z[0]]) cube([4.5, wall_thick + 2, exhaust_z[1] - exhaust_z[0]]);
 
-        // Front wall (battery side): power button, LED pipe, intake slots
+        // Front wall (battery side): M12 illuminated push button + debossed "DANDROID TV" logo
         translate([cx(pwr_btn_x), total_w + 1, floor_thick + pwr_btn_z]) rotate([90, 0, 0])
             cylinder(d = pwr_btn_d, h = wall_thick + 2);
-        translate([cx(pwr_btn_x + 13), total_w + 1, floor_thick + pwr_btn_z]) rotate([90, 0, 0])
-            cylinder(d = led_pipe_d, h = wall_thick + 2);
-        for (x = [135 : 10 : 275])
-            if (abs(x + 2.5 - pwr_btn_x) > 18 &&
-                (!include_vesa_ears || (abs(cx(x) + 2.5 - (vesa_center_x - vesa_spacing / 2)) > 16 &&
-                                        abs(cx(x) + 2.5 - (vesa_center_x + vesa_spacing / 2)) > 16)))
-                translate([cx(x), total_w - wall_thick - 1, floor_thick + 4]) cube([5, wall_thick + 2, 12]);
+        dandroid_tv_front_badge();
     }
 
     // Main board + daughterboard standoffs (M2 inserts)
@@ -350,6 +369,25 @@ module enclosure_lid() {
         translate([fc[0], fc[1], -lip_h - 0.5]) hex_grille(fan_intake_r, 5.0, 1.6, lid_thick + lip_h + 1);
         translate([cx(cpu_grille[0][0]), cy(cpu_grille[0][1]), -0.5]) hex_grille(cpu_grille[1], 5.0, 1.6, lid_thick + 1);
         translate([cx(drive_grille[0][0]), cy(drive_grille[0][1]), -0.5]) hex_grille(drive_grille[1], 5.0, 1.6, lid_thick + 1);
+
+        // Top lid debossed "DANDROID TV" emblem (smooth front-right quadrant)
+        translate([205, 178, lid_thick - 0.6])
+        linear_extrude(1.0) {
+            // Stylized TV & Antennas
+            translate([-48, 0]) {
+                difference() {
+                    hull() for (dx = [-6, 6], dy = [-4, 4]) translate([dx, dy]) circle(r = 1.0);
+                    hull() for (dx = [-4.6, 4.6], dy = [-2.6, 2.6]) translate([dx, dy]) circle(r = 0.6);
+                }
+                translate([-2.5, -6.0]) square([5, 1.0]);
+                rotate([0, 0, 28])  translate([-0.5, 4.2]) square([1.0, 4.2]);
+                rotate([0, 0, -28]) translate([-0.5, 4.2]) square([1.0, 4.2]);
+                translate([-2.6, 8.4]) circle(r = 0.8);
+                translate([2.6, 8.4])  circle(r = 0.8);
+            }
+            translate([-36, -2.4])
+                text("DANDROID TV", size = 5.2, font = "Liberation Sans:style=Bold", spacing = 1.06);
+        }
     }
 }
 
@@ -429,8 +467,12 @@ module internal_hardware_mockup() {
     color("#1e293b") box_at(spk_left_box, 0.5, 6.5);
     color("#1e293b") box_at(spk_right_box, 0.5, 6.5);
 
-    // Power button
-    color("#d1d5db") at([pwr_btn_x, 216], pwr_btn_z) rotate([90, 0, 0]) cylinder(d = 11.8, h = 16);
+    // 12 mm illuminated stainless steel power button with LED ring
+    color("#e2e8f0") at([pwr_btn_x, 218], pwr_btn_z) rotate([90, 0, 0]) cylinder(d = 11.8, h = 14);
+    color("#38bdf8") at([pwr_btn_x, 218.5], pwr_btn_z) rotate([90, 0, 0]) difference() {
+        cylinder(d = 9.8, h = 1.0);
+        translate([0, 0, -0.5]) cylinder(d = 7.4, h = 2.0);
+    }
 }
 
 // ===========================================================================

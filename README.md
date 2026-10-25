@@ -4,13 +4,13 @@ Converts an **HP EliteBook 645 G9** (AMD Ryzen 5000U APU) into an ultra-slim, VE
 
 ---
 
-## 📷 Enclosure Previews & Interactive 3D Models (v3.2)
+## 📷 Enclosure Previews & Interactive 3D Models (v3.3)
 
-| Assembly View (Lid Translucent) | Open Chassis Isometric View |
+| Front-Right View (Debossed DANDROID TV Logo & Illuminated Button) | Assembly View (Lid Translucent) |
 | :---: | :---: |
-| ![Assembly Preview](preview_assembly.png) | ![Open Layout Preview](preview_open_iso.png) |
-| **Top-Down Internal Layout (WWAN-to-HDD Routing)** | **Printed Base Shell (Gusseted VESA Ears & Standoffs)** |
-| ![Top-Down Layout](preview_open_top.png) | ![Base Shell Preview](preview_base.png) |
+| ![Front View](preview_front.png) | ![Assembly Preview](preview_assembly.png) |
+| **Top-Down Internal Layout (WWAN-to-HDD Routing)** | **Open Chassis Isometric View** |
+| ![Top-Down Layout](preview_open_top.png) | ![Open Layout Preview](preview_open_iso.png) |
 
 > [!TIP]
 > **Interactive 3D Viewer on GitHub:** Click any of the STL files below on GitHub to open GitHub's built-in interactive 3D model viewer (rotate, pan, and zoom in your browser):

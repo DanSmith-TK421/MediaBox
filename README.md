@@ -4,11 +4,20 @@ Converts an **HP EliteBook 645 G9** (AMD Ryzen 5000U APU) into an ultra-slim, VE
 
 ---
 
-## 📷 Enclosure Previews (v3 Model)
+## 📷 Enclosure Previews & Interactive 3D Models (v3.2)
 
-| Assembly View (Lid Translucent) | Open Chassis View |
+| Assembly View (Lid Translucent) | Open Chassis Isometric View |
 | :---: | :---: |
 | ![Assembly Preview](preview_assembly.png) | ![Open Layout Preview](preview_open_iso.png) |
+| **Top-Down Internal Layout (WWAN-to-HDD Routing)** | **Printed Base Shell (Gusseted VESA Ears & Standoffs)** |
+| ![Top-Down Layout](preview_open_top.png) | ![Base Shell Preview](preview_base.png) |
+
+> [!TIP]
+> **Interactive 3D Viewer on GitHub:** Click any of the STL files below on GitHub to open GitHub's built-in interactive 3D model viewer (rotate, pan, and zoom in your browser):
+> - 🧊 **[`stl/elitebook_645_g9_base.stl`](stl/elitebook_645_g9_base.stl)** — Enclosure Base Shell
+> - 🧊 **[`stl/elitebook_645_g9_lid.stl`](stl/elitebook_645_g9_lid.stl)** — Enclosure Lid with Hex Grilles & Fan Shroud
+> - 🧊 **[`stl/test_plate_main.stl`](stl/test_plate_main.stl)** — 1.2 mm Mainboard Calibration Test Plate
+> - 🧊 **[`stl/test_plate_left.stl`](stl/test_plate_left.stl)** — 1.2 mm Daughterboard / Fan / SSD Calibration Test Plate
 
 ---
 

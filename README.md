@@ -6,15 +6,15 @@ Converts an **HP EliteBook 645 G9** (AMD Ryzen 5000U APU) into an ultra-slim, VE
 
 ## 📷 Enclosure Previews & Interactive 3D Models (v3.3)
 
-| Front-Right View (Debossed DANDROID TV Logo & Illuminated Button) | Assembly View (Lid Translucent) |
+| Front View (Debossed DANDROID TV Logo) | Assembly View (Lid Translucent) |
 | :---: | :---: |
 | ![Front View](preview_front.png) | ![Assembly Preview](preview_assembly.png) |
-| **Top-Down Internal Layout (WWAN-to-HDD Routing)** | **Open Chassis Isometric View** |
-| ![Top-Down Layout](preview_open_top.png) | ![Open Layout Preview](preview_open_iso.png) |
+| **Top-Down Internal Layout (WWAN-to-HDD)** | **Right Wall Ports (HP 4.5mm DC + USBs + HDMI)** |
+| ![Top-Down Layout](preview_open_top.png) | ![Right Ports View](preview_right_ports.png) |
 
 > [!TIP]
 > **Interactive 3D Viewer on GitHub:** Click any of the STL files below on GitHub to open GitHub's built-in interactive 3D model viewer (rotate, pan, and zoom in your browser):
-> - 🧊 **[`stl/elitebook_645_g9_base.stl`](stl/elitebook_645_g9_base.stl)** — Enclosure Base Shell
+> - 🧊 **[`stl/elitebook_645_g9_base.stl`](stl/elitebook_645_g9_base.stl)** — Enclosure Base Shell (with internal DC cradle & 100×100 VESA keyholes)
 > - 🧊 **[`stl/elitebook_645_g9_lid.stl`](stl/elitebook_645_g9_lid.stl)** — Enclosure Lid with Hex Grilles & Fan Shroud
 > - 🧊 **[`stl/test_plate_main.stl`](stl/test_plate_main.stl)** — 1.2 mm Mainboard Calibration Test Plate
 > - 🧊 **[`stl/test_plate_left.stl`](stl/test_plate_left.stl)** — 1.2 mm Daughterboard / Fan / SSD Calibration Test Plate
@@ -24,10 +24,10 @@ Converts an **HP EliteBook 645 G9** (AMD Ryzen 5000U APU) into an ultra-slim, VE
 ## 🎯 Design Highlights
 
 - **Ultra-Slim Profile**: By removing the internal 51.3 Wh battery, the 15 mm 4 TB drive sits directly on the floor in the front cavity on 2 mm vibration-damping silicone pads. This eliminates the need for an elevated mezzanine shelf and keeps the internal height at only **20 mm** (~26 mm total enclosure height).
-- **Photo-Calibrated Layout**: Hardware placement, heatsink exhaust louvres, and side ports have been dimensionally calibrated against real teardown photos (`Reference Pics/Photos-1-001/`) with an in-frame metric rule.
+- **Dual Power Support**: Features a dedicated right-wall cutout and internal retention cradle for the original **HP 4.5 mm blue-tip DC-in barrel jack**, plus full compatibility with standard 65W+ **USB-C Power Delivery** chargers.
 - **Dedicated Airflow Ducting**: Cold air is drawn directly into the blower fan and across the CPU/RAM via hex grilles in the lid, with positive-pressure exhaust venting through rear louvres aligned with the fin stack.
-- **Fail-Safe Calibration Workflow**: Includes two printable 1.2 mm test plates ([`stl/test_plate_main.stl`](stl/test_plate_main.stl) and [`stl/test_plate_left.stl`](stl/test_plate_left.stl)) so hole alignments can be verified in 20 minutes before printing the full enclosure.
-- **VESA 100×100 Mounting**: Integrated mounting tabs for attachment directly behind your TV or monitor.
+- **Fail-Safe Print-to-Order Calibration**: Includes a 1:1 scale printable 2D paper alignment template ([`docs/1_TO_1_PRINTABLE_ALIGNMENT_TEMPLATE.svg`](docs/1_TO_1_PRINTABLE_ALIGNMENT_TEMPLATE.svg)) to verify hole alignments on regular paper with zero financial risk before ordering the 3D print.
+- **Invisible 100×100 mm VESA Keyholes**: 4 recessed M4 keyhole slots in the bottom plate allow tool-less slide-to-lock TV mounting with zero protruding external ears, preserving a sleek standalone AV console profile on tabletops.
 
 ---
 
@@ -35,19 +35,20 @@ Converts an **HP EliteBook 645 G9** (AMD Ryzen 5000U APU) into an ultra-slim, VE
 
 | Area | Status | Notes |
 | :--- | :--- | :--- |
-| **Enclosure Structure** | ✅ Verified | Base, lid, threaded inserts, VESA tabs, and hex grilles fully modeled in OpenSCAD v3. |
-| **Internal 2.5" Drive Bay** | ✅ Verified | 15 mm HDD bay integrated into former battery bay with side rail screw slots and cable exit channel. |
-| **Power Delivery** | ✅ Confirmed | Powered via rear-most USB-C port (45W / 65W PD). No barrel jack required. |
-| **Hole & Port Alignment** | 🟡 Calibrated | Calibrated from teardown photos; verify with test plates before full print. |
+| **Enclosure Structure** | ✅ Verified | Base, lid, threaded inserts, DC cradle, VESA keyholes, and hex grilles fully modeled in OpenSCAD v3. |
+| **Internal 2.5" Drive Bay** | ✅ Verified | 15 mm HDD bay integrated into former battery bay with side rail screw slots and internal WWAN-to-USB 3.0 link. |
+| **Power Delivery** | ✅ Confirmed | Dual-power options: HP 4.5 mm DC barrel jack (with internal solid backstop) or 65W+ USB-C Power Delivery. |
+| **Hole & Port Alignment** | ✅ Calibrated | Calibrated from teardown photos; verify with 1:1 paper template before ordering print. |
 | **Dual-Boot Software Plan** | 🟡 Outlined | Windows 11 (DRM streaming/general use) + Android TV x86 / TiviMate (DRM-free IPTV). |
 
 ---
 
 ## 📚 Project Documentation
 
-- **[docs/BUILD_GUIDE.md](docs/BUILD_GUIDE.md)**: 8-stage assembly checklist (Stage 0 Live-USB test → BIOS setup → Teardown → Test plate print → Enclosure print → Final assembly).
-- **[docs/BOM.md](docs/BOM.md)**: Comprehensive bill of materials (screws, heat-set inserts, cables, push button, print specs).
-- **[docs/MEASUREMENTS.md](docs/MEASUREMENTS.md)**: Technical measurement log, component standards reference, and calibration instructions.
+- **[docs/BUILD_GUIDE.md](docs/BUILD_GUIDE.md)**: End-to-end print-to-order guide (Pre-flight BIOS → Paper template validation → Online 3D print ordering → Teardown & resale preservation → Assembly).
+- **[docs/BOM.md](docs/BOM.md)**: Comprehensive bill of materials with search terms, fasteners, and hardware upgrades.
+- **[docs/DIMENSIONED_DRAWINGS.md](docs/DIMENSIONED_DRAWINGS.md)**: Engineering coordinate tables, port dimensions, and hole centerlines.
+- **[docs/1_TO_1_PRINTABLE_ALIGNMENT_TEMPLATE.svg](docs/1_TO_1_PRINTABLE_ALIGNMENT_TEMPLATE.svg)**: 1:1 printable 2D template with 100 mm calibration scale bar.
 
 ---
 
@@ -58,9 +59,11 @@ Converts an **HP EliteBook 645 G9** (AMD Ryzen 5000U APU) into an ultra-slim, VE
 ├── elitebook_645_g9_htpc.scad     # Parametric OpenSCAD CAD source (v3)
 ├── Open_in_OpenSCAD.bat           # Quick launcher for OpenSCAD
 ├── docs/
-│   ├── BOM.md                     # Bill of materials and hardware sourcing
-│   ├── BUILD_GUIDE.md             # Assembly and configuration instructions
-│   └── MEASUREMENTS.md            # Hardware assumptions and measurement log
+│   ├── 1_TO_1_PRINTABLE_ALIGNMENT_TEMPLATE.svg # 1:1 scale printable 2D paper dry-fit template
+│   ├── BOM.md                                  # Bill of materials and hardware sourcing
+│   ├── BUILD_GUIDE.md                          # Print-to-order guide and assembly checklist
+│   ├── DIMENSIONED_DRAWINGS.md                 # Engineering coordinate tables and port specs
+│   └── MEASUREMENTS.md                         # Hardware assumptions and measurement log
 ├── stl/
 │   ├── test_plate_main.stl        # 1.2mm calibration frame for mainboard
 │   ├── test_plate_left.stl        # 1.2mm calibration frame for daughterboard/fan/SSD

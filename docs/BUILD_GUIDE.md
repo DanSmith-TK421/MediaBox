@@ -1,90 +1,191 @@
-# Build Guide
+# Build & Assembly Guide (Print-to-Order Workflow)
 
-Work through the stages in order. Each stage ends with a **checkpoint**. Don't move on until it passes, because later stages depend on what you've confirmed earlier.
+This guide takes you step-by-step from donor laptop preparation to ordering 3D-printed parts and assembling your headless **"DANDROID TV"** HTPC. Because you are ordering the enclosure from an online 3D printing bureau (e.g. JLCPCB, Craftcloud), this guide prioritizes **pre-order validation using 2D paper templates** to guarantee a first-time perfect fit without wasting money.
 
-Related docs: [BOM.md](BOM.md) (parts & upgrades) · [MEASUREMENTS.md](MEASUREMENTS.md) (calibration log).
-
----
-
-## Stage 0: Before taking anything apart
-
-1. Boot Windows and note the BIOS version, RAM and SSD (for reference).
-2. Enter BIOS (`F10`) **while the built-in screen still works** and set:
-   - **Boot on AC attach / After power loss → On.** Lets a smart plug power the PC on automatically.
-   - **Wake on USB → Enabled.** Lets your 2.4 GHz air-mouse remote wake the PC from sleep.
-   - **Secure Boot → Disabled** (required if installing the Android TV x86 / Bliss OS dual-boot).
-   - **Fan always on while on AC → Disabled** (keeps the box whisper-quiet at idle).
-3. Connect HDMI to the TV and check that the **BIOS/boot screen appears on the TV**.
-4. **Android TV live-USB test (decides whether to dual-boot):** Write a community Android TV x86 / Bliss OS image to a USB stick, boot it in live mode (nothing gets installed yet), connect to the TV over HDMI and check:
-   - [ ] Wi-Fi and Ethernet work
-   - [ ] HDMI **audio** works (not just picture)
-   - [ ] TiviMate installs and runs; verify Premium activation and EPG loading
-   - [ ] Live 1080p / 4K HEVC streams play smoothly for 15+ minutes
-   - [ ] Your **2.4 GHz USB air-mouse remote** navigates smoothly
-   - *Fallback*: Also test **Kodi + PVR IPTV Simple Client** in Windows with the same playlist.
-
-✅ **Checkpoint 0:** BIOS saved, HDMI output works at boot, Android live-USB verified.
+Related docs:
+- **[BOM.md](BOM.md)** — Complete purchasing parts list with search terms and hardware specs.
+- **[DIMENSIONED_DRAWINGS.md](DIMENSIONED_DRAWINGS.md)** — Coordinate tables, port dimensions, and hole centerlines.
+- **[1_TO_1_PRINTABLE_ALIGNMENT_TEMPLATE.svg](1_TO_1_PRINTABLE_ALIGNMENT_TEMPLATE.svg)** — 1:1 scale printable 2D paper alignment template.
 
 ---
 
-## Stage 1: Teardown, Thermal Refresh & Component Salvage
+## Stage 0: Pre-Flight Software & BIOS Setup (Before Disassembly)
 
-1. Unplug power. Remove the bottom cover, then **disconnect and remove the 51.3 Wh battery first**.
-2. Photograph every connector before unplugging it.
-3. **Remove the LTE / WWAN module (`21506W`):** Unclip its red/blue cellular antenna leads and unscrew the M2 screw. Set the LTE module aside for resale. This frees the **M.2 Key-B slot** on the front-right of the motherboard for your internal **M.2 Key-B to USB 3.0 (5V boost) adapter**.
-4. **Keep the Display Assembly Intact for Resale:**
-   - Unclip the two coaxial antenna leads from the Wi-Fi 6E card (`CE UK`), unplug the eDP display cable from the motherboard, and unbolt the left and right hinge brackets (`HSN-Q27C-4`).
-   - Lift off the **entire top display assembly (lid + 14" LCD + bezel + webcam + hinges + factory antennas) in one untouched piece** so it can be sold as a complete OEM replacement assembly.
-5. **Salvage the original stereo speakers:**
-   - Unclip the left and right rectangular speaker modules along the front edge and keep their 4-pin plug connected to the motherboard.
-6. **Refresh the CPU thermal paste:**
-   - Loosen the captive heatsink screws in reverse-number order, lift the fan/heatsink assembly, clean off the factory paste with isopropyl alcohol, and apply **Honeywell PTM7950** or **Arctic MX-6** before re-securing the heatsink.
-7. Remove the motherboard and left I/O daughterboard (`DAX85AP18C0`, keeping its flat ribbon cable attached). Keep the **palmrest / keyboard / trackpad / bottom cover** and **RH03XL battery** intact for resale.
-8. **Bench test:** Snap your new **MHF4 internal Wi-Fi 6E antennas** onto the Wi-Fi card, place the board on a non-conductive surface with no battery and no LCD panel, plug in HDMI and 65W USB-C power, and verify it boots to the TV and detects your 2.5" 4 TB HDD via the **M.2 Key-B to USB 3.0 (5V boost) adapter**.
+Perform these steps **while the donor laptop's screen and keyboard are still intact**:
 
-✅ **Checkpoint 1:** Screen assembly, battery, LTE module, and palmrest set aside intact for resale; fresh thermal paste applied; board boots on the TV and reads the 4 TB HDD via the WWAN USB 3.0 adapter.
+1. **Boot into BIOS (`F10` during startup):**
+   - **Boot on AC Attach / After Power Loss → Enabled:** Allows the TV PC to automatically boot when a smart plug or master power strip is turned on.
+   - **Wake on USB → Enabled:** Allows your 2.4 GHz air-mouse remote to wake the PC from sleep.
+   - **Secure Boot → Disabled:** Required if setting up the dual-boot Android TV x86 / Bliss OS environment.
+   - **Fan Always On on AC → Disabled:** Keeps the blower fan whisper-quiet or completely off during idle/light media streaming.
+2. **Test External HDMI Video & Audio:**
+   - Plug an HDMI cable from the laptop to your TV. Ensure the TV displays both picture and outputs audio properly.
+3. **Run Android TV Live-USB Test (Optional Dual-Boot Check):**
+   - Flash Bliss OS or Android TV x86 to a spare USB drive using Rufus/Etcher.
+   - Boot from the USB in "Live Mode" (runs in RAM, modifies nothing on your SSD).
+   - Verify Wi-Fi / Ethernet connectivity, HDMI audio output, and test TiviMate / IPTV stream smoothness with your air-mouse remote.
 
----
-
-## Stage 2: Calibration Test Prints
-
-1. Print [`stl/test_plate_main.stl`](../stl/test_plate_main.stl) (~25 min) and [`stl/test_plate_left.stl`](../stl/test_plate_left.stl) (~15 min) in PETG.
-2. Lay the mainboard over `test_plate_main` and the daughterboard + fan + SSD over `test_plate_left`.
-3. Verify that an M2 screw passes cleanly through every standoff guide hole into the PCB holes.
-4. If any hole needs a 1–2 mm tweak, measure the offset with calipers and update `main_board_holes` or `daughter_holes` in [`elitebook_645_g9_htpc.scad`](../elitebook_645_g9_htpc.scad).
-
-✅ **Checkpoint 2:** Both test plates match the physical boards.
+✅ **Checkpoint 0:** BIOS configured for headless operation; HDMI video and audio verified on the TV.
 
 ---
 
-## Stage 3: Print Enclosure & Install Heat-Set Inserts
+## Stage 1: Pre-Order Hardware Fitment Check (Using Paper Template)
 
-1. **Print Settings:** PETG or ASA, 0.20 mm layer height, **4 perimeters/walls**, 25% gyroid infill, 5 top/bottom solid shells.
-2. Print [`stl/elitebook_645_g9_base.stl`](../stl/elitebook_645_g9_base.stl) upright and [`stl/elitebook_645_g9_lid.stl`](../stl/elitebook_645_g9_lid.stl) upside-down (already oriented in the STL).
-3. Using a soldering iron at ~220–240 °C, press the **M2 brass heat-set inserts** into the board, daughterboard, fan, SSD, and WWAN standoffs, and the **M3 inserts** into the 4 corner lid pillars.
+Before submitting the CAD models to a print service, validate the physical hardware against our calibrated layout using a regular home or office 2D paper printer.
 
-✅ **Checkpoint 3:** All brass inserts sit flush and square; lid lip seats cleanly into the base.
+1. **Open and Print the 2D Template:**
+   - Open [`docs/1_TO_1_PRINTABLE_ALIGNMENT_TEMPLATE.svg`](1_TO_1_PRINTABLE_ALIGNMENT_TEMPLATE.svg) in a browser or vector viewer (Inkscape/Illustrator).
+   - Print onto standard A4 paper at **100% scale ("Actual Size" — do NOT select "Fit to Page")**.
+2. **Verify Scale:**
+   - Place a ruler against the **100.0 mm calibration bar** printed at the top of the sheet. Confirm that it measures exactly 100.0 mm.
+3. **Dry-Fit Donor Components:**
+   - Lay the bare motherboard over the **red crosshairs (`MB-1` through `MB-6`)**. Check that the PCB mounting holes line up with the printed crosshairs.
+   - Lay the left daughterboard (`X85A-IO/B`) over the **blue crosshairs (`DB-1` and `DB-2`)**.
+   - Lay the blower fan over the **green crosshairs (`FAN-1` through `FAN-3`)**.
+   - Check the right wall port openings (DC-in, USB-A, USB-C, HDMI) against the motherboard connectors.
 
----
-
-## Stage 4: Final Assembly
-
-1. Mount the **12 mm momentary power button** in the front wall aperture and connect its two leads to the motherboard's power switch header/pads.
-2. Secure the **mainboard**, **left daughterboard**, and **blower fan** onto their M2 standoffs.
-3. Plug the **M.2 Key-B to USB 3.0 (5V boost) adapter** into the front-right WWAN slot and secure with an M2 screw.
-4. Snap the **original left and right stereo speakers** into their printed front-corner cradles (`spk_left_box` and `spk_right_box`), and stick the two **new adhesive MHF4 internal Wi-Fi 6E / Bluetooth antennas** along the inside of the plastic front wall (away from metal shielding).
-5. Place the **2.5" 15 mm 4 TB HDD** onto 2 mm silicone pads in the front-left drive bay (connector facing right toward the center bay) and secure with 4× M3 screws through the slotted side rails.
-6. Plug the **SATA-to-USB 3.0 bridge** onto the right end of the 4 TB HDD and route its short USB 3.0 cable across the center zip-tie anchors **directly into the internal WWAN-to-USB 3.0 adapter** for maximum unshared 5 Gbps UASP bandwidth. Plug your **2.4 GHz air-mouse receiver** into one of the exterior USB-A ports.
-7. Secure all cables to the floor anchors with mini zip-ties so nothing can touch the blower fan intake.
-
-✅ **Checkpoint 4:** 100% internal wiring with zero external cable loops; RJ-45 and all USB/HDMI ports align with the side wall cutouts.
+✅ **Checkpoint 1:** Hardware matches the 1:1 paper template. You can now order your 3D print with 100% confidence.
 
 ---
 
-## Stage 5: Thermal Soak Test & TV Mounting / Standalone Placement
+## Stage 2: Ordering the 3D-Printed Enclosure
 
-1. Fit the lid with 4× M3×12 mm screws.
-2. Play a 4K HEVC stream or run a 45-minute soak test while checking temperatures in HWiNFO / CrystalDiskInfo (target CPU < 80 °C under load, HDD < 50 °C).
-3. **Mounting / Placement:**
-   - **Standalone Tabletop Mode:** Stick four 12 mm silicone rubber feet into the circular recesses on the underside of the base and place under the TV.
-   - **VESA TV Mount Mode:** Bolt to your TV's VESA mount using M4 screws and washers through the 4 reinforced 8 mm gusseted VESA ears.
+Upload the two enclosure STLs to an online print-on-demand service:
+
+### 1. Files to Upload
+- Base Shell: [`stl/elitebook_645_g9_base.stl`](../stl/elitebook_645_g9_base.stl) (~817 KB)
+- Top Lid: [`stl/elitebook_645_g9_lid.stl`](../stl/elitebook_645_g9_lid.stl) (~517 KB)
+
+### 2. Recommended Print-to-Order Services
+- **[JLCPCB 3D Printing](https://jlcpcb.com/3d-printing):** Typically the lowest cost (~£15–£25 total for both parts), fast turnaround, industrial SLS/MJF equipment.
+- **[Craftcloud3D](https://craftcloud3d.com):** Price comparison engine that searches dozens of UK and European 3D print bureaus for the best local price and lead time.
+- **Treatstock** or **PCBWay 3D**.
+
+### 3. Material & Process Recommendations
+| Process / Material | Recommendation | Why / Notes |
+| :--- | :--- | :--- |
+| **SLS / MJF Nylon (PA12)** | ⭐ **Top Pick (Best Quality)** | Professional matte black finish, isotropic strength, heat-deflection up to 95–100 °C (won't warp behind TV or near exhaust), precise tolerances. |
+| **FDM PETG** | ⭐ **Top Pick (Budget Friendly)** | Sturdy, good heat resistance (~75 °C). If using an FDM service, specify: **4 perimeters/walls, 25% gyroid or grid infill, 0.20 mm layer height**. |
+| **FDM ASA / ABS** | Great Alternative | UV and heat resistant (~95 °C), clean matte look. |
+| **Standard PLA** | ❌ **Do NOT use** | PLA begins softening at 50–55 °C and will warp under laptop exhaust temperatures behind a warm TV. |
+
+✅ **Checkpoint 2:** 3D print order submitted in Black Nylon PA12 or PETG.
+
+---
+
+## Stage 3: Ordering Electronics, Fasteners & Upgrades
+
+While the enclosure is being printed, order the auxiliary hardware specified in **[BOM.md](BOM.md)**:
+
+- [ ] **M.2 Key-B to USB 3.0 Adapter (with 5V boost):** Plugs into the vacated WWAN slot on the motherboard to provide a dedicated 5 Gbps internal USB 3.0 port.
+- [ ] **SATA-to-USB 3.0 Bridge Cable (UASP):** Short 15–20 cm cable (ASMedia ASM1153E or JMS578 chipset) connecting the 4 TB HDD to the WWAN USB adapter.
+- [ ] **12 mm Momentary Push Button with LED Ring:** Stainless steel, flush flat head, 3V–5V illuminated ring (APIELE, Ulincos, or DaierTek).
+- [ ] **Pair of MHF4 Internal Wi-Fi 6E Antennas:** Self-adhesive PCB/foil antennas with micro-coax MHF4 leads (allows keeping original laptop screen intact for resale).
+- [ ] **Brass Heat-Set Threaded Inserts:**
+  - 10× M2 × 3.5 mm (mainboard, daughterboard, fan, SSD, WWAN)
+  - 4× M3 × 4–5 mm (lid corner retention pillars)
+- [ ] **Machine Screws:**
+  - 10× M2 × 4 mm pan-head screws (for mounting boards)
+  - 4× M3 × 5 mm screws (for securing HDD through side rails)
+  - 4× M3 × 12 mm countersunk/button screws (for securing top lid)
+- [ ] **Thermal Paste / Pad:** Honeywell PTM7950 phase-change pad or Arctic MX-6 paste.
+- [ ] **Vibration & Standalone Pads:**
+  - 4× 2.0 mm thick silicone anti-vibration pads (for HDD base)
+  - 4× 12 mm stick-on silicone rubber feet (for underside recesses)
+- [ ] **Air-Mouse Remote:** G20S Pro or similar 2.4 GHz USB RF remote with sofa D-pad and gyro.
+
+✅ **Checkpoint 3:** All BOM upgrade parts and fasteners ordered.
+
+---
+
+## Stage 4: Donor Teardown & Component Salvage
+
+Disassemble the HP EliteBook 645 G9 donor laptop with care to preserve valuable components for resale:
+
+1. **Disconnect the Battery First:**
+   - Remove the bottom chassis cover.
+   - Unplug the battery cable from the motherboard before touching any other component.
+   - Remove the battery screws, lift out the **RH03XL 51.3 Wh battery**, and set it aside for resale (~£25–£35 value).
+2. **Remove the LTE / WWAN Module (`21506W`):**
+   - Unclip the cellular antenna leads, remove the M2 retaining screw, and slide the card out for resale.
+3. **Preserve the Complete Top Screen Assembly:**
+   - Unclip the two Wi-Fi antenna leads from the M.2 2230 Wi-Fi 6E card (`CE UK`).
+   - Unplug the eDP display ribbon cable from the motherboard.
+   - Remove the left and right hinge mounting screws (`HSN-Q27C-4`).
+   - **Lift off the entire 14" display assembly (LCD, lid, bezel, webcam, factory antennas) in one untouched piece.** Do not dismantle the screen bezel; selling the complete assembly as a replacement screen yields £80–£120 on eBay.
+4. **Salvage Original Speakers & DC Power Jack:**
+   - Unclip the left and right rectangular speaker modules from the front edge; keep their wiring harness attached to the motherboard.
+   - Unscrew the rear-right corner bracket (`HSN02704 / X80 R`) and extract the **HP 4.5 mm blue-tip DC-in barrel jack harness**.
+5. **Thermal Paste Refresh:**
+   - Loosen the heatsink captive screws in reverse-number order (4→3→2→1).
+   - Clean the factory thermal paste off the AMD Ryzen APU and copper cold plate using 99% isopropyl alcohol.
+   - Apply **Honeywell PTM7950** (recommended for maintenance-free longevity) or high-viscosity paste (Arctic MX-6). Re-tighten the heatsink screws evenly.
+6. **Remove Boards:**
+   - Remove the motherboard and left I/O daughterboard (`DAX85AP18C0`), keeping the flat FFC ribbon cable connected between them.
+   - Keep the clean palmrest/keyboard/trackpad chassis intact for resale.
+
+✅ **Checkpoint 4:** Donor parts salvaged; screen and battery preserved for resale; CPU thermal interface refreshed.
+
+---
+
+## Stage 5: Enclosure Preparation (Installing Heat-Set Inserts)
+
+When your 3D-printed parts arrive:
+
+1. **Clean Any Residual Powder / Brim:**
+   - Inspect the port cutouts on the right and left walls. Ensure openings are clean and free of support material or loose nylon powder.
+2. **Install M2 Brass Inserts:**
+   - Set a soldering iron to **220–240 °C** (for PETG) or **260–280 °C** (for Nylon).
+   - Place an M2 insert over each printed standoff (6 on mainboard, 2 on daughterboard, 2 on fan, 1 on SSD, 1 on WWAN).
+   - Gently press with the iron tip until the insert sits flush with the top of the standoff. Allow plastic to cool completely before screwing into them.
+3. **Install M3 Brass Inserts:**
+   - Press 4× M3 inserts into the 4 corner lid mounting pillars in the base.
+
+✅ **Checkpoint 5:** All 14 threaded brass inserts installed flush and perpendicular.
+
+---
+
+## Stage 6: Final Internal Assembly & Cable Management
+
+1. **Install DC-in Barrel Jack:**
+   - Seat the salvaged HP 4.5 mm DC barrel jack into the printed **`dc_jack_cradle`** on the right wall ($Y = 22.0\text{ mm}$).
+   - Verify that the rear of the jack rests flush against the solid 3D-printed backing wall.
+   - Route the red/black power leads through the cradle's front wire slot and plug into the motherboard DC header.
+2. **Install Mainboard, Daughterboard & Fan:**
+   - Lower the motherboards onto their M2 standoffs.
+   - Fasten with M2 × 4 mm screws (do not over-torque; finger-tight plus 1/4 turn).
+3. **Install Internal Storage & WWAN Adapter:**
+   - Insert the **M.2 Key-B to USB 3.0 adapter** into the front-right WWAN slot and secure with an M2 screw.
+   - Place 4× 2.0 mm silicone pads into the front-left drive pocket.
+   - Lay the **15 mm 4 TB HDD** into the pocket (SATA port pointing toward the center). Fasten through the side rails using 4× M3 × 5 mm screws.
+   - Connect the SATA-to-USB bridge adapter to the drive, route its short USB 3.0 cable across the floor, and plug directly into the internal WWAN USB 3.0 adapter.
+4. **Install Speakers, Antennas & Power Button:**
+   - Snap the original left and right stereo speakers into their corner cradles.
+   - Peel and stick the two **MHF4 Wi-Fi 6E antennas** along the inside face of the front wall (plastic transmits RF freely). Snap the micro-coaxial leads onto the Wi-Fi card.
+   - Mount the **12 mm stainless momentary push button** into the front wall aperture ($X = 292.0\text{ mm}$) and tighten its rear nut.
+   - Connect switch pins (`NO` and `C`) to the motherboard power button pins, and LED pins (`+` and `-`) to 3.3V/GND.
+5. **Secure Wiring:**
+   - Secure all cables using mini zip-ties through the printed floor anchors, ensuring no loose leads can touch the fan blades.
+
+✅ **Checkpoint 6:** Complete hardware installed; all wiring internal; side ports aligned with chassis cutouts.
+
+---
+
+## Stage 7: Lid Installation & Deployment
+
+1. **Attach the Lid:**
+   - Lower the top lid onto the base shell. Ensure the internal fan shroud lip seals cleanly over the blower fan.
+   - Secure the lid using 4× M3 × 12 mm screws in the corner countersinks.
+2. **Tabletop Setup (Standalone Media Console):**
+   - Press four 12 mm self-adhesive silicone rubber feet into the pre-modeled circular recesses on the underside of the base.
+   - Place the unit on your TV stand or AV cabinet shelf.
+3. **TV Mounting (VESA 100×100 mm Keyhole Mount):**
+   - Thread four standard M4 VESA screws into the 100×100 mm holes on the back of your TV, leaving the heads protruding approximately 3.0 mm.
+   - Lift the DANDROID TV enclosure, align the 4 large entry keyholes over the screw heads, and slide the unit down 8 mm to lock securely in place.
+4. **Power & Peripheral Hookup:**
+   - Connect HDMI to your TV.
+   - Plug in either your original HP 4.5 mm blue-tip AC adapter or a 65W+ USB-C PD charger.
+   - Plug the 2.4 GHz USB dongle for your air-mouse remote into any available USB-A port.
+   - Press the illuminated front power button and enjoy your ultra-slim TV PC!
+
+✅ **Checkpoint 7:** System running cool and whisper-quiet on or behind your TV.

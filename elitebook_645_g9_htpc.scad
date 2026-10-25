@@ -50,57 +50,64 @@ main_board_outline = [
     [119, 148], [318, 148], [318, 28], [140, 28], [140, 42], [119, 62]
 ];
 
-// Main board screw holes (copper-ringed holes visible in photos; HP uses M2 x 2.5 screws)
+// Main board screw holes (calibrated from close-up tape photos; HP uses M2 x 2.5 screws)
 main_board_holes = [
-    [121, 141],  // Front-left, next to the SSD connector
-    [206, 143],  // Front-middle, next to the battery connector
-    [276, 145],  // Front-right, near the WWAN slot
-    [153,  39],  // Rear-left, at the end of the VRM strip
-    [305,  32]   // Rear-right, near the Wi-Fi card / hinge  (least certain)
+    [127, 141],  // Front-left copper hole (M2xL2.5), next to SSD connector
+    [209, 141],  // Front-middle copper hole (M2xL2.5), left of battery connector
+    [216,  92],  // Centre copper hole BETWEEN the two DDR4 SODIMM slots (revealed under RAM shield)
+    [276, 143],  // Front-right hole, just left of the WWAN M.2 connector
+    [158,  36],  // Rear-left copper hole (M2xL2.5), at left end of VRM inductors
+    [294,  33]   // Rear-right hole, near Wi-Fi 6E card / right hinge
 ];
 
-// Left I/O daughterboard (RJ-45 + USB-A + LAN magnetics), PCB X 7..33, Y 22..130
-daughter_outline = [[7, 22], [33, 22], [33, 130], [7, 130]];
-daughter_holes   = [[10.5, 124], [14.5, 50], [17, 26]];
+// Left I/O daughterboard (Model X85A-IO/B, DAX85AP18C0), PCB X 7..33, Y 24..135
+daughter_outline = [[7, 24], [33, 24], [33, 135], [7, 135]];
+daughter_holes   = [[9.5, 131], [16.0, 29]];
 
 // Thermal module (fan + heatsink + 2 heat pipes - one rigid assembly screwed over the CPU)
-fan_center     = [80.6, 67.0];  // Impeller centre
+fan_center     = [86.0, 64.0];  // Impeller centre (tape: 236 mm from right edge)
 fan_intake_r   = 24.0;          // Radius of the fan's intake opening (impeller ~49 mm)
-fan_housing    = [[35, 30], [132, 113]];  // Bounding box of the fan housing
-fan_top_z      = 12.0;          // Top of the fan housing above the inner floor (MEASURE)
-fan_holes      = [[38, 108], [128, 110], [100, 33]];  // Fan/heatsink fixing points to chassis - GUESSES
-fin_stack      = [[48, 12], [136, 30]];   // Heatsink fins along the hinge, exhausting rearward (-Y)
+fan_housing    = [[35, 30], [136, 113]];  // Bounding box of the fan housing
+fan_top_z      = 12.0;          // Top of the fan housing above the inner floor
+fan_holes      = [[36.5, 111.0], [38.0, 42.0], [131.0, 66.0]];  // Fan fixing tabs (from close-up photos)
+fin_stack      = [[52, 12], [140, 30]];   // Heatsink fins along the hinge, exhausting rearward (-Y)
 cpu_plate      = [[183, 50], [248, 84]];  // CPU cold plate / 4-screw frame
 
 // Other components (bounding boxes, laptop frame)
-ram_shield     = [[141, 87], [297, 138]];  // 2x DDR4 SODIMM under black shield
-ssd_box        = [[31, 118], [119, 138]];  // M.2 2280 NVMe, connector at right end (X~119)
-ssd_screw      = [33, 128];                // SSD far-end screw (goes into a chassis post, not the board)
-ssd_post_h     = pcb_top + 1.5;            // Post height for the SSD end screw - MEASURE
-wlan_box       = [[284, 46], [308, 72]];   // M.2 2230 Wi-Fi card
-wwan_box       = [[284, 149], [318, 190]]; // M.2 WWAN module (optional)
-wwan_screw     = [301, 188];
+ram_shield     = [[141, 87], [297, 138]];  // 2x DDR4 SODIMM (green sticks under black shield)
+ssd_box        = [[33, 116], [121, 138]];  // M.2 2280 NVMe, connector at right end (X~121)
+ssd_screw      = [35.0, 126.0];            // SSD far-end screw (tape: 96 mm from front -> Y=126)
+ssd_post_h     = pcb_top + 1.5;            // Post height for the SSD end screw
+wlan_box       = [[282, 46], [306, 72]];   // M.2 2230 Wi-Fi 6E card (CE UK)
+wwan_box       = [[282, 146], [314, 188]]; // M.2 WWAN slot (used for M.2 Key-B to USB 3.0 5V boost)
+wwan_screw     = [298, 186];
 ribbon_box     = [[33, 100], [121, 118]];  // Daughterboard FFC ribbon (runs under the SSD)
 
 /* [Ports] - [Y_centre, width, height, Z_centre above board top] */
-// Right wall, from hinge forward: USB-C, USB-A, USB-A, HDMI (from photos)
+// Right wall, from hinge (Y=0) forward (measured directly off close-up photo tape):
+//   42..56 mm  = USB-A #1 (centre 49.0)
+//   63..77 mm  = USB-A #2 (centre 70.0)
+//   85..95 mm  = USB-C PD power + DP 1.4 (centre 90.0)
+//  100..116 mm = HDMI 2.0 (centre 108.0)
 right_ports = [
-    [ 45.5, 10.0,  4.6, 1.5],  // USB-C 10 Gbps (USB PD power input + DP 1.4)
-    [ 58.5, 14.6,  7.2, 2.0],  // USB-A 5 Gbps
-    [ 78.5, 14.6,  7.2, 2.0],  // USB-A 5 Gbps
-    [ 99.5, 16.2,  7.0, 2.0]   // HDMI 2.0
+    [ 49.0, 14.6,  7.2, 2.0],  // USB-A 5 Gbps (#1, rear-most)
+    [ 70.0, 14.6,  7.2, 2.0],  // USB-A 5 Gbps (#2, middle)
+    [ 90.0, 10.0,  4.6, 1.5],  // USB-C 10 Gbps (USB PD power input + DP 1.4)
+    [108.0, 16.2,  7.0, 2.0]   // HDMI 2.0
 ];
-// Left wall: RJ-45 (rear, drop-jaw) and USB-A on the daughterboard
+// Left wall (daughterboard X85A-IO/B, measured from close-up tape):
+//   33..50 mm = RJ-45 drop-jaw (centre 41.5)
+//   59..73 mm = USB-A 5 Gbps (centre 66.0)
 left_ports = [
-    [ 38.5, 17.0, 14.0, 1.8],  // RJ-45 Gigabit Ethernet
-    [ 64.0, 14.6,  7.2, 2.0]   // USB-A 5 Gbps
+    [ 41.5, 17.0, 14.0, 1.8],  // RJ-45 Gigabit Ethernet
+    [ 66.0, 14.6,  7.2, 2.0]   // USB-A 5 Gbps
 ];
 // 3.5 mm audio jack: location not identified in the photos (possibly right side, ~Y 116)
 include_audio_cutout = false;
 audio_port = [116.0, 6.5, 6.5, 2.0];
 
 /* [2.5" drive in the old battery bay - connected internally to WWAN M.2-to-USB] */
-drive_x0       = 22.0;    // Drive body start (connector on RIGHT end at X = 122, facing WWAN slot)
+drive_x0       = 20.0;    // Drive body start (connector on RIGHT end at X = 120, facing WWAN slot)
 drive_y0       = 143.0;
 drive_len      = 100.0;   // SFF-8201
 drive_wid      = 69.85;
@@ -388,8 +395,11 @@ module internal_hardware_mockup() {
         at([cpu_plate[1][0] - 6, 58 + dy], pcb_top + 3.5) sphere(d = 6);
     }
 
-    // RAM shield, SSD, ribbon, Wi-Fi, WWAN
-    color("#111111") box_at(ram_shield, pcb_top, 4.5);
+    // Dual DDR4 SODIMMs (revealed under the black mylar shield in close-up photos)
+    color("#15803d") box_at([[142, 88], [210, 118]], pcb_top + 1.2, 3.2);
+    color("#15803d") box_at([[222, 88], [290, 118]], pcb_top + 1.2, 3.2);
+    color("#1f2937") for (sx = [148, 165, 182, 198, 228, 245, 262, 278])
+        at([sx, 95], pcb_top + 4.4) cube([7, 10, 0.8]);
     color("#e8c9b0") box_at(ribbon_box, standoff_h - 1.0, 0.3);
     color("#1f2937") box_at(ssd_box, pcb_top + 1.0, 2.3);
     color("#f8fafc") box_at([[ssd_box[0][0] + 50, ssd_box[0][1] + 2], [ssd_box[1][0] - 8, ssd_box[1][1] - 2]], pcb_top + 3.3, 0.1);

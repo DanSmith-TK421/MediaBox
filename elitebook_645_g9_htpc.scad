@@ -240,33 +240,44 @@ module vesa_ears() {
     }
 }
 
+// "DANDROID TV" wordmark with the O drawn as a play button, centred on the origin (2D)
+module dandroid_wordmark(size = 5.2) {
+    k = size / 5.2;  // Measurements below are at size 5.2: ink spans X 0.48..51.70, the O is centred at X 30.15
+    translate([-26.09 * k, 0]) difference() {
+        union() {
+            text("DANDROID TV", size = size, font = "Liberation Sans:style=Bold", spacing = 1.06, valign = "center");
+            translate([30.15 * k, 0]) scale([k, 0.93 * k]) circle(d = 4.3);
+        }
+        translate([30.15 * k, 0]) scale(k) polygon([[-0.9, -1.25], [-0.9, 1.25], [1.35, 0]]);
+    }
+}
+
+// Droid-head TV emblem: robot dome with eyes and antennae over a TV screen with a play button.
+// About 19 mm wide and 23.5 mm tall, centred on the origin (2D)
+module droid_tv_emblem() {
+    translate([0, -3.25]) {
+        difference() {
+            union() {
+                translate([0, 4.5]) intersection() { circle(r = 9); translate([-9, 0]) square([18, 9]); }  // dome
+                translate([0, -2.5]) offset(r = 1.2) square([15.6, 9.6], center = true);                   // screen body
+            }
+            for (ex = [-3.4, 3.4]) translate([ex, 8.2]) circle(r = 1.1);                // eyes
+            translate([0, 4.6]) square([22, 1.0], center = true);                       // neck gap
+            translate([0, -2.5]) offset(r = 0.6) square([12, 6.6], center = true);      // screen window
+        }
+        translate([0.6, -2.5]) polygon([[-2, -2.6], [-2, 2.6], [2.8, 0]]);              // play button
+        for (s = [-1, 1]) rotate(s * 28) translate([-0.55, 11.6]) square([1.1, 3.6]);   // antennae
+    }
+}
+
 module dandroid_tv_front_badge() {
-    // Debossed 0.8 mm into the outer front face (Y = total_w). The cut starts outside the
-    // face and runs inward; the 2D artwork is mirrored because +X runs to the viewer's LEFT
-    // when looking at the front, so it reads correctly from the power-button side.
-    translate([120, total_w + 0.5, floor_thick + pwr_btn_z])
+    // Wordmark debossed 0.8 mm into the outer front face (Y = total_w), centred on the face.
+    // The cut starts outside the face and runs inward; the artwork is mirrored because +X runs
+    // to the viewer's LEFT when looking at the front, so it reads correctly from that side.
+    translate([total_l / 2, total_w + 0.5, floor_thick + pwr_btn_z])
     rotate([90, 0, 0])
     linear_extrude(1.3)
-    translate([-66, 0]) mirror([1, 0]) {
-        // Stylized TV & Android Antennas Logo Emblem (scaled to stay inside the 23 mm wall)
-        translate([-62, 0, 0]) scale(0.75) {
-            // TV Screen Frame
-            difference() {
-                hull() for (dx = [-7, 7], dy = [-4.5, 4.5]) translate([dx, dy]) circle(r = 1.2);
-                hull() for (dx = [-5.5, 5.5], dy = [-3.0, 3.0]) translate([dx, dy]) circle(r = 0.8);
-            }
-            // Screen stand
-            translate([-3.5, -7.0]) square([7, 1.2]);
-            // Twin angled antennas
-            rotate([0, 0, 28])  translate([-0.6, 5.0]) square([1.2, 5.0]);
-            rotate([0, 0, -28]) translate([-0.6, 5.0]) square([1.2, 5.0]);
-            translate([-3.0, 9.8]) circle(r = 1.0);
-            translate([3.0, 9.8])  circle(r = 1.0);
-        }
-        // "DANDROID TV" Logotype
-        translate([-48, -2.8, 0])
-            text("DANDROID TV", size = 6.0, font = "Liberation Sans:style=Bold", spacing = 1.06);
-    }
+    mirror([1, 0]) dandroid_wordmark(7.0);
 }
 
 module vesa_keyhole(x, y) {
@@ -436,25 +447,13 @@ module enclosure_lid() {
         translate([cx(cpu_grille[0][0]), cy(cpu_grille[0][1]), -0.5]) hex_grille(cpu_grille[1], 5.0, 1.6, lid_thick + 1);
         translate([cx(drive_grille[0][0]), cy(drive_grille[0][1]), -0.5]) hex_grille(drive_grille[1], 5.0, 1.6, lid_thick + 1);
 
-        // Top lid debossed "DANDROID TV" emblem near the front edge, rotated 180 degrees
-        // about its own centre so it reads correctly when facing the front (power button) face
-        translate([205, 178, lid_thick - 0.6])
+        // Top lid debossed droid-TV emblem + wordmark near the front edge, rotated 180 degrees
+        // so it reads correctly when facing the front (power button) face
+        translate([182, 180, lid_thick - 0.6])
         linear_extrude(1.0)
-        translate([-23, 1.6]) rotate(180) translate([23, -1.6]) {
-            // Stylized TV & Antennas
-            translate([-48, 0]) {
-                difference() {
-                    hull() for (dx = [-6, 6], dy = [-4, 4]) translate([dx, dy]) circle(r = 1.0);
-                    hull() for (dx = [-4.6, 4.6], dy = [-2.6, 2.6]) translate([dx, dy]) circle(r = 0.6);
-                }
-                translate([-2.5, -6.0]) square([5, 1.0]);
-                rotate([0, 0, 28])  translate([-0.5, 4.2]) square([1.0, 4.2]);
-                rotate([0, 0, -28]) translate([-0.5, 4.2]) square([1.0, 4.2]);
-                translate([-2.6, 8.4]) circle(r = 0.8);
-                translate([2.6, 8.4])  circle(r = 0.8);
-            }
-            translate([-36, -2.4])
-                text("DANDROID TV", size = 5.2, font = "Liberation Sans:style=Bold", spacing = 1.06);
+        rotate(180) {
+            translate([-31, 0]) droid_tv_emblem();
+            translate([12, 0]) dandroid_wordmark(5.2);
         }
     }
 }

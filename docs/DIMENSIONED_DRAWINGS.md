@@ -80,7 +80,7 @@ RJ-45 Drop-Jaw Gigabit Ethernet          USB-A 3.0 (5 Gbps)
 
 * **Front Wall**:
   * Power Button Aperture: **$X = 292.0\text{ mm}$**, $Z = 12.5\text{ mm}$ above bottom face, $\varnothing 12.2\text{ mm}$ bore for M12 stainless illuminated button (near front-right corner, cleanly avoiding all components).
-  * Debossed Front Wordmark: "DANDROID TV" with the O drawn as a play button, centred on the front face. The droid-head TV emblem and the wordmark are also on the lid, by the front edge.
+  * Debossed Front Logo: the droid-head TV emblem (17 mm tall) and the "DANDROID TV" wordmark (O drawn as a play button) at the opposite end of the front face from the power button, at the button's height and the same gap to the end of the face. The emblem and wordmark are also on the lid, by the front edge.
   * Sleek Solid Fascia: Front vertical intake slots removed for an executive, dust-resistant front profile (intake drawn through top lid hex grilles).
 * **VESA Mounting**:
   * **Integrated Underside VESA $100 \times 100\text{ mm}$ Keyholes**:

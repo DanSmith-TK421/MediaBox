@@ -6,26 +6,28 @@ This document provides full mechanical dimensions, datum references, and a **1:1
 
 ## 1. Printable 1:1 Scale Paper Template
 
-> 📄 **Direct File**: [`docs/1_TO_1_PRINTABLE_ALIGNMENT_TEMPLATE.svg`](1_TO_1_PRINTABLE_ALIGNMENT_TEMPLATE.svg)
+> 📄 **Print these** (generated from the `.scad` by [`tools/make_alignment_template.py`](../tools/make_alignment_template.py)):
+> - [`ALIGNMENT_TEMPLATE_A4_TILED.pdf`](ALIGNMENT_TEMPLATE_A4_TILED.pdf): 4 × A4 landscape sheets to tape together, plus a check sheet
+> - [`ALIGNMENT_TEMPLATE_A3.pdf`](ALIGNMENT_TEMPLATE_A3.pdf): 1 × A3 landscape sheet, plus a check sheet
+> - [`1_TO_1_PRINTABLE_ALIGNMENT_TEMPLATE.svg`](1_TO_1_PRINTABLE_ALIGNMENT_TEMPLATE.svg): the same drawing for on-screen viewing
+>
+> After changing any hardware position in the `.scad`, run `python tools/make_alignment_template.py` and reprint.
 
 ### How to Validate Using Paper (Zero 3D Print Cost):
-1. Open [`1_TO_1_PRINTABLE_ALIGNMENT_TEMPLATE.svg`](1_TO_1_PRINTABLE_ALIGNMENT_TEMPLATE.svg) in any web browser (Chrome, Edge, Firefox) or image viewer.
-2. Press **Print (`Ctrl+P`)** and ensure:
-   - **Scale**: Select **`100%`** or **`Actual Size`** (do **NOT** choose *"Fit to Page"*).
-   - If printing on standard A4 paper, you can print the left and right halves using "Poster" mode or print A3 if available.
-3. **Scale Verification Check**: Place a physical ruler over the **Calibration Bar** at the top. It **must measure exactly 100.0 mm**.
-4. **Dry-Fit Motherboard**:
-   - Lay the bare HP system board directly onto the printed sheet, aligning the PCB edges with the grey boundary lines.
-   - Look through the screw holes in your PCB: every hole should center precisely over the **red crosshairs (`MB-1` through `MB-6`)**.
-   - Lay the left daughterboard (`X85A-IO/B`) over the **blue crosshairs (`DB-1` and `DB-2`)**.
-   - Lay the blower fan over the **green crosshairs (`FAN-1` through `FAN-3`)**.
+1. Open a PDF and print it at **`Actual size`** / **`100%`** (do **NOT** choose *"Fit to page"*).
+2. **Scale Verification Check**: The 100 mm calibration bar (A3) or the 50 mm bar on each A4 sheet must measure exactly right.
+3. **A4 only**: Trim each sheet along its magenta *CUT* edge, overlay it on its neighbour so the magenta targets and grid line up, and tape.
+4. **Dry-Fit**: The drawing uses the same view as photo `PXL_20261025_100633829.jpg`: hinge edge at the bottom, RJ-45 daughterboard on the left. Lay the bare boards components-up (keyboard side on the paper).
+   - Every main board hole should sit over a **red crosshair (`MB-1` to `MB-6`)**, and the board edge should follow the dashed navy outline.
+   - The daughterboard (`X85A-IO/B`) goes over the **blue crosshairs (`DB-1`, `DB-2`)**, and the fan, SSD and WWAN screw positions are the **green crosshairs**.
+   - Record any offsets on the check sheet (last page of each PDF).
 
 ---
 
 ## 2. Standoff & Mounting Hole Coordinate Table
 
-All coordinates are in millimeters from the inside cavity datum:
-- **Origin $(0,0)$**: Inside bottom-left corner of the enclosure cavity.
+All coordinates are in millimeters in the `.scad` **laptop frame**:
+- **Origin $(0,0)$**: The laptop's left-rear outer corner (left outer edge, hinge edge). The enclosure's inner cavity corner is at $(2, 2)$ and its outer corner at $(-1, -1)$.
 - **$+X$**: Towards the right wall (ports side).
 - **$+Y$**: Towards the front wall (battery / power button side).
 - **$Z=0$**: Top surface of the $3.0\text{ mm}$ enclosure floor.

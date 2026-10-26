@@ -33,13 +33,15 @@ Perform these steps **while the donor laptop's screen and keyboard are still int
 
 Before submitting the CAD models to a print service, validate the physical hardware against our calibrated layout using a regular home or office 2D paper printer.
 
-1. **Open and Print the 2D Template:**
-   - Open [`docs/1_TO_1_PRINTABLE_ALIGNMENT_TEMPLATE.svg`](1_TO_1_PRINTABLE_ALIGNMENT_TEMPLATE.svg) in a browser or vector viewer (Inkscape/Illustrator).
-   - Print onto standard A4 paper at **100% scale ("Actual Size" — do NOT select "Fit to Page")**.
+1. **Print the 2D Template:**
+   - A4 printer: print [`ALIGNMENT_TEMPLATE_A4_TILED.pdf`](ALIGNMENT_TEMPLATE_A4_TILED.pdf) (4 sheets + check sheet). Trim along the magenta *CUT* edges and tape the sheets together so the magenta targets line up.
+   - A3 printer: print [`ALIGNMENT_TEMPLATE_A3.pdf`](ALIGNMENT_TEMPLATE_A3.pdf).
+   - Always print at **100% scale ("Actual size" — do NOT select "Fit to page")**.
 2. **Verify Scale:**
-   - Place a ruler against the **100.0 mm calibration bar** printed at the top of the sheet. Confirm that it measures exactly 100.0 mm.
+   - Measure the **100 mm calibration bar** (A3) or the **50 mm check bar** on each A4 sheet with a ruler.
 3. **Dry-Fit Donor Components:**
-   - Lay the bare motherboard over the **red crosshairs (`MB-1` through `MB-6`)**. Check that the PCB mounting holes line up with the printed crosshairs.
+   - The template matches the teardown photo view: hinge edge at the bottom, RJ-45 on the left. Lay the boards components-up.
+   - Lay the bare motherboard over the **red crosshairs (`MB-1` through `MB-6`)**. Check that the PCB mounting holes line up with the printed crosshairs, and record any offsets on the check sheet.
    - Lay the left daughterboard (`X85A-IO/B`) over the **blue crosshairs (`DB-1` and `DB-2`)**.
    - Lay the blower fan over the **green crosshairs (`FAN-1` through `FAN-3`)**.
    - Check the right wall port openings (DC-in, USB-A, USB-C, HDMI) against the motherboard connectors.

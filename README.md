@@ -57,8 +57,12 @@ Converts an **HP EliteBook 645 G9** (AMD Ryzen 5000U APU) into an ultra-slim, VE
 ```
 ├── README.md                      # Project overview and current status
 ├── elitebook_645_g9_htpc.scad     # Parametric OpenSCAD CAD source (v3)
-├── Open_in_OpenSCAD.bat           # Quick launcher for OpenSCAD
+├── Open_in_OpenSCAD.bat           # Quick launcher (portable OpenSCAD 2021.01 in %LOCALAPPDATA%\Programs)
+├── tools/
+│   └── make_alignment_template.py # Regenerates the 1:1 templates from the .scad (stdlib Python)
 ├── docs/
+│   ├── ALIGNMENT_TEMPLATE_A4_TILED.pdf         # 1:1 template, 4 x A4 sheets to tape + check sheet
+│   ├── ALIGNMENT_TEMPLATE_A3.pdf               # 1:1 template, 1 x A3 sheet + check sheet
 │   ├── 1_TO_1_PRINTABLE_ALIGNMENT_TEMPLATE.svg # 1:1 scale printable 2D paper dry-fit template
 │   ├── BOM.md                                  # Bill of materials and hardware sourcing
 │   ├── BUILD_GUIDE.md                          # Print-to-order guide and assembly checklist

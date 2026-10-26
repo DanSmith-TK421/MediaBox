@@ -1,167 +1,602 @@
-﻿<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="360mm" height="260mm" viewBox="0 0 360 260" version="1.1">
-  <style>
-    .border { fill: none; stroke: #1e293b; stroke-width: 0.8; }
-    .cavity { fill: #f8fafc; stroke: #64748b; stroke-width: 0.5; stroke-dasharray: 2,2; }
-    .mb-hole { fill: #ef4444; stroke: #991b1b; stroke-width: 0.3; }
-    .db-hole { fill: #3b82f6; stroke: #1d4ed8; stroke-width: 0.3; }
-    .fan-hole { fill: #10b981; stroke: #047857; stroke-width: 0.3; }
-    .drive { fill: #e2e8f0; stroke: #475569; stroke-width: 0.6; }
-    .ram { fill: #dcfce7; stroke: #16a34a; stroke-width: 0.5; }
-    .port { fill: #fef08a; stroke: #ca8a04; stroke-width: 0.5; }
-    .crosshair { stroke: #0f172a; stroke-width: 0.25; }
-    .dim-line { stroke: #64748b; stroke-width: 0.25; stroke-dasharray: 1,1; }
-    .text { font-family: "Segoe UI", Arial, sans-serif; font-size: 3.2px; fill: #0f172a; }
-    .title { font-family: "Segoe UI", Arial, sans-serif; font-size: 5.5px; font-weight: bold; fill: #0f172a; }
-    .sub { font-family: "Segoe UI", Arial, sans-serif; font-size: 2.8px; fill: #475569; }
-    .label-mb { font-family: "Segoe UI", Arial, sans-serif; font-size: 2.4px; fill: #991b1b; font-weight: bold; }
-    .label-db { font-family: "Segoe UI", Arial, sans-serif; font-size: 2.4px; fill: #1d4ed8; font-weight: bold; }
-  </style>
-  <!-- Header & Instructions -->
-  <text x="20" y="12" class="title">HP EliteBook 645 G9 HTPC - 1:1 Physical Alignment Template</text>
-  <text x="20" y="17" class="sub">PRINT AT 100% SCALE (DO NOT FIT TO PAGE). Measure calibration bar below with a physical ruler before placing board.</text>
-  <!-- 100 mm Scale Bar -->
-  <g transform="translate(220, 7)">
-    <rect x="0" y="0" width="100" height="6" fill="none" stroke="#0f172a" stroke-width="0.5"/>
-    <rect x="0" y="0" width="50" height="6" fill="#0f172a"/>
-    <text x="25" y="4.2" fill="#ffffff" font-size="2.6px" text-anchor="middle">50 mm</text>
-    <text x="75" y="4.2" fill="#0f172a" font-size="2.6px" text-anchor="middle">50 mm</text>
-    <text x="50" y="9.5" class="sub" text-anchor="middle">CALIBRATION BAR (MUST BE EXACTLY 100 mm ON PAPER)</text>
-  </g>
-  <!-- Enclosure Inner Cavity (318 x 214 mm) -->
-  <rect x="20" y="25" width="318" height="214" class="cavity" rx="3"/>
-  <rect x="17" y="22" width="324" height="220" class="border" rx="5"/>
-  <text x="25" y="33" class="sub">REAR (HINGE / EXHAUST SIDE, Y = 0)</text>
-  <text x="25" y="235" class="sub">FRONT (BATTERY SIDE, Y = 214 mm)</text>
-  <text x="25" y="132" class="sub" transform="rotate(-90 25 132)">LEFT WALL (RJ-45 / USB)</text>
-  <text x="333" y="132" class="sub" transform="rotate(90 333 132)">RIGHT WALL (USB-C / HDMI)</text>
-  <!-- Fin Stack & Fan -->
-  <rect x="72" y="37" width="88" height="18" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.4"/>
-  <text x="116" y="47" class="sub" text-anchor="middle">HEATSINK EXHAUST FIN STACK (X: 52-140 mm)</text>
-  <circle cx="106" cy="89" r="24" fill="none" stroke="#94a3b8" stroke-width="0.5 stroke-dasharray="2,2"/>
-  <text x="106" y="90" class="sub" text-anchor="middle">BLOWER FAN ROTOR</text>
-  <!-- DDR4 SODIMMs -->
-  <rect x="162" y="113" width="68" height="30" class="ram"/>
-  <text x="196" y="129" class="sub" text-anchor="middle">DDR4 SODIMM #1</text>
-  <rect x="242" y="113" width="68" height="30" class="ram"/>
-  <text x="276" y="129" class="sub" text-anchor="middle">DDR4 SODIMM #2</text>
-  <!-- 2.5 Inch HDD Bay -->
-  <rect x="40" y="168" width="100" height="69.85" class="drive" rx="1.5"/>
-  <text x="90" y="200" class="sub" text-anchor="middle" font-weight="bold">2.5" 15 mm 4 TB HDD (100 x 69.85 mm)</text>
-  <text x="90" y="207" class="sub" text-anchor="middle">SATA Connector on Right End (X = 120 mm)</text>
-  <!-- Left Ports -->
-  <rect x="17" y="58" width="3" height="17" class="port"/>
-  <text x="23" y="67.5" class="text">RJ-45 (Y: 33-50 mm)</text>
-  <rect x="17" y="83.7" width="3" height="14.6" class="port"/>
-  <text x="23" y="92" class="text">USB-A (Y: 59-73 mm)</text>
-  <!-- Right Ports -->
-  <rect x="338" y="66.7" width="3" height="14.6" class="port"/>
-  <text x="335" y="75" class="text" text-anchor="end">USB-A #1 (Y: 42-56 mm)</text>
-  <rect x="338" y="87.7" width="3" height="14.6" class="port"/>
-  <text x="335" y="96" class="text" text-anchor="end">USB-A #2 (Y: 63-77 mm)</text>
-  <rect x="338" y="110" width="3" height="10.0" class="port"/>
-  <text x="335" y="116" class="text" text-anchor="end">USB-C PD (Y: 85-95 mm)</text>
-  <rect x="338" y="124.9" width="3" height="16.2" class="port"/>
-  <text x="335" y="134" class="text" text-anchor="end">HDMI 2.0 (Y: 100-116 mm)</text>
-  <g transform="translate(145, 164)">
-    <line x1="-5" y1="0" x2="5" y2="0" class="crosshair"/>
-    <line x1="0" y1="-5" x2="0" y2="5" class="crosshair"/>
-    <circle cx="0" cy="0" r="1.1" class="mb-hole"/>
-    <circle cx="0" cy="0" r="2.9" fill="none" stroke="#94a3b8" stroke-width="0.2 stroke-dasharray="1,1"/>
-    <text x="4" y="-2.5" class="label-mb">MB-1 (Front-Left) (127, 141)</text>
-  </g>
-  <g transform="translate(227, 164)">
-    <line x1="-5" y1="0" x2="5" y2="0" class="crosshair"/>
-    <line x1="0" y1="-5" x2="0" y2="5" class="crosshair"/>
-    <circle cx="0" cy="0" r="1.1" class="mb-hole"/>
-    <circle cx="0" cy="0" r="2.9" fill="none" stroke="#94a3b8" stroke-width="0.2 stroke-dasharray="1,1"/>
-    <text x="4" y="-2.5" class="label-mb">MB-2 (Front-Mid) (209, 141)</text>
-  </g>
-  <g transform="translate(234, 115)">
-    <line x1="-5" y1="0" x2="5" y2="0" class="crosshair"/>
-    <line x1="0" y1="-5" x2="0" y2="5" class="crosshair"/>
-    <circle cx="0" cy="0" r="1.1" class="mb-hole"/>
-    <circle cx="0" cy="0" r="2.9" fill="none" stroke="#94a3b8" stroke-width="0.2 stroke-dasharray="1,1"/>
-    <text x="4" y="-2.5" class="label-mb">MB-3 (RAM Center) (216, 92)</text>
-  </g>
-  <g transform="translate(294, 166)">
-    <line x1="-5" y1="0" x2="5" y2="0" class="crosshair"/>
-    <line x1="0" y1="-5" x2="0" y2="5" class="crosshair"/>
-    <circle cx="0" cy="0" r="1.1" class="mb-hole"/>
-    <circle cx="0" cy="0" r="2.9" fill="none" stroke="#94a3b8" stroke-width="0.2 stroke-dasharray="1,1"/>
-    <text x="4" y="-2.5" class="label-mb">MB-4 (Front-Right) (276, 143)</text>
-  </g>
-  <g transform="translate(176, 59)">
-    <line x1="-5" y1="0" x2="5" y2="0" class="crosshair"/>
-    <line x1="0" y1="-5" x2="0" y2="5" class="crosshair"/>
-    <circle cx="0" cy="0" r="1.1" class="mb-hole"/>
-    <circle cx="0" cy="0" r="2.9" fill="none" stroke="#94a3b8" stroke-width="0.2 stroke-dasharray="1,1"/>
-    <text x="4" y="-2.5" class="label-mb">MB-5 (Rear-Left VRM) (158, 36)</text>
-  </g>
-  <g transform="translate(312, 56)">
-    <line x1="-5" y1="0" x2="5" y2="0" class="crosshair"/>
-    <line x1="0" y1="-5" x2="0" y2="5" class="crosshair"/>
-    <circle cx="0" cy="0" r="1.1" class="mb-hole"/>
-    <circle cx="0" cy="0" r="2.9" fill="none" stroke="#94a3b8" stroke-width="0.2 stroke-dasharray="1,1"/>
-    <text x="4" y="-2.5" class="label-mb">MB-6 (Rear-Right WiFi) (294, 33)</text>
-  </g>
-  <g transform="translate(27.5, 154)">
-    <line x1="-5" y1="0" x2="5" y2="0" class="crosshair"/>
-    <line x1="0" y1="-5" x2="0" y2="5" class="crosshair"/>
-    <circle cx="0" cy="0" r="1.1" class="db-hole"/>
-    <circle cx="0" cy="0" r="2.9" fill="none" stroke="#94a3b8" stroke-width="0.2 stroke-dasharray="1,1"/>
-    <text x="4" y="-2.5" class="label-db">DB-1 (Front) (9.5, 131)</text>
-  </g>
-  <g transform="translate(34, 52)">
-    <line x1="-5" y1="0" x2="5" y2="0" class="crosshair"/>
-    <line x1="0" y1="-5" x2="0" y2="5" class="crosshair"/>
-    <circle cx="0" cy="0" r="1.1" class="db-hole"/>
-    <circle cx="0" cy="0" r="2.9" fill="none" stroke="#94a3b8" stroke-width="0.2 stroke-dasharray="1,1"/>
-    <text x="4" y="-2.5" class="label-db">DB-2 (Rear) (16, 29)</text>
-  </g>
-  <g transform="translate(54.5, 134)">
-    <line x1="-5" y1="0" x2="5" y2="0" class="crosshair"/>
-    <line x1="0" y1="-5" x2="0" y2="5" class="crosshair"/>
-    <circle cx="0" cy="0" r="1.1" class="fan-hole"/>
-    <circle cx="0" cy="0" r="2.9" fill="none" stroke="#94a3b8" stroke-width="0.2 stroke-dasharray="1,1"/>
-    <text x="4" y="-2.5" class="text">FAN-1 (36.5, 111)</text>
-  </g>
-  <g transform="translate(56, 65)">
-    <line x1="-5" y1="0" x2="5" y2="0" class="crosshair"/>
-    <line x1="0" y1="-5" x2="0" y2="5" class="crosshair"/>
-    <circle cx="0" cy="0" r="1.1" class="fan-hole"/>
-    <circle cx="0" cy="0" r="2.9" fill="none" stroke="#94a3b8" stroke-width="0.2 stroke-dasharray="1,1"/>
-    <text x="4" y="-2.5" class="text">FAN-2 (38, 42)</text>
-  </g>
-  <g transform="translate(149, 89)">
-    <line x1="-5" y1="0" x2="5" y2="0" class="crosshair"/>
-    <line x1="0" y1="-5" x2="0" y2="5" class="crosshair"/>
-    <circle cx="0" cy="0" r="1.1" class="fan-hole"/>
-    <circle cx="0" cy="0" r="2.9" fill="none" stroke="#94a3b8" stroke-width="0.2 stroke-dasharray="1,1"/>
-    <text x="4" y="-2.5" class="text">FAN-3 (131, 66)</text>
-  </g>
-  <g transform="translate(53, 149)">
-    <line x1="-5" y1="0" x2="5" y2="0" class="crosshair"/>
-    <line x1="0" y1="-5" x2="0" y2="5" class="crosshair"/>
-    <circle cx="0" cy="0" r="1.1" class="fan-hole"/>
-    <circle cx="0" cy="0" r="2.9" fill="none" stroke="#94a3b8" stroke-width="0.2 stroke-dasharray="1,1"/>
-    <text x="4" y="-2.5" class="text">SSD Screw (35, 126)</text>
-  </g>
-  <g transform="translate(316, 209)">
-    <line x1="-5" y1="0" x2="5" y2="0" class="crosshair"/>
-    <line x1="0" y1="-5" x2="0" y2="5" class="crosshair"/>
-    <circle cx="0" cy="0" r="1.1" class="fan-hole"/>
-    <circle cx="0" cy="0" r="2.9" fill="none" stroke="#94a3b8" stroke-width="0.2 stroke-dasharray="1,1"/>
-    <text x="4" y="-2.5" class="text">WWAN Adapter Screw (298, 186)</text>
-  </g>
-  <!-- Legend -->
-  <g transform="translate(155, 173)">
-    <rect x="0" y="0" width="170" height="38" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.5 rx="2"/>
-    <text x="6" y="7" class="text" font-weight="bold">HOW TO USE THIS 1:1 VALIDATION TEMPLATE:</text>
-    <text x="6" y="13" class="sub">1. Print this file at 100% scale (or A3/tiled A4 with 'Actual Size' selected).</text>
-    <text x="6" y="18" class="sub">2. Check the top scale bar with a ruler: it MUST measure exactly 100 mm.</text>
-    <text x="6" y="23" class="sub">3. Lay the bare motherboard, daughterboard, and fan directly over the red/blue crosshairs.</text>
-    <text x="6" y="28" class="sub">4. Red dots = Mainboard (M2) | Blue dots = Daughterboard | Green dots = Fan &amp; SSD</text>
-    <text x="6" y="33" class="sub">5. Push a pin or pencil through the crosshairs into the PCB holes to verify alignment.</text>
-  </g>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="374mm" height="278mm" viewBox="0 0 374 278">
+  <title>EliteBook 645 G9 HTPC alignment template</title>
+  <rect width="374" height="278" fill="#ffffff"/>
+  <text x="8.000" y="8.000" font-family="Helvetica, Arial, sans-serif" font-size="5" fill="#0f172a" text-anchor="start" font-weight="bold">HP EliteBook 645 G9 HTPC - 1:1 board alignment template</text>
+  <text x="8.000" y="13.500" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#0f172a" text-anchor="start">Generated from elitebook_645_g9_htpc.scad on 2026-10-26. Print at 100 % / &quot;Actual size&quot; - never &quot;Fit to page&quot; - and measure the 100 mm bar before trusting anything.</text>
+  <text x="8.000" y="17.500" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#0f172a" text-anchor="start">View matches photo PXL_20261025_100633829: hinge edge at the BOTTOM, RJ-45 daughterboard on the LEFT. Lay the bare boards components-UP (keyboard side on the paper).</text>
+  <text x="8.000" y="21.500" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#0f172a" text-anchor="start">Coordinates are the .scad laptop frame: X = mm from the laptop's left outer edge, Y = mm from the hinge edge. The rulers and 10 mm grid use the same frame.</text>
+  <path d="M262.000,4.000 L272.000,4.000 L272.000,8.000 L262.000,8.000 Z" fill="#0f172a" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M272.000,4.000 L282.000,4.000 L282.000,8.000 L272.000,8.000 Z" fill="#ffffff" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M282.000,4.000 L292.000,4.000 L292.000,8.000 L282.000,8.000 Z" fill="#0f172a" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M292.000,4.000 L302.000,4.000 L302.000,8.000 L292.000,8.000 Z" fill="#ffffff" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M302.000,4.000 L312.000,4.000 L312.000,8.000 L302.000,8.000 Z" fill="#0f172a" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M312.000,4.000 L322.000,4.000 L322.000,8.000 L312.000,8.000 Z" fill="#ffffff" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M322.000,4.000 L332.000,4.000 L332.000,8.000 L322.000,8.000 Z" fill="#0f172a" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M332.000,4.000 L342.000,4.000 L342.000,8.000 L332.000,8.000 Z" fill="#ffffff" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M342.000,4.000 L352.000,4.000 L352.000,8.000 L342.000,8.000 Z" fill="#0f172a" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M352.000,4.000 L362.000,4.000 L362.000,8.000 L352.000,8.000 Z" fill="#ffffff" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="262.000" y="11.200" font-family="Helvetica, Arial, sans-serif" font-size="2.4" fill="#0f172a" text-anchor="middle" font-weight="bold">0</text>
+  <text x="312.000" y="11.200" font-family="Helvetica, Arial, sans-serif" font-size="2.4" fill="#0f172a" text-anchor="middle" font-weight="bold">50</text>
+  <text x="362.000" y="11.200" font-family="Helvetica, Arial, sans-serif" font-size="2.4" fill="#0f172a" text-anchor="middle" font-weight="bold">100</text>
+  <text x="312.000" y="15.000" font-family="Helvetica, Arial, sans-serif" font-size="2.4" fill="#0f172a" text-anchor="middle" font-weight="bold">CALIBRATION: must measure exactly 100.0 mm</text>
+  <circle cx="9.200" cy="27.600" r="1.100" fill="none" stroke="#dc2626" stroke-width="0.35" stroke-linejoin="round"/>
+  <text x="12.000" y="28.500" font-family="Helvetica, Arial, sans-serif" font-size="2.4" fill="#0f172a" text-anchor="start">main board holes (M2)</text>
+  <circle cx="43.207" cy="27.600" r="1.100" fill="none" stroke="#2563eb" stroke-width="0.35" stroke-linejoin="round"/>
+  <text x="46.007" y="28.500" font-family="Helvetica, Arial, sans-serif" font-size="2.4" fill="#0f172a" text-anchor="start">daughterboard holes</text>
+  <circle cx="75.220" cy="27.600" r="1.100" fill="none" stroke="#059669" stroke-width="0.35" stroke-linejoin="round"/>
+  <text x="78.020" y="28.500" font-family="Helvetica, Arial, sans-serif" font-size="2.4" fill="#0f172a" text-anchor="start">fan / SSD / WWAN posts</text>
+  <path d="M110.562,26.300 L113.162,26.300 L113.162,28.900 L110.562,28.900 Z" fill="#f59e0b" stroke="#64748b" stroke-width="0.15" stroke-linejoin="round"/>
+  <text x="114.562" y="28.500" font-family="Helvetica, Arial, sans-serif" font-size="2.4" fill="#0f172a" text-anchor="start">wall cut-outs</text>
+  <path d="M133.898,26.300 L136.498,26.300 L136.498,28.900 L133.898,28.900 Z" fill="#94a3b8" stroke="#64748b" stroke-width="0.15" stroke-linejoin="round"/>
+  <text x="137.898" y="28.500" font-family="Helvetica, Arial, sans-serif" font-size="2.4" fill="#0f172a" text-anchor="start">printed ribs, posts, cradles</text>
+  <circle cx="173.109" cy="27.600" r="1.200" fill="none" stroke="#7c3aed" stroke-width="0.3" stroke-linejoin="round" stroke-dasharray="0.6,0.4"/>
+  <text x="175.909" y="28.500" font-family="Helvetica, Arial, sans-serif" font-size="2.4" fill="#0f172a" text-anchor="start">VESA keyholes in floor</text>
+  <path d="M206.319,27.600 L209.119,27.600" fill="none" stroke="#1e3a8a" stroke-width="0.35" stroke-linejoin="round" stroke-dasharray="1,0.6"/>
+  <text x="210.319" y="28.500" font-family="Helvetica, Arial, sans-serif" font-size="2.4" fill="#0f172a" text-anchor="start">board outlines (photo estimate)</text>
+  <path d="M249.401,27.600 L252.201,27.600" fill="none" stroke="#64748b" stroke-width="0.35" stroke-linejoin="round"/>
+  <text x="253.401" y="28.500" font-family="Helvetica, Arial, sans-serif" font-size="2.4" fill="#0f172a" text-anchor="start">components (photo estimate)</text>
+  <path d="M347.000,40.000 L347.975,40.096 L348.913,40.381 L349.778,40.843 L350.536,41.464 L351.157,42.222 L351.619,43.087 L351.904,44.025 L352.000,45.000 L352.000,255.000 L351.904,255.975 L351.619,256.913 L351.157,257.778 L350.536,258.536 L349.778,259.157 L348.913,259.619 L347.975,259.904 L347.000,260.000 L33.000,260.000 L32.025,259.904 L31.087,259.619 L30.222,259.157 L29.464,258.536 L28.843,257.778 L28.381,256.913 L28.096,255.975 L28.000,255.000 L28.000,45.000 L28.096,44.025 L28.381,43.087 L28.843,42.222 L29.464,41.464 L30.222,40.843 L31.087,40.381 L32.025,40.096 L33.000,40.000 Z" fill="#e5e7eb" stroke="#0f172a" stroke-width="0.4" stroke-linejoin="round"/>
+  <path d="M347.000,43.000 L347.390,43.038 L347.765,43.152 L348.111,43.337 L348.414,43.586 L348.663,43.889 L348.848,44.235 L348.962,44.610 L349.000,45.000 L349.000,255.000 L348.962,255.390 L348.848,255.765 L348.663,256.111 L348.414,256.414 L348.111,256.663 L347.765,256.848 L347.390,256.962 L347.000,257.000 L33.000,257.000 L32.610,256.962 L32.235,256.848 L31.889,256.663 L31.586,256.414 L31.337,256.111 L31.152,255.765 L31.038,255.390 L31.000,255.000 L31.000,45.000 L31.038,44.610 L31.152,44.235 L31.337,43.889 L31.586,43.586 L31.889,43.337 L32.235,43.152 L32.610,43.038 L33.000,43.000 Z" fill="#ffffff" stroke="#64748b" stroke-width="0.3" stroke-linejoin="round"/>
+  <path d="M39.000,257.000 L39.000,43.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M49.000,257.000 L49.000,43.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M59.000,257.000 L59.000,43.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M69.000,257.000 L69.000,43.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M79.000,257.000 L79.000,43.000" fill="none" stroke="#cbd5e1" stroke-width="0.25" stroke-linejoin="round"/>
+  <path d="M89.000,257.000 L89.000,43.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M99.000,257.000 L99.000,43.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M109.000,257.000 L109.000,43.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M119.000,257.000 L119.000,43.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M129.000,257.000 L129.000,43.000" fill="none" stroke="#cbd5e1" stroke-width="0.25" stroke-linejoin="round"/>
+  <path d="M139.000,257.000 L139.000,43.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M149.000,257.000 L149.000,43.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M159.000,257.000 L159.000,43.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M169.000,257.000 L169.000,43.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M179.000,257.000 L179.000,43.000" fill="none" stroke="#cbd5e1" stroke-width="0.25" stroke-linejoin="round"/>
+  <path d="M189.000,257.000 L189.000,43.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M199.000,257.000 L199.000,43.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M209.000,257.000 L209.000,43.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M219.000,257.000 L219.000,43.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M229.000,257.000 L229.000,43.000" fill="none" stroke="#cbd5e1" stroke-width="0.25" stroke-linejoin="round"/>
+  <path d="M239.000,257.000 L239.000,43.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M249.000,257.000 L249.000,43.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M259.000,257.000 L259.000,43.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M269.000,257.000 L269.000,43.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M279.000,257.000 L279.000,43.000" fill="none" stroke="#cbd5e1" stroke-width="0.25" stroke-linejoin="round"/>
+  <path d="M289.000,257.000 L289.000,43.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M299.000,257.000 L299.000,43.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M309.000,257.000 L309.000,43.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M319.000,257.000 L319.000,43.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M329.000,257.000 L329.000,43.000" fill="none" stroke="#cbd5e1" stroke-width="0.25" stroke-linejoin="round"/>
+  <path d="M339.000,257.000 L339.000,43.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M349.000,257.000 L349.000,43.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M31.000,249.000 L349.000,249.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M31.000,239.000 L349.000,239.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M31.000,229.000 L349.000,229.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M31.000,219.000 L349.000,219.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M31.000,209.000 L349.000,209.000" fill="none" stroke="#cbd5e1" stroke-width="0.25" stroke-linejoin="round"/>
+  <path d="M31.000,199.000 L349.000,199.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M31.000,189.000 L349.000,189.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M31.000,179.000 L349.000,179.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M31.000,169.000 L349.000,169.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M31.000,159.000 L349.000,159.000" fill="none" stroke="#cbd5e1" stroke-width="0.25" stroke-linejoin="round"/>
+  <path d="M31.000,149.000 L349.000,149.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M31.000,139.000 L349.000,139.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M31.000,129.000 L349.000,129.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M31.000,119.000 L349.000,119.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M31.000,109.000 L349.000,109.000" fill="none" stroke="#cbd5e1" stroke-width="0.25" stroke-linejoin="round"/>
+  <path d="M31.000,99.000 L349.000,99.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M31.000,89.000 L349.000,89.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M31.000,79.000 L349.000,79.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M31.000,69.000 L349.000,69.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M31.000,59.000 L349.000,59.000" fill="none" stroke="#cbd5e1" stroke-width="0.25" stroke-linejoin="round"/>
+  <path d="M31.000,49.000 L349.000,49.000" fill="none" stroke="#e2e8f0" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M350.400,229.500 L352.000,229.500 L352.000,244.500 L350.400,244.500 Z" fill="#fde68a"/>
+  <path d="M349.000,232.500 L352.000,232.500 L352.000,241.500 L349.000,241.500 Z" fill="#f59e0b" stroke="#b45309" stroke-width="0.25" stroke-linejoin="round"/>
+  <text x="355.400" y="237.000" font-family="Helvetica, Arial, sans-serif" font-size="2.3" fill="#b45309" text-anchor="middle" font-weight="bold" transform="rotate(-90 355.400 237.000)">DC-in 4.5 mm</text>
+  <path d="M350.400,199.700 L352.000,199.700 L352.000,220.300 L350.400,220.300 Z" fill="#fde68a"/>
+  <path d="M349.000,202.700 L352.000,202.700 L352.000,217.300 L349.000,217.300 Z" fill="#f59e0b" stroke="#b45309" stroke-width="0.25" stroke-linejoin="round"/>
+  <text x="355.400" y="210.000" font-family="Helvetica, Arial, sans-serif" font-size="2.3" fill="#b45309" text-anchor="middle" font-weight="bold" transform="rotate(-90 355.400 210.000)">USB-A #1</text>
+  <path d="M350.400,178.700 L352.000,178.700 L352.000,199.300 L350.400,199.300 Z" fill="#fde68a"/>
+  <path d="M349.000,181.700 L352.000,181.700 L352.000,196.300 L349.000,196.300 Z" fill="#f59e0b" stroke="#b45309" stroke-width="0.25" stroke-linejoin="round"/>
+  <text x="355.400" y="189.000" font-family="Helvetica, Arial, sans-serif" font-size="2.3" fill="#b45309" text-anchor="middle" font-weight="bold" transform="rotate(-90 355.400 189.000)">USB-A #2</text>
+  <path d="M350.400,161.000 L352.000,161.000 L352.000,177.000 L350.400,177.000 Z" fill="#fde68a"/>
+  <path d="M349.000,164.000 L352.000,164.000 L352.000,174.000 L349.000,174.000 Z" fill="#f59e0b" stroke="#b45309" stroke-width="0.25" stroke-linejoin="round"/>
+  <text x="355.400" y="169.000" font-family="Helvetica, Arial, sans-serif" font-size="2.3" fill="#b45309" text-anchor="middle" font-weight="bold" transform="rotate(-90 355.400 169.000)">USB-C PD/DP</text>
+  <path d="M350.400,139.900 L352.000,139.900 L352.000,162.100 L350.400,162.100 Z" fill="#fde68a"/>
+  <path d="M349.000,142.900 L352.000,142.900 L352.000,159.100 L349.000,159.100 Z" fill="#f59e0b" stroke="#b45309" stroke-width="0.25" stroke-linejoin="round"/>
+  <text x="355.400" y="151.000" font-family="Helvetica, Arial, sans-serif" font-size="2.3" fill="#b45309" text-anchor="middle" font-weight="bold" transform="rotate(-90 355.400 151.000)">HDMI</text>
+  <path d="M28.000,206.000 L29.600,206.000 L29.600,229.000 L28.000,229.000 Z" fill="#fde68a"/>
+  <path d="M28.000,209.000 L31.000,209.000 L31.000,226.000 L28.000,226.000 Z" fill="#f59e0b" stroke="#b45309" stroke-width="0.25" stroke-linejoin="round"/>
+  <text x="27.000" y="217.500" font-family="Helvetica, Arial, sans-serif" font-size="2.3" fill="#b45309" text-anchor="middle" font-weight="bold" transform="rotate(-90 27.000 217.500)">RJ-45</text>
+  <path d="M28.000,182.700 L29.600,182.700 L29.600,203.300 L28.000,203.300 Z" fill="#fde68a"/>
+  <path d="M28.000,185.700 L31.000,185.700 L31.000,200.300 L28.000,200.300 Z" fill="#f59e0b" stroke="#b45309" stroke-width="0.25" stroke-linejoin="round"/>
+  <text x="27.000" y="193.000" font-family="Helvetica, Arial, sans-serif" font-size="2.3" fill="#b45309" text-anchor="middle" font-weight="bold" transform="rotate(-90 27.000 193.000)">USB-A</text>
+  <path d="M75.000,257.000 L79.500,257.000 L79.500,260.000 L75.000,260.000 Z" fill="#f59e0b" stroke="#b45309" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M81.500,257.000 L86.000,257.000 L86.000,260.000 L81.500,260.000 Z" fill="#f59e0b" stroke="#b45309" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M88.000,257.000 L92.500,257.000 L92.500,260.000 L88.000,260.000 Z" fill="#f59e0b" stroke="#b45309" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M94.500,257.000 L99.000,257.000 L99.000,260.000 L94.500,260.000 Z" fill="#f59e0b" stroke="#b45309" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M101.000,257.000 L105.500,257.000 L105.500,260.000 L101.000,260.000 Z" fill="#f59e0b" stroke="#b45309" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M107.500,257.000 L112.000,257.000 L112.000,260.000 L107.500,260.000 Z" fill="#f59e0b" stroke="#b45309" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M114.000,257.000 L118.500,257.000 L118.500,260.000 L114.000,260.000 Z" fill="#f59e0b" stroke="#b45309" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M120.500,257.000 L125.000,257.000 L125.000,260.000 L120.500,260.000 Z" fill="#f59e0b" stroke="#b45309" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M127.000,257.000 L131.500,257.000 L131.500,260.000 L127.000,260.000 Z" fill="#f59e0b" stroke="#b45309" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M133.500,257.000 L138.000,257.000 L138.000,260.000 L133.500,260.000 Z" fill="#f59e0b" stroke="#b45309" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M140.000,257.000 L144.500,257.000 L144.500,260.000 L140.000,260.000 Z" fill="#f59e0b" stroke="#b45309" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M146.500,257.000 L151.000,257.000 L151.000,260.000 L146.500,260.000 Z" fill="#f59e0b" stroke="#b45309" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M153.000,257.000 L157.500,257.000 L157.500,260.000 L153.000,260.000 Z" fill="#f59e0b" stroke="#b45309" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M159.500,257.000 L164.000,257.000 L164.000,260.000 L159.500,260.000 Z" fill="#f59e0b" stroke="#b45309" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="121.000" y="263.000" font-family="Helvetica, Arial, sans-serif" font-size="2.3" fill="#b45309" text-anchor="middle" font-weight="bold">rear exhaust louvres</text>
+  <text x="259.000" y="263.000" font-family="Helvetica, Arial, sans-serif" font-size="2.3" fill="#0f172a" text-anchor="middle" font-weight="bold">REAR - HINGE EDGE</text>
+  <path d="M314.900,40.000 L327.100,40.000 L327.100,43.000 L314.900,43.000 Z" fill="#f59e0b" stroke="#b45309" stroke-width="0.25" stroke-linejoin="round"/>
+  <text x="321.000" y="46.400" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#b45309" text-anchor="middle">power button bore 12.2</text>
+  <text x="214.000" y="46.400" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#0f172a" text-anchor="middle" font-weight="bold">FRONT - BATTERY EDGE</text>
+  <text x="355.400" y="84.000" font-family="Helvetica, Arial, sans-serif" font-size="2.3" fill="#0f172a" text-anchor="middle" font-weight="bold" transform="rotate(-90 355.400 84.000)">RIGHT SIDE</text>
+  <text x="27.000" y="84.000" font-family="Helvetica, Arial, sans-serif" font-size="2.3" fill="#0f172a" text-anchor="middle" font-weight="bold" transform="rotate(-90 27.000 84.000)">LEFT SIDE</text>
+  <path d="M170.000,121.000 L326.000,121.000 L326.000,172.000 L170.000,172.000 Z" fill="none" stroke="#64748b" stroke-width="0.25" stroke-linejoin="round"/>
+  <text x="248.000" y="126.000" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#64748b" text-anchor="middle">RAM SHIELD (2x DDR4 SODIMM)</text>
+  <path d="M64.000,146.000 L165.000,146.000 L165.000,229.000 L64.000,229.000 Z" fill="none" stroke="#64748b" stroke-width="0.25" stroke-linejoin="round" stroke-dasharray="1.5,1"/>
+  <circle cx="115.000" cy="195.000" r="24.000" fill="none" stroke="#64748b" stroke-width="0.25" stroke-linejoin="round"/>
+  <text x="115.000" y="196.000" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#64748b" text-anchor="middle">BLOWER FAN (intake 48)</text>
+  <path d="M81.000,229.000 L169.000,229.000 L169.000,247.000 L81.000,247.000 Z" fill="#f1f5f9" stroke="#64748b" stroke-width="0.25" stroke-linejoin="round"/>
+  <text x="125.000" y="240.000" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#64748b" text-anchor="middle">HEATSINK FIN STACK</text>
+  <path d="M212.000,175.000 L277.000,175.000 L277.000,209.000 L212.000,209.000 Z" fill="none" stroke="#64748b" stroke-width="0.25" stroke-linejoin="round"/>
+  <text x="244.500" y="194.000" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#64748b" text-anchor="middle">CPU PLATE</text>
+  <path d="M62.000,121.000 L150.000,121.000 L150.000,143.000 L62.000,143.000 Z" fill="none" stroke="#64748b" stroke-width="0.25" stroke-linejoin="round"/>
+  <text x="72.000" y="139.000" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#64748b" text-anchor="start">M.2 2280 SSD</text>
+  <path d="M62.000,141.000 L150.000,141.000 L150.000,159.000 L62.000,159.000 Z" fill="none" stroke="#64748b" stroke-width="0.25" stroke-linejoin="round" stroke-dasharray="0.6,0.6"/>
+  <path d="M311.000,187.000 L335.000,187.000 L335.000,213.000 L311.000,213.000 Z" fill="none" stroke="#64748b" stroke-width="0.25" stroke-linejoin="round"/>
+  <text x="323.000" y="209.000" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#64748b" text-anchor="middle">Wi-Fi</text>
+  <path d="M311.000,71.000 L343.000,71.000 L343.000,113.000 L311.000,113.000 Z" fill="none" stroke="#64748b" stroke-width="0.25" stroke-linejoin="round"/>
+  <text x="327.000" y="93.000" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#64748b" text-anchor="middle">WWAN&gt;USB</text>
+  <path d="M32.300,54.300 L45.700,54.300 L45.700,111.700 L32.300,111.700 Z" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M33.000,55.000 L45.000,55.000 L45.000,111.000 L33.000,111.000 Z" fill="none" stroke="#64748b" stroke-width="0.25" stroke-linejoin="round"/>
+  <text x="39.800" y="83.000" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#64748b" text-anchor="middle" transform="rotate(-90 39.800 83.000)">SPK L</text>
+  <path d="M266.300,46.300 L309.700,46.300 L309.700,63.700 L266.300,63.700 Z" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M267.000,47.000 L309.000,47.000 L309.000,63.000 L267.000,63.000 Z" fill="none" stroke="#64748b" stroke-width="0.25" stroke-linejoin="round"/>
+  <text x="288.000" y="55.800" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#64748b" text-anchor="middle">SPK R</text>
+  <path d="M49.000,46.150 L149.000,46.150 L149.000,116.000 L49.000,116.000 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="0.3" stroke-linejoin="round"/>
+  <text x="99.000" y="80.075" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#0f172a" text-anchor="middle" font-weight="bold">2.5&quot; 15 mm DRIVE (100 x 69.85)</text>
+  <text x="99.000" y="84.575" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#64748b" text-anchor="middle">SATA connector at the right-hand end</text>
+  <path d="M47.000,116.200 L151.000,116.200 L151.000,119.200 L47.000,119.200 Z" fill="#94a3b8" stroke="#64748b" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M47.000,42.950 L151.000,42.950 L151.000,45.950 L47.000,45.950 Z" fill="#94a3b8" stroke="#64748b" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M46.200,42.750 L48.700,42.750 L48.700,119.200 L46.200,119.200 Z" fill="#94a3b8" stroke="#64748b" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M149.000,59.000 L165.000,59.000 L165.000,104.000 L149.000,104.000 Z" fill="none" stroke="#64748b" stroke-width="0.25" stroke-linejoin="round" stroke-dasharray="1,0.6"/>
+  <text x="157.000" y="81.500" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#64748b" text-anchor="middle" transform="rotate(-90 157.000 81.500)">SATA-USB</text>
+  <path d="M336.000,230.300 L338.500,230.300 L338.500,243.700 L336.000,243.700 Z" fill="#94a3b8" stroke="#64748b" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M336.000,241.700 L349.000,241.700 L349.000,243.700 L336.000,243.700 Z" fill="#94a3b8" stroke="#64748b" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M336.000,230.300 L349.000,230.300 L349.000,232.300 L336.000,232.300 Z" fill="#94a3b8" stroke="#64748b" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M338.500,232.300 L349.000,232.300 L349.000,241.700 L338.500,241.700 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="0.15" stroke-linejoin="round"/>
+  <text x="334.500" y="237.800" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#64748b" text-anchor="end">DC-jack cradle</text>
+  <circle cx="36.000" cy="252.000" r="4.500" fill="#94a3b8" stroke="#64748b" stroke-width="0.2" stroke-linejoin="round"/>
+  <circle cx="36.000" cy="252.000" r="2.000" fill="#ffffff" stroke="#64748b" stroke-width="0.15" stroke-linejoin="round"/>
+  <circle cx="344.000" cy="252.000" r="4.500" fill="#94a3b8" stroke="#64748b" stroke-width="0.2" stroke-linejoin="round"/>
+  <circle cx="344.000" cy="252.000" r="2.000" fill="#ffffff" stroke="#64748b" stroke-width="0.15" stroke-linejoin="round"/>
+  <circle cx="36.000" cy="48.000" r="4.500" fill="#94a3b8" stroke="#64748b" stroke-width="0.2" stroke-linejoin="round"/>
+  <circle cx="36.000" cy="48.000" r="2.000" fill="#ffffff" stroke="#64748b" stroke-width="0.15" stroke-linejoin="round"/>
+  <circle cx="344.000" cy="48.000" r="4.500" fill="#94a3b8" stroke="#64748b" stroke-width="0.2" stroke-linejoin="round"/>
+  <circle cx="344.000" cy="48.000" r="2.000" fill="#ffffff" stroke="#64748b" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M69.500,118.300 L78.500,118.300 L78.500,123.700 L69.500,123.700 Z" fill="#94a3b8" stroke="#64748b" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M174.500,104.300 L183.500,104.300 L183.500,109.700 L174.500,109.700 Z" fill="#94a3b8" stroke="#64748b" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M234.500,104.300 L243.500,104.300 L243.500,109.700 L234.500,109.700 Z" fill="#94a3b8" stroke="#64748b" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M298.300,94.500 L303.700,94.500 L303.700,103.500 L298.300,103.500 Z" fill="#94a3b8" stroke="#64748b" stroke-width="0.15" stroke-linejoin="round"/>
+  <path d="M148.000,111.000 L347.000,111.000 L347.000,231.000 L169.000,231.000 L169.000,217.000 L148.000,197.000 Z" fill="none" stroke="#1e3a8a" stroke-width="0.35" stroke-linejoin="round" stroke-dasharray="2,1.2"/>
+  <path d="M36.000,235.000 L62.000,235.000 L62.000,124.000 L36.000,124.000 Z" fill="none" stroke="#1e3a8a" stroke-width="0.35" stroke-linejoin="round" stroke-dasharray="2,1.2"/>
+  <text x="234.000" y="228.500" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#1e3a8a" text-anchor="middle">main board edge (photo estimate)</text>
+  <path d="M166.000,192.000 L166.239,190.188 L166.938,188.500 L168.050,187.050 L169.500,185.938 L171.188,185.239 L173.000,185.000 L174.812,185.239 L176.500,185.938 L177.950,187.050 L179.062,188.500 L179.761,190.188 L180.000,192.000 L180.000,200.000 L179.761,201.812 L179.062,203.500 L177.950,204.950 L176.500,206.062 L174.812,206.761 L173.000,207.000 L171.188,206.761 L169.500,206.062 L168.050,204.950 L166.938,203.500 L166.239,201.812 L166.000,200.000 Z" fill="none" stroke="#7c3aed" stroke-width="0.3" stroke-linejoin="round" stroke-dasharray="0.8,0.5"/>
+  <path d="M170.700,192.000 L170.778,191.405 L171.008,190.850 L171.374,190.374 L171.850,190.008 L172.405,189.778 L173.000,189.700 L173.595,189.778 L174.150,190.008 L174.626,190.374 L174.992,190.850 L175.222,191.405 L175.300,192.000 L175.300,200.000 L175.222,200.595 L174.992,201.150 L174.626,201.626 L174.150,201.992 L173.595,202.222 L173.000,202.300 L172.405,202.222 L171.850,201.992 L171.374,201.626 L171.008,201.150 L170.778,200.595 L170.700,200.000 Z" fill="none" stroke="#7c3aed" stroke-width="0.2" stroke-linejoin="round"/>
+  <circle cx="173.000" cy="200.000" r="4.600" fill="none" stroke="#7c3aed" stroke-width="0.25" stroke-linejoin="round"/>
+  <text x="181.200" y="196.700" font-family="Helvetica, Arial, sans-serif" font-size="2" fill="#7c3aed" text-anchor="start">VESA (144, 59)</text>
+  <path d="M166.000,92.000 L166.239,90.188 L166.938,88.500 L168.050,87.050 L169.500,85.938 L171.188,85.239 L173.000,85.000 L174.812,85.239 L176.500,85.938 L177.950,87.050 L179.062,88.500 L179.761,90.188 L180.000,92.000 L180.000,100.000 L179.761,101.812 L179.062,103.500 L177.950,104.950 L176.500,106.062 L174.812,106.761 L173.000,107.000 L171.188,106.761 L169.500,106.062 L168.050,104.950 L166.938,103.500 L166.239,101.812 L166.000,100.000 Z" fill="none" stroke="#7c3aed" stroke-width="0.3" stroke-linejoin="round" stroke-dasharray="0.8,0.5"/>
+  <path d="M170.700,92.000 L170.778,91.405 L171.008,90.850 L171.374,90.374 L171.850,90.008 L172.405,89.778 L173.000,89.700 L173.595,89.778 L174.150,90.008 L174.626,90.374 L174.992,90.850 L175.222,91.405 L175.300,92.000 L175.300,100.000 L175.222,100.595 L174.992,101.150 L174.626,101.626 L174.150,101.992 L173.595,102.222 L173.000,102.300 L172.405,102.222 L171.850,101.992 L171.374,101.626 L171.008,101.150 L170.778,100.595 L170.700,100.000 Z" fill="none" stroke="#7c3aed" stroke-width="0.2" stroke-linejoin="round"/>
+  <circle cx="173.000" cy="100.000" r="4.600" fill="none" stroke="#7c3aed" stroke-width="0.25" stroke-linejoin="round"/>
+  <text x="181.200" y="96.700" font-family="Helvetica, Arial, sans-serif" font-size="2" fill="#7c3aed" text-anchor="start">VESA (144, 159)</text>
+  <path d="M266.000,192.000 L266.239,190.188 L266.938,188.500 L268.050,187.050 L269.500,185.938 L271.188,185.239 L273.000,185.000 L274.812,185.239 L276.500,185.938 L277.950,187.050 L279.062,188.500 L279.761,190.188 L280.000,192.000 L280.000,200.000 L279.761,201.812 L279.062,203.500 L277.950,204.950 L276.500,206.062 L274.812,206.761 L273.000,207.000 L271.188,206.761 L269.500,206.062 L268.050,204.950 L266.938,203.500 L266.239,201.812 L266.000,200.000 Z" fill="none" stroke="#7c3aed" stroke-width="0.3" stroke-linejoin="round" stroke-dasharray="0.8,0.5"/>
+  <path d="M270.700,192.000 L270.778,191.405 L271.008,190.850 L271.374,190.374 L271.850,190.008 L272.405,189.778 L273.000,189.700 L273.595,189.778 L274.150,190.008 L274.626,190.374 L274.992,190.850 L275.222,191.405 L275.300,192.000 L275.300,200.000 L275.222,200.595 L274.992,201.150 L274.626,201.626 L274.150,201.992 L273.595,202.222 L273.000,202.300 L272.405,202.222 L271.850,201.992 L271.374,201.626 L271.008,201.150 L270.778,200.595 L270.700,200.000 Z" fill="none" stroke="#7c3aed" stroke-width="0.2" stroke-linejoin="round"/>
+  <circle cx="273.000" cy="200.000" r="4.600" fill="none" stroke="#7c3aed" stroke-width="0.25" stroke-linejoin="round"/>
+  <text x="281.200" y="196.700" font-family="Helvetica, Arial, sans-serif" font-size="2" fill="#7c3aed" text-anchor="start">VESA (244, 59)</text>
+  <path d="M266.000,92.000 L266.239,90.188 L266.938,88.500 L268.050,87.050 L269.500,85.938 L271.188,85.239 L273.000,85.000 L274.812,85.239 L276.500,85.938 L277.950,87.050 L279.062,88.500 L279.761,90.188 L280.000,92.000 L280.000,100.000 L279.761,101.812 L279.062,103.500 L277.950,104.950 L276.500,106.062 L274.812,106.761 L273.000,107.000 L271.188,106.761 L269.500,106.062 L268.050,104.950 L266.938,103.500 L266.239,101.812 L266.000,100.000 Z" fill="none" stroke="#7c3aed" stroke-width="0.3" stroke-linejoin="round" stroke-dasharray="0.8,0.5"/>
+  <path d="M270.700,92.000 L270.778,91.405 L271.008,90.850 L271.374,90.374 L271.850,90.008 L272.405,89.778 L273.000,89.700 L273.595,89.778 L274.150,90.008 L274.626,90.374 L274.992,90.850 L275.222,91.405 L275.300,92.000 L275.300,100.000 L275.222,100.595 L274.992,101.150 L274.626,101.626 L274.150,101.992 L273.595,102.222 L273.000,102.300 L272.405,102.222 L271.850,101.992 L271.374,101.626 L271.008,101.150 L270.778,100.595 L270.700,100.000 Z" fill="none" stroke="#7c3aed" stroke-width="0.2" stroke-linejoin="round"/>
+  <circle cx="273.000" cy="100.000" r="4.600" fill="none" stroke="#7c3aed" stroke-width="0.25" stroke-linejoin="round"/>
+  <text x="281.200" y="96.700" font-family="Helvetica, Arial, sans-serif" font-size="2" fill="#7c3aed" text-anchor="start">VESA (244, 159)</text>
+  <circle cx="156.000" cy="118.000" r="3.000" fill="none" stroke="#94a3b8" stroke-width="0.2" stroke-linejoin="round" stroke-dasharray="0.8,0.6"/>
+  <path d="M150.000,118.000 L162.000,118.000" fill="none" stroke="#0f172a" stroke-width="0.12" stroke-linejoin="round"/>
+  <path d="M156.000,112.000 L156.000,124.000" fill="none" stroke="#0f172a" stroke-width="0.12" stroke-linejoin="round"/>
+  <circle cx="156.000" cy="118.000" r="1.100" fill="none" stroke="#dc2626" stroke-width="0.35" stroke-linejoin="round"/>
+  <text x="159.600" y="115.000" font-family="Helvetica, Arial, sans-serif" font-size="2.5" fill="#dc2626" text-anchor="start" font-weight="bold">MB-1 (127, 141)</text>
+  <circle cx="238.000" cy="118.000" r="3.000" fill="none" stroke="#94a3b8" stroke-width="0.2" stroke-linejoin="round" stroke-dasharray="0.8,0.6"/>
+  <path d="M232.000,118.000 L244.000,118.000" fill="none" stroke="#0f172a" stroke-width="0.12" stroke-linejoin="round"/>
+  <path d="M238.000,112.000 L238.000,124.000" fill="none" stroke="#0f172a" stroke-width="0.12" stroke-linejoin="round"/>
+  <circle cx="238.000" cy="118.000" r="1.100" fill="none" stroke="#dc2626" stroke-width="0.35" stroke-linejoin="round"/>
+  <text x="241.600" y="115.000" font-family="Helvetica, Arial, sans-serif" font-size="2.5" fill="#dc2626" text-anchor="start" font-weight="bold">MB-2 (209, 141)</text>
+  <circle cx="245.000" cy="167.000" r="3.000" fill="none" stroke="#94a3b8" stroke-width="0.2" stroke-linejoin="round" stroke-dasharray="0.8,0.6"/>
+  <path d="M239.000,167.000 L251.000,167.000" fill="none" stroke="#0f172a" stroke-width="0.12" stroke-linejoin="round"/>
+  <path d="M245.000,161.000 L245.000,173.000" fill="none" stroke="#0f172a" stroke-width="0.12" stroke-linejoin="round"/>
+  <circle cx="245.000" cy="167.000" r="1.100" fill="none" stroke="#dc2626" stroke-width="0.35" stroke-linejoin="round"/>
+  <text x="248.600" y="164.000" font-family="Helvetica, Arial, sans-serif" font-size="2.5" fill="#dc2626" text-anchor="start" font-weight="bold">MB-3 (216, 92)</text>
+  <circle cx="305.000" cy="116.000" r="3.000" fill="none" stroke="#94a3b8" stroke-width="0.2" stroke-linejoin="round" stroke-dasharray="0.8,0.6"/>
+  <path d="M299.000,116.000 L311.000,116.000" fill="none" stroke="#0f172a" stroke-width="0.12" stroke-linejoin="round"/>
+  <path d="M305.000,110.000 L305.000,122.000" fill="none" stroke="#0f172a" stroke-width="0.12" stroke-linejoin="round"/>
+  <circle cx="305.000" cy="116.000" r="1.100" fill="none" stroke="#dc2626" stroke-width="0.35" stroke-linejoin="round"/>
+  <text x="301.400" y="113.000" font-family="Helvetica, Arial, sans-serif" font-size="2.5" fill="#dc2626" text-anchor="end" font-weight="bold">MB-4 (276, 143)</text>
+  <circle cx="187.000" cy="223.000" r="3.000" fill="none" stroke="#94a3b8" stroke-width="0.2" stroke-linejoin="round" stroke-dasharray="0.8,0.6"/>
+  <path d="M181.000,223.000 L193.000,223.000" fill="none" stroke="#0f172a" stroke-width="0.12" stroke-linejoin="round"/>
+  <path d="M187.000,217.000 L187.000,229.000" fill="none" stroke="#0f172a" stroke-width="0.12" stroke-linejoin="round"/>
+  <circle cx="187.000" cy="223.000" r="1.100" fill="none" stroke="#dc2626" stroke-width="0.35" stroke-linejoin="round"/>
+  <text x="190.600" y="220.000" font-family="Helvetica, Arial, sans-serif" font-size="2.5" fill="#dc2626" text-anchor="start" font-weight="bold">MB-5 (158, 36)</text>
+  <circle cx="323.000" cy="226.000" r="3.000" fill="none" stroke="#94a3b8" stroke-width="0.2" stroke-linejoin="round" stroke-dasharray="0.8,0.6"/>
+  <path d="M317.000,226.000 L329.000,226.000" fill="none" stroke="#0f172a" stroke-width="0.12" stroke-linejoin="round"/>
+  <path d="M323.000,220.000 L323.000,232.000" fill="none" stroke="#0f172a" stroke-width="0.12" stroke-linejoin="round"/>
+  <circle cx="323.000" cy="226.000" r="1.100" fill="none" stroke="#dc2626" stroke-width="0.35" stroke-linejoin="round"/>
+  <text x="319.400" y="223.000" font-family="Helvetica, Arial, sans-serif" font-size="2.5" fill="#dc2626" text-anchor="end" font-weight="bold">MB-6 (294, 33)</text>
+  <circle cx="38.500" cy="128.000" r="3.000" fill="none" stroke="#94a3b8" stroke-width="0.2" stroke-linejoin="round" stroke-dasharray="0.8,0.6"/>
+  <path d="M32.500,128.000 L44.500,128.000" fill="none" stroke="#0f172a" stroke-width="0.12" stroke-linejoin="round"/>
+  <path d="M38.500,122.000 L38.500,134.000" fill="none" stroke="#0f172a" stroke-width="0.12" stroke-linejoin="round"/>
+  <circle cx="38.500" cy="128.000" r="1.100" fill="none" stroke="#2563eb" stroke-width="0.35" stroke-linejoin="round"/>
+  <text x="42.100" y="132.600" font-family="Helvetica, Arial, sans-serif" font-size="2.5" fill="#2563eb" text-anchor="start" font-weight="bold">DB-1 (9.5, 131)</text>
+  <circle cx="45.000" cy="230.000" r="3.000" fill="none" stroke="#94a3b8" stroke-width="0.2" stroke-linejoin="round" stroke-dasharray="0.8,0.6"/>
+  <path d="M39.000,230.000 L51.000,230.000" fill="none" stroke="#0f172a" stroke-width="0.12" stroke-linejoin="round"/>
+  <path d="M45.000,224.000 L45.000,236.000" fill="none" stroke="#0f172a" stroke-width="0.12" stroke-linejoin="round"/>
+  <circle cx="45.000" cy="230.000" r="1.100" fill="none" stroke="#2563eb" stroke-width="0.35" stroke-linejoin="round"/>
+  <text x="48.600" y="227.000" font-family="Helvetica, Arial, sans-serif" font-size="2.5" fill="#2563eb" text-anchor="start" font-weight="bold">DB-2 (16, 29)</text>
+  <circle cx="65.500" cy="148.000" r="3.000" fill="none" stroke="#94a3b8" stroke-width="0.2" stroke-linejoin="round" stroke-dasharray="0.8,0.6"/>
+  <path d="M59.500,148.000 L71.500,148.000" fill="none" stroke="#0f172a" stroke-width="0.12" stroke-linejoin="round"/>
+  <path d="M65.500,142.000 L65.500,154.000" fill="none" stroke="#0f172a" stroke-width="0.12" stroke-linejoin="round"/>
+  <circle cx="65.500" cy="148.000" r="1.100" fill="none" stroke="#059669" stroke-width="0.35" stroke-linejoin="round"/>
+  <text x="69.100" y="152.600" font-family="Helvetica, Arial, sans-serif" font-size="2.5" fill="#059669" text-anchor="start" font-weight="bold">FAN-1 (36.5, 111)</text>
+  <circle cx="67.000" cy="217.000" r="3.000" fill="none" stroke="#94a3b8" stroke-width="0.2" stroke-linejoin="round" stroke-dasharray="0.8,0.6"/>
+  <path d="M61.000,217.000 L73.000,217.000" fill="none" stroke="#0f172a" stroke-width="0.12" stroke-linejoin="round"/>
+  <path d="M67.000,211.000 L67.000,223.000" fill="none" stroke="#0f172a" stroke-width="0.12" stroke-linejoin="round"/>
+  <circle cx="67.000" cy="217.000" r="1.100" fill="none" stroke="#059669" stroke-width="0.35" stroke-linejoin="round"/>
+  <text x="70.600" y="214.000" font-family="Helvetica, Arial, sans-serif" font-size="2.5" fill="#059669" text-anchor="start" font-weight="bold">FAN-2 (38, 42)</text>
+  <circle cx="160.000" cy="193.000" r="3.000" fill="none" stroke="#94a3b8" stroke-width="0.2" stroke-linejoin="round" stroke-dasharray="0.8,0.6"/>
+  <path d="M154.000,193.000 L166.000,193.000" fill="none" stroke="#0f172a" stroke-width="0.12" stroke-linejoin="round"/>
+  <path d="M160.000,187.000 L160.000,199.000" fill="none" stroke="#0f172a" stroke-width="0.12" stroke-linejoin="round"/>
+  <circle cx="160.000" cy="193.000" r="1.100" fill="none" stroke="#059669" stroke-width="0.35" stroke-linejoin="round"/>
+  <text x="156.400" y="190.000" font-family="Helvetica, Arial, sans-serif" font-size="2.5" fill="#059669" text-anchor="end" font-weight="bold">FAN-3 (131, 66)</text>
+  <circle cx="64.000" cy="133.000" r="3.000" fill="none" stroke="#94a3b8" stroke-width="0.2" stroke-linejoin="round" stroke-dasharray="0.8,0.6"/>
+  <path d="M58.000,133.000 L70.000,133.000" fill="none" stroke="#0f172a" stroke-width="0.12" stroke-linejoin="round"/>
+  <path d="M64.000,127.000 L64.000,139.000" fill="none" stroke="#0f172a" stroke-width="0.12" stroke-linejoin="round"/>
+  <circle cx="64.000" cy="133.000" r="1.100" fill="none" stroke="#059669" stroke-width="0.35" stroke-linejoin="round"/>
+  <text x="67.600" y="130.000" font-family="Helvetica, Arial, sans-serif" font-size="2.5" fill="#059669" text-anchor="start" font-weight="bold">SSD (35, 126)</text>
+  <circle cx="327.000" cy="73.000" r="3.000" fill="none" stroke="#94a3b8" stroke-width="0.2" stroke-linejoin="round" stroke-dasharray="0.8,0.6"/>
+  <path d="M321.000,73.000 L333.000,73.000" fill="none" stroke="#0f172a" stroke-width="0.12" stroke-linejoin="round"/>
+  <path d="M327.000,67.000 L327.000,79.000" fill="none" stroke="#0f172a" stroke-width="0.12" stroke-linejoin="round"/>
+  <circle cx="327.000" cy="73.000" r="1.100" fill="none" stroke="#059669" stroke-width="0.35" stroke-linejoin="round"/>
+  <text x="323.400" y="77.600" font-family="Helvetica, Arial, sans-serif" font-size="2.5" fill="#059669" text-anchor="end" font-weight="bold">WWAN (298, 186)</text>
+  <path d="M28.000,265.500 L352.000,265.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M28.000,36.000 L352.000,36.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M22.000,260.000 L22.000,40.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,260.000 L358.000,40.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M29.000,265.500 L29.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M29.000,36.000 L29.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="29.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">0</text>
+  <text x="29.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">0</text>
+  <path d="M34.000,265.500 L34.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M34.000,36.000 L34.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M39.000,265.500 L39.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M39.000,36.000 L39.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="39.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">10</text>
+  <text x="39.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">10</text>
+  <path d="M44.000,265.500 L44.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M44.000,36.000 L44.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M49.000,265.500 L49.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M49.000,36.000 L49.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="49.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">20</text>
+  <text x="49.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">20</text>
+  <path d="M54.000,265.500 L54.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M54.000,36.000 L54.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M59.000,265.500 L59.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M59.000,36.000 L59.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="59.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">30</text>
+  <text x="59.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">30</text>
+  <path d="M64.000,265.500 L64.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M64.000,36.000 L64.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M69.000,265.500 L69.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M69.000,36.000 L69.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="69.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">40</text>
+  <text x="69.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">40</text>
+  <path d="M74.000,265.500 L74.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M74.000,36.000 L74.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M79.000,265.500 L79.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M79.000,36.000 L79.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="79.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">50</text>
+  <text x="79.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">50</text>
+  <path d="M84.000,265.500 L84.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M84.000,36.000 L84.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M89.000,265.500 L89.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M89.000,36.000 L89.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="89.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">60</text>
+  <text x="89.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">60</text>
+  <path d="M94.000,265.500 L94.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M94.000,36.000 L94.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M99.000,265.500 L99.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M99.000,36.000 L99.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="99.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">70</text>
+  <text x="99.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">70</text>
+  <path d="M104.000,265.500 L104.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M104.000,36.000 L104.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M109.000,265.500 L109.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M109.000,36.000 L109.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="109.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">80</text>
+  <text x="109.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">80</text>
+  <path d="M114.000,265.500 L114.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M114.000,36.000 L114.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M119.000,265.500 L119.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M119.000,36.000 L119.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="119.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">90</text>
+  <text x="119.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">90</text>
+  <path d="M124.000,265.500 L124.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M124.000,36.000 L124.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M129.000,265.500 L129.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M129.000,36.000 L129.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="129.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">100</text>
+  <text x="129.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">100</text>
+  <path d="M134.000,265.500 L134.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M134.000,36.000 L134.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M139.000,265.500 L139.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M139.000,36.000 L139.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="139.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">110</text>
+  <text x="139.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">110</text>
+  <path d="M144.000,265.500 L144.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M144.000,36.000 L144.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M149.000,265.500 L149.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M149.000,36.000 L149.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="149.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">120</text>
+  <text x="149.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">120</text>
+  <path d="M154.000,265.500 L154.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M154.000,36.000 L154.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M159.000,265.500 L159.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M159.000,36.000 L159.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="159.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">130</text>
+  <text x="159.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">130</text>
+  <path d="M164.000,265.500 L164.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M164.000,36.000 L164.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M169.000,265.500 L169.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M169.000,36.000 L169.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="169.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">140</text>
+  <text x="169.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">140</text>
+  <path d="M174.000,265.500 L174.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M174.000,36.000 L174.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M179.000,265.500 L179.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M179.000,36.000 L179.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="179.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">150</text>
+  <text x="179.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">150</text>
+  <path d="M184.000,265.500 L184.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M184.000,36.000 L184.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M189.000,265.500 L189.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M189.000,36.000 L189.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="189.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">160</text>
+  <text x="189.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">160</text>
+  <path d="M194.000,265.500 L194.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M194.000,36.000 L194.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M199.000,265.500 L199.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M199.000,36.000 L199.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="199.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">170</text>
+  <text x="199.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">170</text>
+  <path d="M204.000,265.500 L204.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M204.000,36.000 L204.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M209.000,265.500 L209.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M209.000,36.000 L209.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="209.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">180</text>
+  <text x="209.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">180</text>
+  <path d="M214.000,265.500 L214.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M214.000,36.000 L214.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M219.000,265.500 L219.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M219.000,36.000 L219.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="219.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">190</text>
+  <text x="219.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">190</text>
+  <path d="M224.000,265.500 L224.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M224.000,36.000 L224.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M229.000,265.500 L229.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M229.000,36.000 L229.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="229.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">200</text>
+  <text x="229.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">200</text>
+  <path d="M234.000,265.500 L234.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M234.000,36.000 L234.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M239.000,265.500 L239.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M239.000,36.000 L239.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="239.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">210</text>
+  <text x="239.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">210</text>
+  <path d="M244.000,265.500 L244.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M244.000,36.000 L244.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M249.000,265.500 L249.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M249.000,36.000 L249.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="249.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">220</text>
+  <text x="249.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">220</text>
+  <path d="M254.000,265.500 L254.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M254.000,36.000 L254.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M259.000,265.500 L259.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M259.000,36.000 L259.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="259.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">230</text>
+  <text x="259.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">230</text>
+  <path d="M264.000,265.500 L264.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M264.000,36.000 L264.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M269.000,265.500 L269.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M269.000,36.000 L269.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="269.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">240</text>
+  <text x="269.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">240</text>
+  <path d="M274.000,265.500 L274.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M274.000,36.000 L274.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M279.000,265.500 L279.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M279.000,36.000 L279.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="279.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">250</text>
+  <text x="279.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">250</text>
+  <path d="M284.000,265.500 L284.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M284.000,36.000 L284.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M289.000,265.500 L289.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M289.000,36.000 L289.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="289.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">260</text>
+  <text x="289.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">260</text>
+  <path d="M294.000,265.500 L294.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M294.000,36.000 L294.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M299.000,265.500 L299.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M299.000,36.000 L299.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="299.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">270</text>
+  <text x="299.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">270</text>
+  <path d="M304.000,265.500 L304.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M304.000,36.000 L304.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M309.000,265.500 L309.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M309.000,36.000 L309.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="309.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">280</text>
+  <text x="309.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">280</text>
+  <path d="M314.000,265.500 L314.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M314.000,36.000 L314.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M319.000,265.500 L319.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M319.000,36.000 L319.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="319.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">290</text>
+  <text x="319.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">290</text>
+  <path d="M324.000,265.500 L324.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M324.000,36.000 L324.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M329.000,265.500 L329.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M329.000,36.000 L329.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="329.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">300</text>
+  <text x="329.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">300</text>
+  <path d="M334.000,265.500 L334.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M334.000,36.000 L334.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M339.000,265.500 L339.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M339.000,36.000 L339.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="339.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">310</text>
+  <text x="339.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">310</text>
+  <path d="M344.000,265.500 L344.000,266.700" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M344.000,36.000 L344.000,34.800" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M349.000,265.500 L349.000,268.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M349.000,36.000 L349.000,33.500" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="349.000" y="270.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">320</text>
+  <text x="349.000" y="32.800" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="middle">320</text>
+  <path d="M22.000,259.000 L19.500,259.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,259.000 L360.500,259.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="18.800" y="259.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="end">0</text>
+  <text x="361.200" y="259.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="start">0</text>
+  <path d="M22.000,254.000 L20.800,254.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,254.000 L359.200,254.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M22.000,249.000 L19.500,249.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,249.000 L360.500,249.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="18.800" y="249.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="end">10</text>
+  <text x="361.200" y="249.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="start">10</text>
+  <path d="M22.000,244.000 L20.800,244.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,244.000 L359.200,244.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M22.000,239.000 L19.500,239.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,239.000 L360.500,239.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="18.800" y="239.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="end">20</text>
+  <text x="361.200" y="239.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="start">20</text>
+  <path d="M22.000,234.000 L20.800,234.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,234.000 L359.200,234.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M22.000,229.000 L19.500,229.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,229.000 L360.500,229.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="18.800" y="229.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="end">30</text>
+  <text x="361.200" y="229.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="start">30</text>
+  <path d="M22.000,224.000 L20.800,224.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,224.000 L359.200,224.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M22.000,219.000 L19.500,219.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,219.000 L360.500,219.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="18.800" y="219.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="end">40</text>
+  <text x="361.200" y="219.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="start">40</text>
+  <path d="M22.000,214.000 L20.800,214.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,214.000 L359.200,214.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M22.000,209.000 L19.500,209.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,209.000 L360.500,209.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="18.800" y="209.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="end">50</text>
+  <text x="361.200" y="209.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="start">50</text>
+  <path d="M22.000,204.000 L20.800,204.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,204.000 L359.200,204.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M22.000,199.000 L19.500,199.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,199.000 L360.500,199.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="18.800" y="199.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="end">60</text>
+  <text x="361.200" y="199.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="start">60</text>
+  <path d="M22.000,194.000 L20.800,194.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,194.000 L359.200,194.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M22.000,189.000 L19.500,189.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,189.000 L360.500,189.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="18.800" y="189.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="end">70</text>
+  <text x="361.200" y="189.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="start">70</text>
+  <path d="M22.000,184.000 L20.800,184.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,184.000 L359.200,184.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M22.000,179.000 L19.500,179.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,179.000 L360.500,179.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="18.800" y="179.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="end">80</text>
+  <text x="361.200" y="179.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="start">80</text>
+  <path d="M22.000,174.000 L20.800,174.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,174.000 L359.200,174.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M22.000,169.000 L19.500,169.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,169.000 L360.500,169.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="18.800" y="169.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="end">90</text>
+  <text x="361.200" y="169.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="start">90</text>
+  <path d="M22.000,164.000 L20.800,164.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,164.000 L359.200,164.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M22.000,159.000 L19.500,159.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,159.000 L360.500,159.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="18.800" y="159.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="end">100</text>
+  <text x="361.200" y="159.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="start">100</text>
+  <path d="M22.000,154.000 L20.800,154.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,154.000 L359.200,154.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M22.000,149.000 L19.500,149.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,149.000 L360.500,149.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="18.800" y="149.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="end">110</text>
+  <text x="361.200" y="149.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="start">110</text>
+  <path d="M22.000,144.000 L20.800,144.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,144.000 L359.200,144.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M22.000,139.000 L19.500,139.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,139.000 L360.500,139.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="18.800" y="139.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="end">120</text>
+  <text x="361.200" y="139.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="start">120</text>
+  <path d="M22.000,134.000 L20.800,134.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,134.000 L359.200,134.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M22.000,129.000 L19.500,129.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,129.000 L360.500,129.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="18.800" y="129.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="end">130</text>
+  <text x="361.200" y="129.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="start">130</text>
+  <path d="M22.000,124.000 L20.800,124.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,124.000 L359.200,124.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M22.000,119.000 L19.500,119.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,119.000 L360.500,119.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="18.800" y="119.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="end">140</text>
+  <text x="361.200" y="119.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="start">140</text>
+  <path d="M22.000,114.000 L20.800,114.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,114.000 L359.200,114.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M22.000,109.000 L19.500,109.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,109.000 L360.500,109.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="18.800" y="109.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="end">150</text>
+  <text x="361.200" y="109.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="start">150</text>
+  <path d="M22.000,104.000 L20.800,104.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,104.000 L359.200,104.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M22.000,99.000 L19.500,99.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,99.000 L360.500,99.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="18.800" y="99.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="end">160</text>
+  <text x="361.200" y="99.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="start">160</text>
+  <path d="M22.000,94.000 L20.800,94.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,94.000 L359.200,94.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M22.000,89.000 L19.500,89.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,89.000 L360.500,89.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="18.800" y="89.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="end">170</text>
+  <text x="361.200" y="89.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="start">170</text>
+  <path d="M22.000,84.000 L20.800,84.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,84.000 L359.200,84.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M22.000,79.000 L19.500,79.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,79.000 L360.500,79.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="18.800" y="79.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="end">180</text>
+  <text x="361.200" y="79.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="start">180</text>
+  <path d="M22.000,74.000 L20.800,74.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,74.000 L359.200,74.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M22.000,69.000 L19.500,69.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,69.000 L360.500,69.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="18.800" y="69.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="end">190</text>
+  <text x="361.200" y="69.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="start">190</text>
+  <path d="M22.000,64.000 L20.800,64.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,64.000 L359.200,64.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M22.000,59.000 L19.500,59.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,59.000 L360.500,59.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="18.800" y="59.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="end">200</text>
+  <text x="361.200" y="59.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="start">200</text>
+  <path d="M22.000,54.000 L20.800,54.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,54.000 L359.200,54.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M22.000,49.000 L19.500,49.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,49.000 L360.500,49.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="18.800" y="49.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="end">210</text>
+  <text x="361.200" y="49.700" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#0f172a" text-anchor="start">210</text>
+  <path d="M22.000,44.000 L20.800,44.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <path d="M358.000,44.000 L359.200,44.000" fill="none" stroke="#0f172a" stroke-width="0.2" stroke-linejoin="round"/>
+  <text x="190.000" y="274.100" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#0f172a" text-anchor="middle" font-weight="bold">X  (mm from laptop left outer edge)</text>
+  <text x="11.500" y="150.000" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#0f172a" text-anchor="middle" font-weight="bold" transform="rotate(-90 11.500 150.000)">Y  (mm from hinge edge)</text>
+  <text x="371.500" y="150.000" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#0f172a" text-anchor="middle" font-weight="bold" transform="rotate(-90 371.500 150.000)">Y  (mm from hinge edge)</text>
 </svg>

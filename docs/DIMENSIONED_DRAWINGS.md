@@ -30,23 +30,23 @@ All coordinates are in millimeters in the `.scad` **laptop frame**:
 - **Origin $(0,0)$**: The laptop's left-rear outer corner (left outer edge, hinge edge). The enclosure's inner cavity corner is at $(2, 2)$ and its outer corner at $(-1, -1)$.
 - **$+X$**: Towards the right wall (ports side).
 - **$+Y$**: Towards the front wall (battery / power button side).
-- **$Z=0$**: Top surface of the $3.0\text{ mm}$ enclosure floor.
+- **$Z=0$**: Top surface of the $2.0\text{ mm}$ enclosure floor. The board's underside sits $7.0\text{ mm}$ above the outside bottom.
 
 | Ref ID | Description | $X$ (mm) | $Y$ (mm) | Height above Floor | Screw Spec |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| **MB-1** | Mainboard Front-Left (near NVMe) | **127.0** | **141.0** | $4.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
-| **MB-2** | Mainboard Front-Center (left of battery plug) | **209.0** | **141.0** | $4.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
-| **MB-3** | **Mainboard Center (Between DDR4 RAM slots)** | **216.0** | **92.0** | $4.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
-| **MB-4** | Mainboard Front-Right (near WWAN slot) | **276.0** | **143.0** | $4.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
-| **MB-5** | Mainboard Rear-Left (end of VRM strip) | **158.0** | **36.0** | $4.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
-| **MB-6** | Mainboard Rear-Right (near Wi-Fi card) | **294.0** | **33.0** | $4.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
-| **DB-1** | Daughterboard Front (near ribbon connector) | **9.5** | **131.0** | $4.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
-| **DB-2** | Daughterboard Rear (behind RJ-45 jack) | **16.0** | **29.0** | $4.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
-| **FAN-1**| Blower Fan Tab (Left, next to daughterboard) | **36.5** | **111.0** | $4.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
-| **FAN-2**| Blower Fan Tab (Rear-Left, next to heatpipe) | **38.0** | **42.0** | $4.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
-| **FAN-3**| Blower Fan Tab (Right, next to display socket) | **131.0** | **66.0** | $4.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
-| **SSD**  | NVMe M.2 2280 Far-End Retention Post | **35.0** | **126.0** | $6.7\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
-| **WWAN** | WWAN M.2-to-USB Adapter Far-End Post | **298.0** | **186.0** | $6.7\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
+| **MB-1** | Mainboard Front-Left (near NVMe) | **127.0** | **141.0** | $5.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
+| **MB-2** | Mainboard Front-Center (left of battery plug) | **209.0** | **141.0** | $5.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
+| **MB-3** | **Mainboard Center (Between DDR4 RAM slots)** | **216.0** | **92.0** | $5.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
+| **MB-4** | Mainboard Front-Right (near WWAN slot) | **276.0** | **143.0** | $5.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
+| **MB-5** | Mainboard Rear-Left (end of VRM strip) | **158.0** | **36.0** | $5.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
+| **MB-6** | Mainboard Rear-Right (near Wi-Fi card) | **294.0** | **33.0** | $5.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
+| **DB-1** | Daughterboard Front (near ribbon connector) | **9.5** | **131.0** | $5.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
+| **DB-2** | Daughterboard Rear (behind RJ-45 jack) | **16.0** | **29.0** | $5.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
+| **FAN-1**| Blower Fan Tab (Left, next to daughterboard) | **36.5** | **111.0** | $5.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
+| **FAN-2**| Blower Fan Tab (Rear-Left, next to heatpipe) | **38.0** | **42.0** | $5.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
+| **FAN-3**| Blower Fan Tab (Right, next to display socket) | **131.0** | **66.0** | $5.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
+| **SSD**  | NVMe M.2 2280 Far-End Retention Post | **35.0** | **126.0** | $7.7\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
+| **WWAN** | WWAN M.2-to-USB Adapter Far-End Post | **298.0** | **186.0** | $7.7\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
 
 ---
 
@@ -85,9 +85,9 @@ RJ-45 Drop-Jaw Gigabit Ethernet          USB-A 3.0 (5 Gbps)
 * **VESA Mounting**:
   * **Integrated Underside VESA $100 \times 100\text{ mm}$ Keyholes**:
     * 4× M4 keyhole slots recessed directly into the base floor:
-      * $X$-coordinates: $145.0\text{ mm}$ and $245.0\text{ mm}$ ($100.0\text{ mm}$ spacing)
-      * $Y$-coordinates: $60.0\text{ mm}$ and $160.0\text{ mm}$ ($100.0\text{ mm}$ spacing)
+      * $X$-coordinates: $144.0\text{ mm}$ and $244.0\text{ mm}$ ($100.0\text{ mm}$ spacing)
+      * $Y$-coordinates: $59.0\text{ mm}$ and $159.0\text{ mm}$ ($100.0\text{ mm}$ spacing)
       * Entry hole $\varnothing 9.2\text{ mm}$ allows M4 pan head to insert; $8.0\text{ mm}$ slide slot along $+Y$ locks the unit onto the TV bolts under downward gravity.
-      * Internal $14.0\text{ mm}$ diameter floor boss with captive $10.0\text{ mm}$ pocket protects all electronics.
+      * The screw heads rest on top of the $2.0\text{ mm}$ floor inside the case, so set the TV screws to protrude about $2.5\text{ mm}$. The two keyholes at $Y = 59$ sit under the main board, leaving about $1.9\text{ mm}$ between an M4 pan head and the board.
     * Allows completely invisible mounting behind a TV with zero protruding external ears, preserving a sleek standalone media console profile on tabletops.
   * **Optional Perimeter Ears**: Toggleable via `include_vesa_ears = true` in CAD for external perimeter flange mounting if required.

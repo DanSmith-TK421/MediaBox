@@ -182,7 +182,7 @@ When your 3D-printed parts arrive:
    - Press four 12 mm self-adhesive silicone rubber feet into the pre-modeled circular recesses on the underside of the base.
    - Place the unit on your TV stand or AV cabinet shelf.
 3. **TV Mounting (VESA 100×100 mm Keyhole Mount):**
-   - Thread four standard M4 VESA screws into the 100×100 mm holes on the back of your TV, leaving the heads protruding approximately 3.0 mm.
+   - Thread four standard M4 VESA screws into the 100×100 mm holes on the back of your TV, leaving the heads protruding approximately 2.5 mm (the 2.0 mm floor plus 0.5 mm of play).
    - Lift the DANDROID TV enclosure, align the 4 large entry keyholes over the screw heads, and slide the unit down 8 mm to lock securely in place.
 4. **Power & Peripheral Hookup:**
    - Connect HDMI to your TV.

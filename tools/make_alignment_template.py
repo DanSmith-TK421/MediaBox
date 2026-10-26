@@ -480,7 +480,6 @@ def draw_template(c, P, targets=()):
                 X, Y = kx + ddx, ky + ddy
                 x, y_low = pt(X, Y)
                 _, y_high = pt(X, Y + 8)
-                c.path(stadium_pts(x, y_high, y_low, 7.0), True, stroke=PURPLE, width=0.3, dash=(0.8, 0.5))
                 c.path(stadium_pts(x, y_high, y_low, 2.3), True, stroke=PURPLE, width=0.2)
                 c.circle(x, y_low, 4.6, stroke=PURPLE, width=0.25)
                 c.text(x + 8.2, (y_low + y_high) / 2 + 0.7, f'VESA ({X:g}, {Y:g})', size=2.0, color=PURPLE)
@@ -591,13 +590,14 @@ def draw_checklist(c, P):
     y += 9
     c.text(15, y, 'Physical checks', size=3.6, bold=True)
     pcb_bottom = P['standoff_h']
+    head_h = 3.1  # ISO 7045 M4 pan head
     checks = [
         'Scale: the 100 mm bar (A3) or the 50 mm bar on each A4 sheet measures exactly right.',
         'Pin through every crosshair into the board holes; fill in the offsets above.',
         f'Underside: boards sit {pcb_bottom:g} mm above the floor. The tallest part on the keyboard side must leave '
         '>= 1.5 mm.',
-        'VESA floor bosses (purple, 2.2 mm high) sit UNDER the main board at X 137-151 and X 237-251, Y 52-74:',
-        f'      only {pcb_bottom - 2.2:.1f} mm clearance there - check those two areas of the board underside.',
+        'VESA M4 screw heads (purple keyholes) rest on the floor UNDER the main board at X 140-148 and X 240-248,',
+        f'      Y 55-71: about {pcb_bottom - head_h:.1f} mm below the board - check those two areas of the board underside.',
         'DC-jack cradle (X 307-320, Y 15-29, 8.5 mm tall) meets the estimated board corner at Y 28 - check it',
         '      clears the real board edge and MB-6.',
         'Fan: the printed intake circle should be concentric with the real impeller (lid grille is cut here).',

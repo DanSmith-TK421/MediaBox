@@ -30,15 +30,17 @@ include_vesa_keyholes = true;   // Integrated 100x100mm underside VESA keyhole s
 lap_origin   = [2.0, 2.0];  // Laptop-frame point that maps to the inner cavity's corner
 inner_length = 318.0;       // X: laptop X 2..320
 inner_width  = 214.0;       // Y: laptop Y 2..216 (slightly deeper than the laptop, for the 70 mm drive)
-inner_height = 20.0;        // Set by the 15 mm drive on 2 mm pads (+3 mm clearance)
+inner_height = 21.0;        // 15 mm drive on 2 mm pads (+4 mm clearance); 20 + 1 when the floor went 3 -> 2 mm, so outside height is unchanged
 wall_thick   = 3.0;
 port_wall_t  = 1.4;         // Wall thinned to this around port cutouts so plugs seat fully
-floor_thick  = 3.0;
+floor_thick  = 2.0;         // Thinned from 3.0 to cut print volume; the 23 mm walls keep the box stiff
+lid_clearance = 0.6;        // Gap each side between the lid's locating lip and the base walls (allows for SLS +/-0.4 %)
 lid_thick    = 2.5;
 corner_rad   = 5.0;
 
 /* [Board mounting] */
-standoff_h   = 4.0;   // Gap under the board (keyboard side faces the floor) - MEASURE components on that side
+standoff_h   = 5.0;   // Gap under the board (keyboard side faces the floor) - MEASURE components on that side.
+                      // 4 + 1 when the floor went 3 -> 2 mm: the board stays 7 mm above the outside bottom
 pcb_th       = 1.2;   // Laptop boards are typically 1.0-1.2 mm
 pcb_top      = standoff_h + pcb_th;  // Height of board top surface above the inner floor
 standoff_od  = 6.0;
@@ -69,7 +71,7 @@ daughter_holes   = [[9.5, 131], [16.0, 29]];
 fan_center     = [86.0, 64.0];  // Impeller centre (tape: 236 mm from right edge)
 fan_intake_r   = 24.0;          // Radius of the fan's intake opening (impeller ~49 mm)
 fan_housing    = [[35, 30], [136, 113]];  // Bounding box of the fan housing
-fan_top_z      = 12.0;          // Top of the fan housing above the inner floor
+fan_top_z      = standoff_h + 8.0;  // Top of the fan housing above the inner floor (photo estimate: 8 mm above the board's underside)
 fan_holes      = [[36.5, 111.0], [38.0, 42.0], [131.0, 66.0]];  // Fan fixing tabs (from close-up photos)
 fin_stack      = [[52, 12], [140, 30]];   // Heatsink fins along the hinge, exhausting rearward (-Y)
 cpu_plate      = [[183, 50], [248, 84]];  // CPU cold plate / 4-screw frame
@@ -124,10 +126,10 @@ spk_right_box  = [[238, 196], [280, 212]];
 
 /* [Power button & branding] */
 pwr_btn_x      = 292.0;   // Power button near front-right corner (well clear of VESA ear at X=255)
-pwr_btn_z      = 9.5;     // Centred vertically on front face
+pwr_btn_z      = 10.5;    // Above the inner floor: 12.5 mm above the outside bottom
 pwr_btn_d      = 12.2;    // M12 threaded momentary illuminated push button
 exhaust_x      = [46.0, 138.0];  // Rear-wall exhaust louvre, aligned with the fin stack
-exhaust_z      = [4.0, 17.0];
+exhaust_z      = [5.0, 18.0];   // Above the inner floor (7..20 mm above the outside bottom, level with the fin stack)
 cpu_grille     = [[215, 95], 32.0];  // Lid grille over CPU/RAM: [centre, radius]
 drive_grille   = [[72, 178], 26.0];  // Lid grille over the drive
 
@@ -267,27 +269,16 @@ module dandroid_tv_front_badge() {
     }
 }
 
-module vesa_boss(x, y) {
-    // Internal floor reinforcement boss around keyhole slot (rises 2.2 mm above floor, safely under board)
-    hull() {
-        translate([x, y, floor_thick - 0.1]) cylinder(d = 14.0, h = 2.3);
-        translate([x, y + 8.0, floor_thick - 0.1]) cylinder(d = 14.0, h = 2.3);
-    }
-}
-
 module vesa_keyhole(x, y) {
-    // Underside M4 keyhole slot (gravity pulls box downward, so screw shaft moves into narrow slot at +Y)
+    // Underside M4 keyhole slot (gravity pulls box downward, so screw shaft moves into narrow slot at +Y).
+    // The screw head bears on the top of the floor inside the cavity; set the TV screws to protrude
+    // about floor_thick + 0.5 mm so the box hangs snugly.
     // 1. Through-entry hole for screw head (d=9.2 mm)
-    translate([x, y, -0.5]) cylinder(d = 9.2, h = floor_thick + 3.0);
+    translate([x, y, -0.5]) cylinder(d = 9.2, h = floor_thick + 1.0);
     // 2. Narrow slide slot for M4 shaft (d=4.6 mm, 8 mm slide)
     hull() {
-        translate([x, y, -0.5]) cylinder(d = 4.6, h = floor_thick + 0.6);
-        translate([x, y + 8.0, -0.5]) cylinder(d = 4.6, h = floor_thick + 0.6);
-    }
-    // 3. Captive pocket for M4 screw head inside the floor boss
-    hull() {
-        translate([x, y, 2.5]) cylinder(d = 10.0, h = 4.0);
-        translate([x, y + 8.0, 2.5]) cylinder(d = 10.0, h = 4.0);
+        translate([x, y, -0.5]) cylinder(d = 4.6, h = floor_thick + 1.0);
+        translate([x, y + 8.0, -0.5]) cylinder(d = 4.6, h = floor_thick + 1.0);
     }
 }
 
@@ -298,7 +289,8 @@ module dc_jack_cradle() {
     jack_y_ctr = cy(22.0);
     jack_w = 9.4;   // width along Y
     jack_d = 10.5;  // depth inward from wall
-    jack_h = 8.5;   // height above floor
+    lift   = standoff_h - 4.0;  // Keeps the jack level with its board-relative port cut if the standoffs change
+    jack_h = 8.5 + lift;        // height above floor
     x_inner = total_l - wall_thick; // 321 mm
 
     // Solid backing wall (prevents jack from pushing inward when plugging in)
@@ -313,13 +305,13 @@ module dc_jack_cradle() {
     difference() {
         translate([x_inner - jack_d - 2.5, jack_y_ctr + jack_w/2, floor_thick])
             cube([jack_d + 2.5, 2.0, jack_h]);
-        translate([x_inner - jack_d - 3.0, jack_y_ctr + jack_w/2 - 0.5, floor_thick + 2.0])
+        translate([x_inner - jack_d - 3.0, jack_y_ctr + jack_w/2 - 0.5, floor_thick + 2.0 + lift])
             cube([jack_d + 4.0, 3.0, jack_h]);
     }
 
     // Floor riser pad to align jack with the 9 mm port cutout
     translate([x_inner - jack_d, jack_y_ctr - jack_w/2, floor_thick])
-        cube([jack_d, jack_w, 2.0]);
+        cube([jack_d, jack_w, 2.0 + lift]);
 }
 
 module speaker_cradle(b) {
@@ -338,11 +330,6 @@ module enclosure_base() {
         union() {
             rounded_box(total_l, total_w, total_h, corner_rad);
             if (include_vesa_ears) vesa_ears();
-            // Underside VESA 100x100 internal boss reinforcement
-            if (include_vesa_keyholes) {
-                for (dx = [-50, 50], dy = [-50, 50])
-                    vesa_boss(vesa_keyhole_cx + dx, vesa_keyhole_cy + dy);
-            }
         }
         // Cavity
         translate([wall_thick, wall_thick, floor_thick])
@@ -389,8 +376,10 @@ module enclosure_base() {
     rail_h = drive_pad_h + 7;
     for (side = [0, 1]) {
         ry = side == 0 ? drive_y0 - 3.2 : drive_y0 + drive_wid + 0.2;
+        // Rear rail stops 1 mm short of the main board's front-left corner (X 119) so it can't hit the PCB
+        rail_end = side == 0 ? min(drive_x0 + drive_len + 2, main_board_outline[0][0] - 1) : drive_x0 + drive_len + 2;
         difference() {
-            at([drive_x0 - 2, ry], -0.1) cube([drive_len + 4, 3.0, rail_h + 0.1]);
+            at([drive_x0 - 2, ry], -0.1) cube([rail_end - (drive_x0 - 2), 3.0, rail_h + 0.1]);
             for (dx = drive_hole_dx) hull() for (s = [-4, 4])
                 at([drive_x0 + dx + s, ry - 1], drive_pad_h + 3.0) rotate([-90, 0, 0]) cylinder(d = 3.4, h = 5);
         }
@@ -418,7 +407,7 @@ module enclosure_base() {
 // ===========================================================================
 module enclosure_lid() {
     lip_h = 2.0;
-    tol   = 0.35;
+    tol   = lid_clearance;
     shroud_h = inner_height - fan_top_z - 0.5;  // Seals down onto the fan housing
     corners = [[wall_thick + 5, wall_thick + 5], [total_l - wall_thick - 5, wall_thick + 5],
                [wall_thick + 5, total_w - wall_thick - 5], [total_l - wall_thick - 5, total_w - wall_thick - 5]];

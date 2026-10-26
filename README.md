@@ -23,7 +23,7 @@ Converts an **HP EliteBook 645 G9** (AMD Ryzen 5000U APU) into an ultra-slim, VE
 
 ## 🎯 Design Highlights
 
-- **Ultra-Slim Profile**: By removing the internal 51.3 Wh battery, the 15 mm 4 TB drive sits directly on the floor in the front cavity on 2 mm vibration-damping silicone pads. This eliminates the need for an elevated mezzanine shelf and keeps the internal height at only **20 mm** (~26 mm total enclosure height).
+- **Ultra-Slim Profile**: By removing the internal 51.3 Wh battery, the 15 mm 4 TB drive sits directly on the floor in the front cavity on 2 mm vibration-damping silicone pads. This eliminates the need for an elevated mezzanine shelf and keeps the internal height at only **21 mm** (~25.5 mm total enclosure height).
 - **Dual Power Support**: Features a dedicated right-wall cutout and internal retention cradle for the original **HP 4.5 mm blue-tip DC-in barrel jack**, plus full compatibility with standard 65W+ **USB-C Power Delivery** chargers.
 - **Dedicated Airflow Ducting**: Cold air is drawn directly into the blower fan and across the CPU/RAM via hex grilles in the lid, with positive-pressure exhaust venting through rear louvres aligned with the fin stack.
 - **Fail-Safe Print-to-Order Calibration**: Includes a 1:1 scale printable 2D paper alignment template ([`docs/1_TO_1_PRINTABLE_ALIGNMENT_TEMPLATE.svg`](docs/1_TO_1_PRINTABLE_ALIGNMENT_TEMPLATE.svg)) to verify hole alignments on regular paper with zero financial risk before ordering the 3D print.

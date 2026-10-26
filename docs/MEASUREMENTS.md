@@ -27,7 +27,7 @@ Analysis of teardown photos (`PXL_20261025_100633829.jpg`, `PXL_20261025_1006531
 | **Cooling & Thermal** | Blower fan at rear-left (X ~88 mm, Y ~45 mm), copper heatpipe to APU block, exhaust fin stack at hinge (X 46–138 mm) | Exhaust louvres in rear wall; lid intake grille centered over fan rotor (R = 27 mm) | 🟢 |
 | **RAM Configuration** | Dual DDR4 SODIMM slots located under black EMI/thermal shield tape in board center | Adequate clearance modeled; lid includes secondary hex grille for convection cooling | 🟢 |
 | **Battery Removal Bay** | 51.3 Wh battery removed from front (~300 mm × 70 mm span) | Leaves a 140 × 70 mm open pocket at front-left, perfectly fitting the 2.5" 15mm 4TB drive | 🟢 |
-| **Enclosure Height** | Drive sits flat on 2 mm silicone pads on the enclosure floor | Eliminates mezzanine tray; enclosure internal height reduced from 32 mm to **20 mm** (total height ~26 mm) | 🟢 |
+| **Enclosure Height** | Drive sits flat on 2 mm silicone pads on the enclosure floor | Eliminates mezzanine tray; enclosure internal height reduced from 32 mm to **21 mm** on a 2.0 mm floor (total height ~25.5 mm with lid) | 🟢 |
 
 ---
 
@@ -64,7 +64,7 @@ To guarantee a perfect fit without wasting filament or print time:
    - If any hole is off by >0.8 mm, measure the delta with calipers and adjust `main_board_holes` or `daughter_holes` in `elitebook_645_g9_htpc.scad`.
 3. **Verify Underside Protrusions**:
    - Measure the height of the tallest surface-mount component on the underside (keyboard side) of the motherboard.
-   - Default standoff height is `standoff_h = 4.0 mm`. Ensure at least 1.5 mm air gap between the tallest underside component and the enclosure floor.
+   - Default standoff height is `standoff_h = 5.0 mm` above the 2.0 mm floor. Ensure at least 1.5 mm air gap between the tallest underside component and the enclosure floor.
 4. **Test Power Switch Wiring**:
    - Identify the `PWRBTN#` line on the motherboard keyboard connector.
    - Momentarily shorting `PWRBTN#` to ground (`GND`) triggers power-on / wake.

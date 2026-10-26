@@ -239,12 +239,15 @@ module vesa_ears() {
 }
 
 module dandroid_tv_front_badge() {
-    // Debossed 0.8 mm into front wall (Y = total_w)
-    translate([120, total_w - 0.79, floor_thick + pwr_btn_z])
+    // Debossed 0.8 mm into the outer front face (Y = total_w). The cut starts outside the
+    // face and runs inward; the 2D artwork is mirrored because +X runs to the viewer's LEFT
+    // when looking at the front, so it reads correctly from the power-button side.
+    translate([120, total_w + 0.5, floor_thick + pwr_btn_z])
     rotate([90, 0, 0])
-    linear_extrude(1.5) {
-        // Stylized TV & Android Antennas Logo Emblem
-        translate([-62, 0, 0]) {
+    linear_extrude(1.3)
+    translate([-66, 0]) mirror([1, 0]) {
+        // Stylized TV & Android Antennas Logo Emblem (scaled to stay inside the 23 mm wall)
+        translate([-62, 0, 0]) scale(0.75) {
             // TV Screen Frame
             difference() {
                 hull() for (dx = [-7, 7], dy = [-4.5, 4.5]) translate([dx, dy]) circle(r = 1.2);
@@ -444,9 +447,11 @@ module enclosure_lid() {
         translate([cx(cpu_grille[0][0]), cy(cpu_grille[0][1]), -0.5]) hex_grille(cpu_grille[1], 5.0, 1.6, lid_thick + 1);
         translate([cx(drive_grille[0][0]), cy(drive_grille[0][1]), -0.5]) hex_grille(drive_grille[1], 5.0, 1.6, lid_thick + 1);
 
-        // Top lid debossed "DANDROID TV" emblem (smooth front-right quadrant)
+        // Top lid debossed "DANDROID TV" emblem near the front edge, rotated 180 degrees
+        // about its own centre so it reads correctly when facing the front (power button) face
         translate([205, 178, lid_thick - 0.6])
-        linear_extrude(1.0) {
+        linear_extrude(1.0)
+        translate([-23, 1.6]) rotate(180) translate([23, -1.6]) {
             // Stylized TV & Antennas
             translate([-48, 0]) {
                 difference() {

@@ -176,7 +176,7 @@ module hex_grille(radius, hex_d, spacing, h) {
 
 module ziptie_anchor() {
     difference() {
-        translate([-4.5, -2.7, 0]) cube([9, 5.4, 3.3]);
+        translate([-4.5, -2.7, 0]) cube([9, 5.4, 3.8]);  // 1.4 mm bridge over the strap slot (resin-safe)
         translate([-1.9, -3.2, 0.8]) cube([3.8, 6.4, 1.6]);
     }
 }
@@ -210,7 +210,10 @@ module port_cut(side, p) {
     translate([xo, y0, z0]) cube([wall_thick + 2, p[1], p[2]]);
     // Thin the wall around the port from the outside
     xp = (side == 1) ? total_l - (wall_thick - port_wall_t) : -1;
-    translate([xp, y0 - 3, z0 - 3]) cube([wall_thick - port_wall_t + 1, p[1] + 6, p[2] + 6]);
+    // 2.5 mm margin keeps a 1.4 mm wall between the two USB-A recesses (3 mm left a 0.4 mm ridge)
+    // and the recess stops at least 1.2 mm above the bottom face (no thin strip along the bottom edge)
+    zr = max(z0 - 2.5, 1.2);
+    translate([xp, y0 - 2.5, zr]) cube([wall_thick - port_wall_t + 1, p[1] + 5, z0 + p[2] + 2.5 - zr]);
 }
 
 module vesa_ears() {
@@ -244,7 +247,9 @@ module vesa_ears() {
 module dandroid_wordmark(size = 5.2) {
     k = size / 5.2;  // Measurements below are at size 5.2: ink spans X 0.48..51.70, the O is centred at X 30.15
     translate([-26.09 * k, 0]) difference() {
-        union() {
+        // Closing (grow then shrink 0.3 mm) merges gaps under 0.6 mm, e.g. where the play disc
+        // nearly touches R and I, so the deboss leaves no hairline ridges that can't print
+        offset(r = -0.3) offset(r = 0.3) union() {
             text("DANDROID TV", size = size, font = "Liberation Sans:style=Bold", spacing = 1.06, valign = "center");
             translate([30.15 * k, 0]) scale([k, 0.93 * k]) circle(d = 4.3);
         }
@@ -255,7 +260,8 @@ module dandroid_wordmark(size = 5.2) {
 // Droid-head TV emblem: robot dome with eyes and antennae over a TV screen with a play button.
 // About 19 mm wide and 23.5 mm tall, centred on the origin (2D)
 module droid_tv_emblem() {
-    translate([0, -3.25]) {
+    // Closing merges the tiny notches where the antennae meet the dome (they left 0.1 mm slivers)
+    offset(r = -0.3) offset(r = 0.3) translate([0, -3.25]) {
         difference() {
             union() {
                 translate([0, 4.5]) intersection() { circle(r = 9); translate([-9, 0]) square([18, 9]); }  // dome
@@ -271,13 +277,23 @@ module droid_tv_emblem() {
 }
 
 module dandroid_tv_front_badge() {
-    // Wordmark debossed 0.8 mm into the outer front face (Y = total_w), centred on the face.
+    // Emblem + wordmark debossed 0.8 mm into the outer front face (Y = total_w), at the opposite
+    // end from the power button: same height as the button and the same gap to the end of the face.
     // The cut starts outside the face and runs inward; the artwork is mirrored because +X runs
     // to the viewer's LEFT when looking at the front, so it reads correctly from that side.
-    translate([total_l / 2, total_w + 0.5, floor_thick + pwr_btn_z])
+    emblem_scale = 0.72;                       // 23.5 mm emblem -> 17 mm, inside the 23 mm wall
+    emblem_half  = 9.6 * emblem_scale;         // Half the emblem's width
+    word_size    = 6.0;
+    word_half    = 25.6 * word_size / 5.2;     // Half the wordmark's ink width
+    word_x       = emblem_half + 3.5 + word_half;
+    end_gap      = total_l - cx(pwr_btn_x) - pwr_btn_d / 2;  // Button edge to the right-hand end
+    translate([end_gap + word_x + word_half, total_w + 0.5, floor_thick + pwr_btn_z])
     rotate([90, 0, 0])
     linear_extrude(1.3)
-    mirror([1, 0]) dandroid_wordmark(7.0);
+    mirror([1, 0]) {
+        scale(emblem_scale) droid_tv_emblem();
+        translate([word_x, 0]) dandroid_wordmark(word_size);
+    }
 }
 
 module vesa_keyhole(x, y) {
@@ -439,9 +455,16 @@ module enclosure_lid() {
             }
         }
         for (c = corners) {
-            translate([c[0], c[1], -lip_h - 0.5]) cylinder(d = 10.5, h = lip_h + 1);
+            // Lip clearance around the base's corner post: stops at the plate's underside so the
+            // screw seat keeps its full thickness (it used to cut 0.5 mm in, leaving ~0.4 mm)
+            // Square cut from the post out to the lid's corner, so the lip ends cleanly instead of
+            // in feathered slivers where a round cut grazes it
+            translate([c[0] < total_l / 2 ? -1 : c[0] - 5.25, c[1] < total_w / 2 ? -1 : c[1] - 5.25, -lip_h - 0.5])
+                cube([(c[0] < total_l / 2 ? c[0] + 5.25 : total_l - c[0] + 5.25) + 1,
+                      (c[1] < total_w / 2 ? c[1] + 5.25 : total_w - c[1] + 5.25) + 1, lip_h + 0.5]);
             translate([c[0], c[1], -lip_h - 1]) cylinder(d = m3_clear, h = lid_thick + lip_h + 2);
-            translate([c[0], c[1], lid_thick - 1.6]) cylinder(d = 6.2, h = 2);
+            // Shallow head recess leaves a 1.5 mm seat (resin-safe); M3 heads sit ~0.6 mm proud
+            translate([c[0], c[1], lid_thick - 1.0]) cylinder(d = 6.2, h = 2);
         }
         translate([fc[0], fc[1], -lip_h - 0.5]) hex_grille(fan_intake_r, 5.0, 1.6, lid_thick + lip_h + 1);
         translate([cx(cpu_grille[0][0]), cy(cpu_grille[0][1]), -0.5]) hex_grille(cpu_grille[1], 5.0, 1.6, lid_thick + 1);

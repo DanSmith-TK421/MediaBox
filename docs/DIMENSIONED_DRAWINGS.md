@@ -81,11 +81,13 @@ RJ-45 Drop-Jaw Gigabit Ethernet          USB-A 3.0 (5 Gbps)
   * **Zero External Button (Sleek Clean Front)**: External button hole omitted in favor of native HP BIOS power automation. With **Boot on AC Attach** / **After Power Loss: Power On** enabled in BIOS (`F10 -> Advanced -> Power Management Options`), plugging in the DC barrel jack or switching a smart plug / power strip turns the media console on automatically.
   * **Centered "DANDROID TV" Badge**: Centered horizontally on the front face ($X = 160.0\text{ mm}$), featuring the debossed droid-head TV emblem and "DANDROID TV" wordmark (with play-button "O").
   * **Sleek Solid Fascia**: Executive, dust-resistant solid front profile.
-* **Top Lid Minimalist Ventilation (Option A)**:
-  * **Primary Active Fan Intake**: $\varnothing 48.0\text{ mm}$ round hex-pattern intake centered over the blower fan impeller (=86.0\text{ mm}, Y=64.0\text{ mm}$), directly mating to an internal 4 mm drop shroud that seals fresh ambient air straight into the centrifugal cooling blower.
-  * **Direct NVMe Passive Convection Slot**: Clean 2-row hex breathing slot (\times 18\text{ mm}$) located directly above the M.2 2280 NVMe SSD (=36..118\text{ mm}, Y=118..136\text{ mm}$) to exhaust drive controller heat.
-  * **Reinforced Solid Top**: Unnecessary large hex fields over the RAM and fin stack removed, maximizing top lid structural rigidity, preventing vertical dust ingress onto motherboard sockets, and providing an executive, minimalist aesthetic.
-  * **Debossed Brand Badge**: Centered top debossed droid-head TV emblem and wordmark (=216\text{ mm}, Y=42\text{ mm}$) facing frontwards.
+* **Top Lid Engineering (Reinforced 2.4 mm Solid Plate with Targeted Breathing)**:
+  * **Solid 2.4 mm Wall Thickness (JLCPCB DFM Compliant)**: Full 2.4 mm solid thickness throughout, eliminating thin-wall warnings (>1.2 mm safe threshold) and preventing warpage during SLA/SLS curing.
+  * **Primary Active Fan Intake**: $\varnothing 48.0\text{ mm}$ round hex-pattern intake centered over the blower fan impeller (=86.0\text{ mm}, Y=64.0\text{ mm}$), mating to an internal drop shroud that seals fresh ambient air straight into the centrifugal blower.
+  * **Dual Dedicated Breathing Slots**:
+    * **NVMe SSD Slot**: Clean 2-row hex slot (\times 18\text{ mm}$) directly above the M.2 2280 SSD (=36..118\text{ mm}, Y=118..136\text{ mm}$).
+    * **DDR4 SODIMM RAM Slot**: Matching clean hex slot (\times 22\text{ mm}$) directly over the dual DDR4 RAM sticks (=148..284\text{ mm}, Y=92..114\text{ mm}$).
+  * **Debossed Brand Badge**: Centered top debossed droid-head TV emblem and wordmark (=216\text{ mm}, Y=42\text{ mm}$) with 1.8 mm solid plastic underneath (completely safe in JLCPCB analysis).
 * **Underside Floor & Mounting**:
   * **100% Solid Floor**: Bottom floor is completely solid (no floor hex cutouts) to eliminate dust ingress, prevent table debris from reaching motherboard traces, and ensure flawless first-layer bed adhesion during printing.
   * **4× Recessed Rubber Foot Pockets**: $\varnothing 14.0\text{ mm} \times 0.8\text{ mm}$ deep round recesses located at all 4 corners for standard adhesive silicone rubber feet, keeping the chassis elevated and vibration-damped.

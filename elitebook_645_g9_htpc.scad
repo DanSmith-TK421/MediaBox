@@ -35,7 +35,7 @@ wall_thick   = 3.0;
 port_wall_t  = 1.4;         // Wall thinned to this around port cutouts so plugs seat fully
 floor_thick  = 2.0;         // Solid 2.0 mm floor: dust-proof, rigid, safe
 lid_clearance = 0.6;        // Gap each side between the lid's locating lip and the base walls (allows for SLS +/-0.4 %)
-lid_thick    = 2.0;         // Rigid 2.0 mm lid with integral fan shroud
+lid_thick    = 2.4;         // Rigid 2.4 mm lid (passes JLCPCB DFM thin-wall checks >1.2mm)         // Rigid 2.0 mm lid with integral fan shroud
 corner_rad   = 5.0;
 
 /* [Board mounting] */
@@ -117,7 +117,8 @@ exhaust_z      = [4.0, 14.0];    // Above the inner floor (level with the fin st
 // Lid hex grille panels [[x0, y0], [x1, y1]] (laptop frame), plus the round fan intake grille.
 // Minimalist Option A: circular fan intake + small dedicated NVMe slot; solid elsewhere.
 lid_grilles = [
-    [[ 36, 118], [118, 136]]   // Direct passive convection slot over the M.2 2280 NVMe SSD
+    [[ 36, 118], [118, 136]],  // Direct passive convection slot over the M.2 2280 NVMe SSD
+    [[148,  92], [284, 114]]   // Direct passive convection slot over dual DDR4 SODIMM RAM
 ];
 lid_emblem_at  = [216, 42];  // Debossed emblem + wordmark, in the solid rear-center band
 
@@ -408,9 +409,9 @@ module enclosure_lid() {
                     cylinder(r = fan_intake_r + 2.0, h = shroud_h + 0.5);
         }
 
-        // Locating lip inner hollow
-        translate([wall_thick + tol + 2, wall_thick + tol + 2, -lip_h - 0.5])
-            rounded_box(inner_length - 2 * tol - 4, inner_width - 2 * tol - 4, lip_h + 1.5, 0.5);
+        // Locating lip inner hollow (cut stops at z = 0, leaving the 2.4 mm top plate 100% solid)
+        translate([wall_thick + tol + 2, wall_thick + tol + 2, -lip_h - 0.1])
+            rounded_box(inner_length - 2 * tol - 4, inner_width - 2 * tol - 4, lip_h + 0.1, 0.5);
 
         // Fan shroud inner bore
         if (shroud_h > 0.5)

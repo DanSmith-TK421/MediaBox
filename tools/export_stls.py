@@ -51,3 +51,4 @@ if __name__ == "__main__":
     render("lid", os.path.join(STL_DIR, "elitebook_645_g9_lid.stl"))
     preview(r"C:\Git\MediaBox\preview_assembly.png")
     print("All exports completed successfully!")
+

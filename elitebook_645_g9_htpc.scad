@@ -115,10 +115,9 @@ exhaust_x      = [46.0, 138.0];  // Rear-wall exhaust louvre, aligned with the f
 exhaust_z      = [4.0, 14.0];    // Above the inner floor (level with the fin stack)
 
 // Lid hex grille panels [[x0, y0], [x1, y1]] (laptop frame), plus the round fan intake grille.
+// Minimalist Option A: circular fan intake + small dedicated NVMe slot; solid elsewhere.
 lid_grilles = [
-    [[142,  70], [290, 138]],  // Over the CPU & dual DDR4 SODIMM RAM slots
-    [[ 16,  96], [112, 142]],  // Over the NVMe SSD and daughterboard
-    [[ 58,  12], [130,  32]]   // Over the rear fin stack
+    [[ 36, 118], [118, 136]]   // Direct passive convection slot over the M.2 2280 NVMe SSD
 ];
 lid_emblem_at  = [216, 42];  // Debossed emblem + wordmark, in the solid rear-center band
 

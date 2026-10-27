@@ -1,6 +1,6 @@
 # Build & Assembly Guide (Print-to-Order Workflow)
 
-This guide takes you step-by-step from donor laptop preparation to ordering 3D-printed parts and assembling your headless **"DANDROID TV"** HTPC. Because you are ordering the enclosure from an online 3D printing bureau (e.g. JLCPCB, Craftcloud), this guide prioritizes **pre-order validation using 2D paper templates** to guarantee a first-time perfect fit without wasting money.
+This guide takes you step-by-step from donor laptop preparation to ordering 3D-printed parts, recovering costs via parts resale, and assembling your headless **"DANDROID TV"** HTPC. Because you are ordering the enclosure from an online 3D printing bureau (e.g. JLCPCB, Craftcloud), this guide prioritizes **pre-order validation using 2D paper templates** to guarantee a first-time perfect fit without wasting money.
 
 Related docs:
 - **[BOM.md](BOM.md)** — Complete purchasing parts list with search terms and hardware specs.
@@ -9,23 +9,37 @@ Related docs:
 
 ---
 
-## Stage 0: Pre-Flight Software & BIOS Setup (Before Disassembly)
+## Stage 0: Pre-Flight Verification & BIOS Setup (Before Disassembly)
 
-Perform these steps **while the donor laptop's screen and keyboard are still intact**:
+Perform these steps **while the donor laptop's screen and keyboard are still intact and before taking out a single screw**:
 
-1. **Boot into BIOS (`F10` during startup):**
-   - **Boot on AC Attach / After Power Loss → Enabled:** Allows the TV PC to automatically boot when a smart plug or master power strip is turned on.
-   - **Wake on USB → Enabled:** Allows your 2.4 GHz air-mouse remote to wake the PC from sleep.
-   - **Secure Boot → Disabled:** Required if setting up the dual-boot Android TV x86 / Bliss OS environment.
-   - **Fan Always On on AC → Disabled:** Keeps the blower fan whisper-quiet or completely off during idle/light media streaming.
-2. **Test External HDMI Video & Audio:**
-   - Plug an HDMI cable from the laptop to your TV. Ensure the TV displays both picture and outputs audio properly.
-3. **Run Android TV Live-USB Test (Optional Dual-Boot Check):**
-   - Flash Bliss OS or Android TV x86 to a spare USB drive using Rufus/Etcher.
-   - Boot from the USB in "Live Mode" (runs in RAM, modifies nothing on your SSD).
-   - Verify Wi-Fi / Ethernet connectivity, HDMI audio output, and test TiviMate / IPTV stream smoothness with your air-mouse remote.
+### 1. Verify BIOS Access & Security Locks
+If the donor laptop's original history is uncertain (e.g., enterprise decommission), confirm it is not locked:
+- **BIOS Administrator Password**: Press `F10` on cold boot. Ensure you can enter setup and edit settings without being challenged for an admin password.
+- **Absolute / Computrace Persistence**: In the BIOS Security tab, check the Absolute Persistence status. Ensure it is either inactive, disabled, or not enrolled.
+- **BitLocker / Drive Encryption**: In Windows, check if BitLocker drive encryption is enabled. Suspend or turn off BitLocker, or ensure you have backed up the recovery key before changing boot modes or swapping enclosures.
 
-✅ **Checkpoint 0:** BIOS configured for headless operation; HDMI video and audio verified on the TV.
+### 2. Generate Battery Health Report (For Maximum Resale Value)
+Before disconnecting the battery, document its health for your eBay listing:
+1. Open Windows Command Prompt or PowerShell as Administrator.
+2. Run:
+   ```cmd
+   powercfg /batteryreport
+   ```
+3. Open the output HTML file (`battery-report.html`), take a clear screenshot of the **Design Capacity**, **Full Charge Capacity**, and **Cycle Count**. Including this in your battery listing allows you to sell the OEM battery quickly for **£20–£35**.
+
+### 3. Configure BIOS for Headless Operation
+Inside BIOS (`F10`):
+- **Boot on AC Attach / After Power Loss → Enabled:** ⭐ **Key Feature:** Allows the PC to automatically power on whenever mains AC power is applied. (Enables controlling your TV PC via a smart plug or TV master-slave power strip, eliminating the need to wire a physical chassis power button!).
+- **Wake on USB → Enabled:** Allows your 2.4 GHz air-mouse remote to wake the PC from sleep.
+- **Secure Boot → Disabled:** Required if setting up the dual-boot Android TV x86 / Bliss OS environment.
+- **Fan Always On on AC → Disabled:** Keeps the blower fan whisper-quiet or completely off during idle/light media streaming.
+
+### 4. Test External Display & Dual-Boot USB
+- **HDMI Video & Audio**: Connect an HDMI cable from the laptop to your TV. Ensure 4K picture and multi-channel audio pass cleanly to the TV.
+- **Android TV Live-USB Test (Optional Dual-Boot Check)**: Flash Bliss OS or Android TV x86 to a spare USB drive with Rufus. Boot into "Live Mode" (runs purely in RAM) to verify Wi-Fi and TiviMate IPTV streaming.
+
+✅ **Checkpoint 0:** BIOS unlocked and configured; battery report saved; HDMI video/audio verified on the TV.
 
 ---
 
@@ -79,9 +93,9 @@ Upload the two enclosure STLs to an online print-on-demand service:
 
 While the enclosure is being printed, order the auxiliary hardware specified in **[BOM.md](BOM.md)**:
 
-- [ ] **M.2 Key-B to USB 3.0 Adapter (with 5V boost):** Plugs into the vacated WWAN slot on the motherboard to provide a dedicated 5 Gbps internal USB 3.0 port.
-- [ ] **SATA-to-USB 3.0 Bridge Cable (UASP):** Short 15–20 cm cable (ASMedia ASM1153E or JMS578 chipset) connecting the 4 TB HDD to the WWAN USB adapter.
-- [ ] **12 mm Momentary Push Button with LED Ring:** Stainless steel, flush flat head, 3V–5V illuminated ring (APIELE, Ulincos, or DaierTek).
+- [ ] **M.2 Key-B to USB 3.0 Adapter (with 5V boost):** Plugs into the vacated WWAN slot on the motherboard to provide a dedicated 5 Gbps internal USB 3.0 port. *(Alternatively, a short flat external USB 3.0 cable can route directly to the left USB port).*
+- [ ] **SATA-to-USB 3.0 Bridge Cable (UASP):** Short 15–20 cm cable (ASMedia ASM1153E or JMS578 chipset) connecting the 4 TB HDD to the USB adapter.
+- [ ] **12 mm Momentary Push Button with LED Ring (Optional):** Stainless steel flat head button. *(Can be skipped if using the "Boot on AC Attach" smart-plug strategy).*
 - [ ] **Pair of MHF4 Internal Wi-Fi 6E Antennas:** Self-adhesive PCB/foil antennas with micro-coax MHF4 leads (allows keeping original laptop screen intact for resale).
 - [ ] **Brass Heat-Set Threaded Inserts:**
   - 10× M2 × 3.5 mm (mainboard, daughterboard, fan, SSD, WWAN)
@@ -100,33 +114,35 @@ While the enclosure is being printed, order the auxiliary hardware specified in 
 
 ---
 
-## Stage 4: Donor Teardown & Component Salvage
+## Stage 4: Donor Teardown & Part-Out Resale Strategy
 
-Disassemble the HP EliteBook 645 G9 donor laptop with care to preserve valuable components for resale:
+Disassemble the HP EliteBook 645 G9 donor laptop with care. Parting out the cosmetic and peripheral sub-assemblies can recover **£80–£110**, rendering the entire mod cost-neutral:
 
 1. **Disconnect the Battery First:**
-   - Remove the bottom chassis cover.
+   - Remove the bottom chassis cover (`HSN-Q27C`).
    - Unplug the battery cable from the motherboard before touching any other component.
-   - Remove the battery screws, lift out the **RH03XL 51.3 Wh battery**, and set it aside for resale (~£25–£35 value).
+   - Remove the battery screws, lift out the **RH03XL 51.3 Wh battery**, and set it aside for resale (~£20–£35 value on eBay; ship with UN 3480 lithium-ion label).
 2. **Remove the LTE / WWAN Module (`21506W`):**
-   - Unclip the cellular antenna leads, remove the M2 retaining screw, and slide the card out for resale.
-3. **Preserve the Complete Top Screen Assembly:**
-   - Unclip the two Wi-Fi antenna leads from the M.2 2230 Wi-Fi 6E card (`CE UK`).
+   - Unclip the cellular antenna leads, remove the M2 retaining screw, and slide the card out for resale (~£10–£20).
+3. **Preserve the Complete Top Screen Assembly (~£45–£75 value):**
+   - Unclip the two Wi-Fi antenna leads from the M.2 2230 Wi-Fi 6E card.
    - Unplug the eDP display ribbon cable from the motherboard.
-   - Remove the left and right hinge mounting screws (`HSN-Q27C-4`).
-   - **Lift off the entire 14" display assembly (LCD, lid, bezel, webcam, factory antennas) in one untouched piece.** Do not dismantle the screen bezel; selling the complete assembly as a replacement screen yields £80–£120 on eBay.
-4. **Salvage Original Speakers & DC Power Jack:**
+   - Remove the left and right hinge mounting screws.
+   - **Lift off the entire 14" display assembly (LCD, lid, bezel, webcam, hinges) in one piece.**
+   - **Do NOT open or peel the plastic screen bezel.** Repair shops pay a premium for complete drop-in assemblies because replacing bare LCD panels is prone to bezel breakage. It is also dramatically easier and safer to ship inside its original clamshell.
+4. **Preserve Palmrest + Keyboard Assembly (~£20–£35 value):**
+   - The EliteBook keyboard is factory heat-staked/riveted into the aluminum palmrest. Technicians replace the whole upper shell for drink spills; keep this assembly clean and scratch-free.
+5. **Salvage Original Speakers & DC Power Jack:**
    - Unclip the left and right rectangular speaker modules from the front edge; keep their wiring harness attached to the motherboard.
-   - Unscrew the rear-right corner bracket (`HSN02704 / X80 R`) and extract the **HP 4.5 mm blue-tip DC-in barrel jack harness**.
-5. **Thermal Paste Refresh:**
+   - Unscrew the rear-right corner bracket and extract the **HP 4.5 mm blue-tip DC-in barrel jack harness**.
+6. **Thermal Interface Refresh:**
    - Loosen the heatsink captive screws in reverse-number order (4→3→2→1).
    - Clean the factory thermal paste off the AMD Ryzen APU and copper cold plate using 99% isopropyl alcohol.
-   - Apply **Honeywell PTM7950** (recommended for maintenance-free longevity) or high-viscosity paste (Arctic MX-6). Re-tighten the heatsink screws evenly.
-6. **Remove Boards:**
-   - Remove the motherboard and left I/O daughterboard (`DAX85AP18C0`), keeping the flat FFC ribbon cable connected between them.
-   - Keep the clean palmrest/keyboard/trackpad chassis intact for resale.
+   - Apply **Honeywell PTM7950** (recommended for maintenance-free longevity) or Arctic MX-6. Re-tighten the heatsink screws evenly.
+7. **Remove Motherboard & Daughterboard:**
+   - Lift out the mainboard and left I/O daughterboard (`DAX85AP18C0`), keeping the flat FFC ribbon cable connected between them.
 
-✅ **Checkpoint 4:** Donor parts salvaged; screen and battery preserved for resale; CPU thermal interface refreshed.
+✅ **Checkpoint 4:** Donor parts salvaged; screen, battery, and palmrest safely packed for resale; APU thermal paste refreshed.
 
 ---
 
@@ -156,16 +172,16 @@ When your 3D-printed parts arrive:
 2. **Install Mainboard, Daughterboard & Fan:**
    - Lower the motherboards onto their M2 standoffs.
    - Fasten with M2 × 4 mm screws (do not over-torque; finger-tight plus 1/4 turn).
-3. **Install Internal Storage & WWAN Adapter:**
-   - Insert the **M.2 Key-B to USB 3.0 adapter** into the front-right WWAN slot and secure with an M2 screw.
+3. **Install Internal Storage & Drive Connection:**
    - Place 4× 2.0 mm silicone pads into the front-left drive pocket.
    - Lay the **15 mm 4 TB HDD** into the pocket (SATA port pointing toward the center). Fasten through the side rails using 4× M3 × 5 mm screws.
-   - Connect the SATA-to-USB bridge adapter to the drive, route its short USB 3.0 cable across the floor, and plug directly into the internal WWAN USB 3.0 adapter.
-4. **Install Speakers, Antennas & Power Button:**
+   - Connect the SATA-to-USB bridge adapter to the drive.
+   - *Power & Data Path*: Plug into the internal M.2 WWAN-to-USB adapter, OR route a flat USB 3.0 ribbon cable to the external side port.
+4. **Install Speakers, Antennas & Power Control:**
    - Snap the original left and right stereo speakers into their corner cradles.
    - Peel and stick the two **MHF4 Wi-Fi 6E antennas** along the inside face of the front wall (plastic transmits RF freely). Snap the micro-coaxial leads onto the Wi-Fi card.
-   - Mount the **12 mm stainless momentary push button** into the front wall aperture ($X = 292.0\text{ mm}$) and tighten its rear nut.
-   - Connect switch pins (`NO` and `C`) to the motherboard power button pins, and LED pins (`+` and `-`) to 3.3V/GND.
+   - *Power Switch Option A (Physical Button)*: Mount the 12 mm stainless momentary push button into the front wall aperture ($X = 292.0\text{ mm}$) and wire `PWRBTN#` + `GND`.
+   - *Power Switch Option B (Smart Plug / Headless)*: If "Boot on AC Attach" was configured in Stage 0, leave the button aperture plugged or use a dummy plug; power is automated by your TV or smart plug.
 5. **Secure Wiring:**
    - Secure all cables using mini zip-ties through the printed floor anchors, ensuring no loose leads can touch the fan blades.
 
@@ -188,6 +204,6 @@ When your 3D-printed parts arrive:
    - Connect HDMI to your TV.
    - Plug in either your original HP 4.5 mm blue-tip AC adapter or a 65W+ USB-C PD charger.
    - Plug the 2.4 GHz USB dongle for your air-mouse remote into any available USB-A port.
-   - Press the illuminated front power button and enjoy your ultra-slim TV PC!
+   - Power on the unit and enjoy your ultra-slim TV PC!
 
 ✅ **Checkpoint 7:** System running cool and whisper-quiet on or behind your TV.

@@ -16,11 +16,12 @@ Status key: **Have** = already owned · **Buy** = needs sourcing · **Free (Reus
 | **Original Stereo Speakers** | 2 | Free (Reuse) | Snap into the printed front-left and front-right speaker cradles inside the base |
 
 > [!TIP]
-> **Parts to Keep Intact for Resale (~£80–£120 total value on eBay):**
-> - **Complete Top Screen Assembly** (14" FHD LCD + lid + hinges + bezel + factory antennas — do **not** open the bezel; just unclip the antenna leads from the motherboard cards and unbolt the hinges)
-> - **Original HP RH03XL 51.3 Wh Battery** (`M64307-2C1` / `TPN-DB0L`)
-> - **Palmrest + Keyboard + Trackpad + Bottom Cover** (`HSN-Q27C`)
-> - **LTE / WWAN M.2 Card** (`21506W`)
+> **Part-Out Strategy & Cost Offset (~£80–£110 net resale value):**
+> If the donor laptop cannot be sold as an intact system (e.g. unknown origin, asset tags, or preference to reuse the Ryzen APU), parting out the undamaged cosmetic and peripheral assemblies easily offsets 100% of the 3D printing and auxiliary hardware costs:
+> - **Complete Top Screen Assembly (~£45–£75)**: 14" FHD LCD + lid + hinges + bezel + factory antennas (keep 100% intact; do **not** dismantle the bezel—repair shops actively buy complete drop-in assemblies).
+> - **Original HP RH03XL 51.3 Wh Battery (~£20–£35)**: (`M64307-2C1` / `TPN-DB0L`). Run `powercfg /batteryreport` before removal to screenshot cycle count and health for top dollar. Note: standalone Li-Ion batteries require a UN 3480 shipping label.
+> - **Palmrest + Backlit Keyboard + Trackpad (`HSN-Q27C`) (~£20–£35)**: EliteBook keyboards are factory heat-staked into the palmrest, making this complete upper shell high in demand for liquid spill repairs.
+> - **Bottom Cover & LTE / WWAN M.2 Card (~£10–£20)**: Aluminum base plate and M.2 cellular card (`21506W`).
 
 ---
 
@@ -28,13 +29,13 @@ Status key: **Have** = already owned · **Buy** = needs sourcing · **Free (Reus
 
 | Part | Qty | Status | Spec / notes | Search terms |
 | :--- | :--- | :--- | :--- | :--- |
-| **WWAN (M.2 Key-B) to USB 3.0 Female Adapter (with 5V Boost)** | 1 | Buy | Plugs into the vacated LTE (`21506W`) M.2 Key-B slot on the front-right of the motherboard and provides a dedicated 5 Gbps internal USB 3.0 Type-A female port with 3.3V→5V boost power. | `"ADT-Link R54SF"`, `"M.2 Key B to USB 3.0 female adapter 5V boost"`, `"NGFF B-Key Male to USB 3.0 Female laptop WWAN"` |
+| **WWAN (M.2 Key-B) to USB 3.0 Female Adapter (with 5V Boost)** | 1 | Buy (Optional) | Plugs into the vacated LTE (`21506W`) M.2 Key-B slot on the front-right of the motherboard and provides a dedicated 5 Gbps internal USB 3.0 Type-A female port with 3.3V→5V boost power. *(Alternative: route a short flat USB 3.0 ribbon cable externally to the side port).* | `"ADT-Link R54SF"`, `"M.2 Key B to USB 3.0 female adapter 5V boost"`, `"NGFF B-Key Male to USB 3.0 Female laptop WWAN"` |
 | **SATA-to-USB 3.0 Bridge Adapter** | 1 | Buy | Compact plug-on board or short 15–20 cm cable with UASP (ASMedia ASM1153E or JMicron JMS578). Plugs directly into the internal WWAN-to-USB 3.0 port for maximum unshared HDD bandwidth. | `"SATA to USB 3.0 adapter UASP 2.5 short cable"` |
 | **Internal Wi-Fi 6E / Bluetooth Antennas (IPEX MHF4)** | 1 pair | Buy | Pair of self-adhesive internal PCB/foil antennas with **MHF4 (IPEX Gen 4)** micro-coax snap connectors (~20–30 cm leads) for the M.2 2230 Wi-Fi 6E card. Keeps your original laptop screen assembly 100% intact for resale. | `"MHF4 internal wifi 6E antenna pair adhesive"`, `"IPEX4 M.2 NGFF wifi bluetooth internal antenna"` |
 | **2.4 GHz USB Air-Mouse / Google-TV Style Remote** | 1 | Buy | Gives you a sofa D-pad for TiviMate/Android TV, gyro pointer for Windows, and works in the rEFInd boot menu before any OS loads. Plugs into one of the external USB-A ports. | `"G20S Pro BT air mouse remote"`, `"WeChip W1 2.4GHz air mouse"` |
 | **Thermal Interface Material** | 1 | Buy | Fresh thermal compound or phase-change pad applied to the Ryzen APU while the board is out to drop temps 5–10 °C and keep the fan silent behind the TV. | `"Honeywell PTM7950 pad"` or `"Arctic MX-6 2g"` |
-| **12 mm Momentary Push Button with LED Ring** | 1 | Buy | **APIELE / Ulincos / DaierTek 12 mm Stainless Steel Momentary Push Button (Flush Flat Head, 3V–6V LED Ring, IP65)**. Pinout: 4-pin or 5-pin (2 switch pins `NO`+`C` connect to motherboard `PWRBTN#` + `GND`; 2 LED pins `+`/`-` connect to 3.3V/5V + `GND`). | `"12mm momentary push button switch led ring 3v 5v stainless flat"` or `"APIELE 12mm momentary push button 5V LED"` |
-| **Silicone Hookup Wire** | ~30 cm | Have/Buy | 26–28 AWG flexible silicone wire for power switch & LED connections | `"28 AWG silicone wire"` |
+| **12 mm Momentary Push Button with LED Ring** | 1 | Buy (Optional) | **APIELE / Ulincos / DaierTek 12 mm Stainless Steel Momentary Push Button (Flush Flat Head, 3V–6V LED Ring, IP65)**. Pinout: 4-pin or 5-pin (2 switch pins `NO`+`C` connect to motherboard `PWRBTN#` + `GND`; 2 LED pins `+`/`-` connect to 3.3V/5V + `GND`). *(Optional: You can skip this and wire nothing by setting "Boot on AC Attach" in BIOS and using a smart plug).* | `"12mm momentary push button switch led ring 3v 5v stainless flat"` or `"APIELE 12mm momentary push button 5V LED"` |
+| **Silicone Hookup Wire** | ~30 cm | Have/Buy | 26–28 AWG flexible silicone wire for power switch & LED connections (if using physical switch) | `"28 AWG silicone wire"` |
 | **Silicone Anti-Vibration Pads** | 4 | Have/Buy | 2.0 mm thick silicone or sorbothane pads under the 2.5" drive | `"silicone anti vibration sheet 2mm"` |
 | **Stick-on Rubber Feet (12 mm)** | 4 | Have/Buy | Fits into the 4 underside floor recesses for standalone tabletop use | `"12mm self adhesive silicone rubber feet"` |
 

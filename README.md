@@ -28,6 +28,20 @@ Converts an **HP EliteBook 645 G9** (AMD Ryzen 5000U APU) into an ultra-slim, VE
 - **Dedicated Airflow Ducting**: Cold air is drawn directly into the blower fan and across the CPU/RAM via hex grilles in the lid, with positive-pressure exhaust venting through rear louvres aligned with the fin stack.
 - **Fail-Safe Print-to-Order Calibration**: Includes a 1:1 scale printable 2D paper alignment template ([`docs/1_TO_1_PRINTABLE_ALIGNMENT_TEMPLATE.svg`](docs/1_TO_1_PRINTABLE_ALIGNMENT_TEMPLATE.svg)) to verify hole alignments on regular paper with zero financial risk before ordering the 3D print.
 - **Invisible 100×100 mm VESA Keyholes**: 4 recessed M4 keyhole slots in the bottom plate allow tool-less slide-to-lock TV mounting with zero protruding external ears, preserving a sleek standalone AV console profile on tabletops.
+- **No-Solder Automation Option**: Supports hands-off operation via the motherboard's native "Boot on AC Attach" BIOS feature, allowing smart plugs or TV-switched outlets to power the PC without modifying motherboard traces.
+
+---
+
+## 💰 Project Economics & Part-Out Strategy
+
+This project transforms an unsellable, damaged, or decommissioned laptop into a high-performance 6-core/12-thread media console:
+
+* **Sunk Cost Repurposing**: Reusing the Ryzen 5000U APU, DDR4 SODIMMs, NVMe SSD, and Wi-Fi 6E module eliminates the £200–£350 cost of buying a standalone mini PC.
+* **Cost-Neutral Build via Parts Resale**: Parting out undamaged cosmetic and peripheral assemblies on eBay recovers **~£80–£110**, easily covering 100% of the 3D printing and hardware costs:
+  * **Complete Screen Assembly** (lid, LCD, hinges, bezel): **£45–£75** (keep intact as a drop-in repair assembly).
+  * **Original HP RH03XL 51.3 Wh Battery**: **£20–£35** (run `powercfg /batteryreport` before teardown to document health).
+  * **Palmrest + Keyboard + Base Cover**: **£25–£35** (sought after for spill repairs due to heat-staked keys).
+* **Pre-Flight Lock Check**: Always verify the BIOS is free of administrator passwords, Computrace/Absolute persistence, and BitLocker before disassembly.
 
 ---
 
@@ -45,8 +59,8 @@ Converts an **HP EliteBook 645 G9** (AMD Ryzen 5000U APU) into an ultra-slim, VE
 
 ## 📚 Project Documentation
 
-- **[docs/BUILD_GUIDE.md](docs/BUILD_GUIDE.md)**: End-to-end print-to-order guide (Pre-flight BIOS → Paper template validation → Online 3D print ordering → Teardown & resale preservation → Assembly).
-- **[docs/BOM.md](docs/BOM.md)**: Comprehensive bill of materials with search terms, fasteners, and hardware upgrades.
+- **[docs/BUILD_GUIDE.md](docs/BUILD_GUIDE.md)**: End-to-end print-to-order guide (Pre-flight BIOS/locks & battery report → Paper template validation → Online 3D print ordering → Teardown & resale preservation → Assembly).
+- **[docs/BOM.md](docs/BOM.md)**: Comprehensive bill of materials with search terms, fasteners, resale breakdown, and hardware upgrades.
 - **[docs/DIMENSIONED_DRAWINGS.md](docs/DIMENSIONED_DRAWINGS.md)**: Engineering coordinate tables, port dimensions, and hole centerlines.
 - **[docs/1_TO_1_PRINTABLE_ALIGNMENT_TEMPLATE.svg](docs/1_TO_1_PRINTABLE_ALIGNMENT_TEMPLATE.svg)**: 1:1 printable 2D template with 100 mm calibration scale bar.
 

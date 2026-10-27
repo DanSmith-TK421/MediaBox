@@ -120,7 +120,7 @@ lid_grilles = [
     [[ 36, 118], [118, 136]],  // Direct passive convection slot over the M.2 2280 NVMe SSD
     [[148,  92], [284, 114]]   // Direct passive convection slot over dual DDR4 SODIMM RAM
 ];
-lid_emblem_at  = [220, 48];  // Centered circular brand medallion on the right lid panel  // Debossed emblem + wordmark, in the solid rear-center band
+lid_emblem_at  = [220, 52];  // Centered debossed brand lockup on the solid right lid panel  // Debossed emblem + wordmark, in the solid rear-center band
 
 /* [VESA Mounts] */
 vesa_spacing      = 100;     // 100 mm standard VESA horizontal spacing (external ears)
@@ -274,23 +274,6 @@ module droid_tv_emblem() {
 }
 
 // Centered front fascia logo lockup (TV badge + wordmark) imported from vector SVGs
-// Circular brand medallion for top lid (echoes the circular fan intake on opposite side)
-module lid_circular_brand_badge(dia = 52.0) {
-    // Outer concentric accent ring groove (0.5 mm debossed)
-    difference() {
-        circle(d = dia);
-        circle(d = dia - 2.0);
-    }
-    // Inner concentric accent ring groove
-    difference() {
-        circle(d = dia - 4.5);
-        circle(d = dia - 5.5);
-    }
-    // Center brand lockup (TV head + wordmark), upright orientation
-    scale([32.0 / 60.0, 32.0 / 60.0])
-        import("assets/logos/dandroid-tv_badge-lockup_60mm.svg", center = true);
-}
-
 module dandroid_tv_front_badge() {
     badge_target_h = 10.5;
     word_target_h  = 8.2;
@@ -451,10 +434,12 @@ module enclosure_lid() {
         translate([fc[0], fc[1], -lip_h - 0.5]) hex_grille(fan_intake_r, 5.0, 1.6, lid_thick + lip_h + 1);
         for (g = lid_grilles) hex_field(g, 5.0, 1.6, lid_thick);
 
-        // Top lid debossed circular brand medallion (upright orientation, concentric ring frame)
+        // Top lid debossed brand lockup (clean vector, bottom of text facing front)
         translate([cx(lid_emblem_at[0]), cy(lid_emblem_at[1]), lid_thick - 0.5])
         linear_extrude(1.0)
-            lid_circular_brand_badge(52.0);
+        rotate([0, 0, 180])
+            scale([46.0 / 60.0, 46.0 / 60.0])
+                import("assets/logos/dandroid-tv_badge-lockup_60mm.svg", center = true);
     }
 }
 

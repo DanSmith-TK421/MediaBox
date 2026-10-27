@@ -75,13 +75,15 @@ RJ-45 Drop-Jaw Gigabit Ethernet          USB-A 3.0 (5 Gbps)
 
 ---
 
-## 4. Front Wall & VESA Mount Dimensions
+## 4. Front Wall & Underside Features
 
-* **Front Wall**:
-  * Power Button Aperture: **$X = 292.0\text{ mm}$**, $Z = 10.5\text{ mm}$ above bottom face (centered in the 19.5 mm front wall), $\varnothing 12.2\text{ mm}$ bore for M12 stainless illuminated button (near front-right corner, cleanly avoiding all components).
-  * Debossed Front Logo: the droid-head TV emblem (11.8 mm tall) and the "DANDROID TV" wordmark (O drawn as a play button) at the opposite end of the front face from the power button, at the button's height and the same gap to the end of the face. The emblem and wordmark are also on the lid, in the solid band behind the drive grille.
-  * Sleek Solid Fascia: Front vertical intake slots removed for an executive, dust-resistant front profile (intake drawn through top lid hex grilles).
-* **VESA Mounting**:
+* **Front Wall & Power Automation**:
+  * **Zero External Button (Sleek Clean Front)**: External button hole omitted in favor of native HP BIOS power automation. With **Boot on AC Attach** / **After Power Loss: Power On** enabled in BIOS (`F10 -> Advanced -> Power Management Options`), plugging in the DC barrel jack or switching a smart plug / power strip turns the media console on automatically.
+  * **Centered "DANDROID TV" Badge**: Centered horizontally on the front face ($X = 160.0\text{ mm}$), featuring the debossed droid-head TV emblem and "DANDROID TV" wordmark (with play-button "O").
+  * **Sleek Solid Fascia**: Executive, dust-resistant solid front profile.
+* **Underside Floor & Mounting**:
+  * **100% Solid Floor**: Bottom floor is completely solid (no floor hex cutouts) to eliminate dust ingress, prevent table debris from reaching motherboard traces, and ensure flawless first-layer bed adhesion during printing.
+  * **4× Recessed Rubber Foot Pockets**: $\varnothing 14.0\text{ mm} \times 0.8\text{ mm}$ deep round recesses located at all 4 corners for standard adhesive silicone rubber feet, keeping the chassis elevated and vibration-damped.
   * **Integrated Underside VESA $100 \times 100\text{ mm}$ Keyholes**:
     * 4× M4 keyhole slots recessed directly into the base floor:
       * $X$-coordinates: $144.0\text{ mm}$ and $244.0\text{ mm}$ ($100.0\text{ mm}$ spacing)

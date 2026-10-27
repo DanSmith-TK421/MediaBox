@@ -399,10 +399,13 @@ def draw_template(c, P, targets=()):
     c.text(x, y + 3.0, 'rear exhaust louvres', size=2.3, anchor='middle', color=ORANGE_DK, bold=True)
     x, y = pt(230, ey0)
     c.text(x, y + 3.0, 'REAR - HINGE EDGE', size=2.3, anchor='middle', bold=True)
-    pb, d = P['pwr_btn_x'], P['pwr_btn_d']
-    box(pb - d / 2, cy1, pb + d / 2, ey1, fill=ORANGE, stroke=ORANGE_DK, width=0.25)
-    label(pb, cy1 - 3.4, f'power button bore {d:g}', anchor='middle', color=ORANGE_DK)
-    label(185, cy1 - 3.4, 'FRONT - BATTERY EDGE', anchor='middle', color=INK, bold=True)
+    if 'pwr_btn_x' in P and 'pwr_btn_d' in P:
+        pb, d = P['pwr_btn_x'], P['pwr_btn_d']
+        box(pb - d / 2, cy1, pb + d / 2, ey1, fill=ORANGE, stroke=ORANGE_DK, width=0.25)
+        label(pb, cy1 - 3.4, f'power button bore {d:g}', anchor='middle', color=ORANGE_DK)
+        label(185, cy1 - 3.4, 'FRONT - BATTERY EDGE', anchor='middle', color=INK, bold=True)
+    else:
+        label(185, cy1 - 3.4, 'FRONT - BATTERY EDGE (BIOS Auto-Power on AC)', anchor='middle', color=INK, bold=True)
     x, y = pt(ex1, (cy0 + cy1) / 2)
     c.text(x + 3.4, y, 'RIGHT SIDE', size=2.3, anchor='middle', rotate=-90, bold=True)
     x, y = pt(ex0, (cy0 + cy1) / 2)

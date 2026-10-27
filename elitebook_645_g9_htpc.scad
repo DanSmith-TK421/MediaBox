@@ -1,5 +1,5 @@
 // ===========================================================================
-// HP EliteBook 645 G9 Headless TV PC Enclosure - v5 (Ultra-Slim Console, No 2.5" Bay)
+// HP EliteBook 645 G9 Headless TV PC Enclosure - v5 (Ultra-Slim Console, No 2.5" Bay, Solid Floor)
 // Target Material: PETG / ASA | Layer Height: 0.20mm | Walls: 4
 // ===========================================================================
 //
@@ -33,7 +33,7 @@ inner_width  = 160.0;       // Y: laptop Y 2..162 - board front edge (148) + the
 inner_height = 17.5;        // Ultra-slim: 15.0 mm RJ-45 jack height + 2.5 mm lid clearance (no bulky HDD)
 wall_thick   = 3.0;
 port_wall_t  = 1.4;         // Wall thinned to this around port cutouts so plugs seat fully
-floor_thick  = 2.0;         // 2 mm floor with hex grilles under heat zones
+floor_thick  = 2.0;         // Solid 2.0 mm floor: dust-proof, rigid, safe
 lid_clearance = 0.6;        // Gap each side between the lid's locating lip and the base walls (allows for SLS +/-0.4 %)
 lid_thick    = 2.0;         // Rigid 2.0 mm lid with integral fan shroud
 corner_rad   = 5.0;
@@ -110,10 +110,7 @@ left_ports = [
 include_audio_cutout = false;
 audio_port = [116.0, 6.5, 6.5, 2.0];
 
-/* [Power button & branding] */
-pwr_btn_x      = 292.0;   // Power button near front-right corner
-pwr_btn_z      = 8.5;     // Above inner floor: 10.5 mm above outside bottom, centered in the 19.5 mm front wall
-pwr_btn_d      = 12.2;    // M12 threaded momentary illuminated push button
+/* [Exhaust & Ventilation] */
 exhaust_x      = [46.0, 138.0];  // Rear-wall exhaust louvre, aligned with the fin stack
 exhaust_z      = [4.0, 14.0];    // Above the inner floor (level with the fin stack)
 
@@ -124,15 +121,6 @@ lid_grilles = [
     [[ 58,  12], [130,  32]]   // Over the rear fin stack
 ];
 lid_emblem_at  = [216, 42];  // Debossed emblem + wordmark, in the solid rear-center band
-
-// Floor hex grille panels (laptop frame). Solid bands are left down the two keyhole columns
-// so a VESA-hung box keeps a solid load path from each keyhole to the walls.
-floor_grilles = [
-    [[ 44,  92], [112, 150]],  // Under the SSD
-    [[152,  44], [236, 136]],  // Under the main board, between the keyhole columns
-    [[252,  44], [300, 136]]   // Under the main board, right of the keyhole columns
-];
-floor_fan_grille_r = 22.0;   // Round grille under the blower's lower intake
 
 /* [VESA Mounts] */
 vesa_spacing      = 100;     // 100 mm standard VESA horizontal spacing (external ears)
@@ -177,9 +165,8 @@ module hex_grille(radius, hex_d, spacing, h) {
     }
 }
 
-// Hex holes filling a laptop-frame rectangle b = [[x0, y0], [x1, y1]] (whole hexes only), skipping
-// any hole whose centre lies within r of a keep-out [x, y, r] (enclosure frame). Cuts z = -0.5..h + 0.5
-module hex_field(b, hex_d, spacing, h, keepouts = []) {
+// Hex holes filling a laptop-frame rectangle b = [[x0, y0], [x1, y1]] (whole hexes only)
+module hex_field(b, hex_d, spacing, h) {
     step_x = (hex_d + spacing) * cos(30);
     step_y = hex_d + spacing;
     x0 = cx(b[0][0]) + hex_d / 2;  x1 = cx(b[1][0]) - hex_d / 2;
@@ -187,7 +174,7 @@ module hex_field(b, hex_d, spacing, h, keepouts = []) {
     render() union() {
         for (i = [0 : floor((x1 - x0) / step_x)], j = [0 : floor((y1 - y0) / step_y)]) {
             p = [x0 + i * step_x, y0 + j * step_y + (i % 2) * step_y / 2];
-            if (p[1] <= y1 && len([for (k = keepouts) if (norm(p - [k[0], k[1]]) < k[2]) 1]) == 0)
+            if (p[1] <= y1)
                 translate([p[0], p[1], -0.5]) cylinder(d = hex_d, h = h + 1, $fn = 6);
         }
     }
@@ -288,17 +275,21 @@ module droid_tv_emblem() {
 
 module dandroid_tv_front_badge() {
     emblem_scale = 0.50;                       // ~11.8 mm emblem, cleanly fits inside 19.5 mm wall
-    emblem_half  = 9.6 * emblem_scale;
+    emblem_half  = 9.6 * emblem_scale;         // 4.8 mm
     word_size    = 4.2;
-    word_half    = 25.6 * word_size / 5.2;
-    word_x       = emblem_half + 2.5 + word_half;
-    end_gap      = total_l - cx(pwr_btn_x) - pwr_btn_d / 2;
-    translate([end_gap + word_x + word_half, total_w + 0.5, floor_thick + pwr_btn_z])
+    word_half    = 25.6 * word_size / 5.2;     // ~20.7 mm
+    gap          = 3.0;
+
+    // Symmetric offsets to center the combined badge around local X = 0
+    offset_emblem = -(word_half + gap / 2);
+    offset_word   = emblem_half + gap / 2;
+
+    translate([total_l / 2, total_w + 0.5, total_h / 2])
     rotate([90, 0, 0])
     linear_extrude(1.3)
     scale([-1, 1]) {
-        scale(emblem_scale) droid_tv_emblem();
-        translate([word_x, 0]) dandroid_wordmark(word_size);
+        translate([offset_emblem, 0]) scale(emblem_scale) droid_tv_emblem();
+        translate([offset_word, 0]) dandroid_wordmark(word_size);
     }
 }
 
@@ -339,12 +330,6 @@ module dc_jack_cradle() {
         cube([jack_d, jack_w, 2.0 + lift]);
 }
 
-// Floor grille keep-outs [x, y, r] (enclosure frame)
-function floor_keepouts() = concat(
-    [for (p = concat(main_board_holes, daughter_holes, fan_holes, [ssd_screw])) [cx(p[0]), cy(p[1]), 8]],
-    [for (z = ziptie_anchors) [cx(z[0]), cy(z[1]), 9]],
-    [for (dx = [-50, 50]) for (dy = [-50, 50]) [vesa_keyhole_cx + dx, vesa_keyhole_cy + dy + 4, 15]]);
-
 module enclosure_base() {
     difference() {
         union() {
@@ -374,14 +359,8 @@ module enclosure_base() {
         for (x = [cx(exhaust_x[0]) : 6.5 : cx(exhaust_x[1]) - 4.5])
             translate([x, -1, floor_thick + exhaust_z[0]]) cube([4.5, wall_thick + 2, exhaust_z[1] - exhaust_z[0]]);
 
-        // Front wall (battery side): M12 illuminated push button + debossed "DANDROID TV" logo
-        translate([cx(pwr_btn_x), total_w + 1, floor_thick + pwr_btn_z]) rotate([90, 0, 0])
-            cylinder(d = pwr_btn_d, h = wall_thick + 2);
+        // Front wall (battery side): Centered debossed "DANDROID TV" logo
         dandroid_tv_front_badge();
-
-        // Floor hex grilles: under the blower's lower intake, the SSD and the main board
-        translate([cx(fan_center[0]), cy(fan_center[1]), -0.5]) hex_grille(floor_fan_grille_r, 5.0, 1.6, floor_thick + 1);
-        for (g = floor_grilles) hex_field(g, 5.0, 1.6, floor_thick, floor_keepouts());
     }
 
     // Main board + daughterboard standoffs (M2 inserts)
@@ -451,7 +430,7 @@ module enclosure_lid() {
         for (g = lid_grilles) hex_field(g, 5.0, 1.6, lid_thick);
 
         // Top lid debossed droid-TV emblem + wordmark, rotated 180 degrees
-        // so it reads correctly when facing the front (power button) face
+        // so it reads correctly when facing the front
         translate([cx(lid_emblem_at[0]), cy(lid_emblem_at[1]), lid_thick - 0.6])
         linear_extrude(1.0)
         rotate([0, 0, 180]) {
@@ -518,14 +497,6 @@ module internal_hardware_mockup() {
     if (keep_wwan) {
         color("#15803d") box_at(wwan_box, pcb_top + 1.0, 1.6);
         color("#c0c5ce") at([wwan_box[0][0] + 2, wwan_box[0][1] + 10], pcb_top + 2.6) cube([16, 14.5, 7.0]);
-    }
-
-    // 12 mm illuminated stainless steel power button with LED ring
-    front_in = lap_origin[1] + inner_width;
-    color("#e2e8f0") at([pwr_btn_x, front_in + 2], pwr_btn_z) rotate([90, 0, 0]) cylinder(d = 11.8, h = 14);
-    color("#38bdf8") at([pwr_btn_x, front_in + 2.5], pwr_btn_z) rotate([90, 0, 0]) difference() {
-        cylinder(d = 9.8, h = 1.0);
-        translate([0, 0, -0.5]) cylinder(d = 7.4, h = 2.0);
     }
 }
 

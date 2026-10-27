@@ -120,7 +120,7 @@ lid_grilles = [
     [[ 36, 118], [118, 136]],  // Direct passive convection slot over the M.2 2280 NVMe SSD
     [[148,  92], [284, 114]]   // Direct passive convection slot over dual DDR4 SODIMM RAM
 ];
-lid_emblem_at  = [216, 42];  // Debossed emblem + wordmark, in the solid rear-center band
+lid_emblem_at  = [220, 48];  // Centered circular brand medallion on the right lid panel  // Debossed emblem + wordmark, in the solid rear-center band
 
 /* [VESA Mounts] */
 vesa_spacing      = 100;     // 100 mm standard VESA horizontal spacing (external ears)
@@ -274,6 +274,23 @@ module droid_tv_emblem() {
 }
 
 // Centered front fascia logo lockup (TV badge + wordmark) imported from vector SVGs
+// Circular brand medallion for top lid (echoes the circular fan intake on opposite side)
+module lid_circular_brand_badge(dia = 52.0) {
+    // Outer concentric accent ring groove (0.5 mm debossed)
+    difference() {
+        circle(d = dia);
+        circle(d = dia - 2.0);
+    }
+    // Inner concentric accent ring groove
+    difference() {
+        circle(d = dia - 4.5);
+        circle(d = dia - 5.5);
+    }
+    // Center brand lockup (TV head + wordmark), upright orientation
+    scale([32.0 / 60.0, 32.0 / 60.0])
+        import("assets/logos/dandroid-tv_badge-lockup_60mm.svg", center = true);
+}
+
 module dandroid_tv_front_badge() {
     badge_target_h = 10.5;
     word_target_h  = 8.2;
@@ -286,7 +303,8 @@ module dandroid_tv_front_badge() {
 
     translate([total_l / 2, total_w + 0.5, total_h / 2])
     rotate([90, 0, 0])
-    linear_extrude(1.1) {
+    linear_extrude(1.1)
+    scale([-1, 1]) {
         translate([-total_badge_w / 2 + badge_w / 2, 0])
             scale([badge_s, badge_s])
             import("assets/logos/dandroid-tv_tv-badge_50mm.svg", center = true);
@@ -433,15 +451,10 @@ module enclosure_lid() {
         translate([fc[0], fc[1], -lip_h - 0.5]) hex_grille(fan_intake_r, 5.0, 1.6, lid_thick + lip_h + 1);
         for (g = lid_grilles) hex_field(g, 5.0, 1.6, lid_thick);
 
-        // Top lid debossed brand lockup from SVG, rotated 180 degrees
-        // so it reads correctly when facing the front
+        // Top lid debossed circular brand medallion (upright orientation, concentric ring frame)
         translate([cx(lid_emblem_at[0]), cy(lid_emblem_at[1]), lid_thick - 0.5])
         linear_extrude(1.0)
-        rotate([0, 0, 180]) {
-            // Sized to 42 mm wide (36.8 mm tall), debossed 0.5 mm deep into 2.4 mm plate
-            scale([42.0 / 60.0, 42.0 / 60.0])
-                import("assets/logos/dandroid-tv_badge-lockup_60mm.svg", center = true);
-        }
+            lid_circular_brand_badge(52.0);
     }
 }
 
@@ -530,6 +543,8 @@ module test_plate(holes, outline) {
 // ===========================================================================
 if (render_part == "base") {
     enclosure_base();
+} else if (render_part == "lid_top") {
+    enclosure_lid();
 } else if (render_part == "lid") {
     translate([0, total_w, lid_thick]) rotate([180, 0, 0]) enclosure_lid();
 } else if (render_part == "test_plate_main") {

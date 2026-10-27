@@ -87,7 +87,7 @@ RJ-45 Drop-Jaw Gigabit Ethernet          USB-A 3.0 (5 Gbps)
   * **Dual Dedicated Breathing Slots**:
     * **NVMe SSD Slot**: Clean 2-row hex slot (\times 18\text{ mm}$) directly above the M.2 2280 SSD (=36..118\text{ mm}, Y=118..136\text{ mm}$).
     * **DDR4 SODIMM RAM Slot**: Matching clean hex slot (\times 22\text{ mm}$) directly over the dual DDR4 RAM sticks (=148..284\text{ mm}, Y=92..114\text{ mm}$).
-  * **Debossed Brand Badge**: Centered top debossed droid-head TV emblem and wordmark (=216\text{ mm}, Y=42\text{ mm}$) with 1.8 mm solid plastic underneath (completely safe in JLCPCB analysis).
+  * **Debossed Circular Brand Medallion**: $\varnothing 52.0\text{ mm}$ dual-concentric recessed ring medallion centered on the solid right panel ($X = 220\text{ mm}, Y = 48\text{ mm}$), framing the upright "DANDROID TV" lockup with 1.9 mm solid plastic underneath (echoes the circular fan intake on the opposite side).
 * **Underside Floor & Mounting**:
   * **100% Solid Floor**: Bottom floor is completely solid (no floor hex cutouts) to eliminate dust ingress, prevent table debris from reaching motherboard traces, and ensure flawless first-layer bed adhesion during printing.
   * **4× Recessed Rubber Foot Pockets**: $\varnothing 14.0\text{ mm} \times 0.8\text{ mm}$ deep round recesses located at all 4 corners for standard adhesive silicone rubber feet, keeping the chassis elevated and vibration-damped.

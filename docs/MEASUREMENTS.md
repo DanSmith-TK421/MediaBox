@@ -17,7 +17,7 @@ Analysis of teardown photos (`PXL_20261025_100633829.jpg`, `PXL_20261025_1006531
 
 | Item | Photo / Teardown Finding | Impact on Design | Status |
 | :--- | :--- | :--- | :--- |
-| **Chassis Outline** | ~322 mm wide × ~214 mm deep | Enclosure cavity sized to 318 × 214 mm (wall thickness 3.0 mm) | 🟢 |
+| **Chassis Outline** | ~322 mm wide × ~214 mm deep | v4 enclosure cavity sized to 318 × 160 mm (wall thickness 3.0 mm): board front edge at Y 148 plus the front-right lid post | 🟢 |
 | **Power Delivery** | No barrel jack present; powered via rear-most USB-C port | Removed DC barrel jack cradle; right-rear wall cutout dedicated to USB-C PD (45W/65W) | 🟢 |
 | **I/O Daughterboard** | Left side carries board `DAX85AP18C0` (Model `X85A_IO/B`) with drop-jaw RJ-45 & USB-A 3.x | Daughterboard mounted on separate standoffs; flat ribbon cable routes across to motherboard | 🟢 |
 | **Right Port Order** | (Rear hinge Y=0 to front, measured from close-up tape): **USB-A #1** (Y=49 mm), **USB-A #2** (Y=70 mm), **USB-C PD/DP** (Y=90 mm), **HDMI 2.0** (Y=108 mm) | Corrected port order (USB-C sits between USB-A #2 and HDMI); right wall cutouts mapped with 1.4 mm thinned recessed borders | 🟢 |
@@ -26,8 +26,8 @@ Analysis of teardown photos (`PXL_20261025_100633829.jpg`, `PXL_20261025_1006531
 | **Daughterboard & SSD Holes** | Daughterboard (`X85A-IO/B`): `[9.5, 131]` & `[16.0, 29]`; Fan: `[36.5, 111]`, `[38, 42]`, `[131, 66]`; SSD screw: `[35, 126]` | Calibrated directly against close-up left-edge tape photos; updated `test_plate_left.stl` | 🟢 |
 | **Cooling & Thermal** | Blower fan at rear-left (X ~88 mm, Y ~45 mm), copper heatpipe to APU block, exhaust fin stack at hinge (X 46–138 mm) | Exhaust louvres in rear wall; lid intake grille centered over fan rotor (R = 27 mm) | 🟢 |
 | **RAM Configuration** | Dual DDR4 SODIMM slots located under black EMI/thermal shield tape in board center | Adequate clearance modeled; lid includes secondary hex grille for convection cooling | 🟢 |
-| **Battery Removal Bay** | 51.3 Wh battery removed from front (~300 mm × 70 mm span) | Leaves a 140 × 70 mm open pocket at front-left, perfectly fitting the 2.5" 15mm 4TB drive | 🟢 |
-| **Enclosure Height** | Drive sits flat on 2 mm silicone pads on the enclosure floor | Eliminates mezzanine tray; enclosure internal height reduced from 32 mm to **21 mm** on a 2.0 mm floor (total height ~25.5 mm with lid) | 🟢 |
+| **Battery Removal Bay** | 51.3 Wh battery removed from front (~300 mm × 70 mm span) | v4 cuts this bay off the case; the drive moves under the lid | 🟢 |
+| **Enclosure Height** | Drive hangs from lid rails, underside 15 mm above the floor (8.8 mm above the board top); RAM tops estimated ~11.4 mm above the floor | Internal height **31.5 mm** on a 2.0 mm floor (35.5 mm total with the 2.0 mm lid). **Measure** the tallest board-side parts under X 120–220, Y 76–146 | 🟡 |
 
 ---
 

@@ -93,12 +93,11 @@ Upload the two enclosure STLs to an online print-on-demand service:
 
 While the enclosure is being printed, order the auxiliary hardware specified in **[BOM.md](BOM.md)**:
 
-- [ ] **M.2 Key-B to USB 3.0 Adapter (with 5V boost):** Plugs into the vacated WWAN slot on the motherboard to provide a dedicated 5 Gbps internal USB 3.0 port. *(Alternatively, a short flat external USB 3.0 cable can route directly to the left USB port).*
 - [ ] **SATA-to-USB 3.0 Bridge Cable (UASP):** Short 15–20 cm cable (ASMedia ASM1153E or JMS578 chipset) connecting the 4 TB HDD to the USB adapter.
 - [ ] **12 mm Momentary Push Button with LED Ring (Optional):** Stainless steel flat head button. *(Can be skipped if using the "Boot on AC Attach" smart-plug strategy).*
 - [ ] **Pair of MHF4 Internal Wi-Fi 6E Antennas:** Self-adhesive PCB/foil antennas with micro-coax MHF4 leads (allows keeping original laptop screen intact for resale).
 - [ ] **Brass Heat-Set Threaded Inserts:**
-  - 10× M2 × 3.5 mm (mainboard, daughterboard, fan, SSD, WWAN)
+  - 10× M2 × 3.5 mm (mainboard, daughterboard, fan, SSD)
   - 4× M3 × 4–5 mm (lid corner retention pillars)
 - [ ] **Machine Screws:**
   - 10× M2 × 4 mm pan-head screws (for mounting boards)
@@ -133,7 +132,7 @@ Disassemble the HP EliteBook 645 G9 donor laptop with care. Parting out the cosm
 4. **Preserve Palmrest + Keyboard Assembly (~£20–£35 value):**
    - The EliteBook keyboard is factory heat-staked/riveted into the aluminum palmrest. Technicians replace the whole upper shell for drink spills; keep this assembly clean and scratch-free.
 5. **Salvage Original Speakers & DC Power Jack:**
-   - Unclip the left and right rectangular speaker modules from the front edge; keep their wiring harness attached to the motherboard.
+   - Unclip the left and right rectangular speaker modules from the front edge and unplug them. v4 doesn't use them (audio goes out over HDMI), so sell them or keep them as spares.
    - Unscrew the rear-right corner bracket and extract the **HP 4.5 mm blue-tip DC-in barrel jack harness**.
 6. **Thermal Interface Refresh:**
    - Loosen the heatsink captive screws in reverse-number order (4→3→2→1).
@@ -154,7 +153,7 @@ When your 3D-printed parts arrive:
    - Inspect the port cutouts on the right and left walls. Ensure openings are clean and free of support material or loose nylon powder.
 2. **Install M2 Brass Inserts:**
    - Set a soldering iron to **220–240 °C** (for PETG) or **260–280 °C** (for Nylon).
-   - Place an M2 insert over each printed standoff (6 on mainboard, 2 on daughterboard, 2 on fan, 1 on SSD, 1 on WWAN).
+   - Place an M2 insert over each printed standoff (6 on mainboard, 2 on daughterboard, 3 on fan, 1 on SSD).
    - Gently press with the iron tip until the insert sits flush with the top of the standoff. Allow plastic to cool completely before screwing into them.
 3. **Install M3 Brass Inserts:**
    - Press 4× M3 inserts into the 4 corner lid mounting pillars in the base.
@@ -173,12 +172,10 @@ When your 3D-printed parts arrive:
    - Lower the motherboards onto their M2 standoffs.
    - Fasten with M2 × 4 mm screws (do not over-torque; finger-tight plus 1/4 turn).
 3. **Install Internal Storage & Drive Connection:**
-   - Place 4× 2.0 mm silicone pads into the front-left drive pocket.
-   - Lay the **15 mm 4 TB HDD** into the pocket (SATA port pointing toward the center). Fasten through the side rails using 4× M3 × 5 mm screws.
-   - Connect the SATA-to-USB bridge adapter to the drive.
-   - *Power & Data Path*: Plug into the internal M.2 WWAN-to-USB adapter, OR route a flat USB 3.0 ribbon cable to the external side port.
-4. **Install Speakers, Antennas & Power Control:**
-   - Snap the original left and right stereo speakers into their corner cradles.
+   - Turn the lid upside down. Set the **15 mm 4 TB HDD** label-side down between the two lid rails, SATA end towards the lid's right-hand edge (the port side), and fasten through the slotted rails with 4× M3 × 5 mm screws.
+   - Plug the SATA-to-USB 3.0 cable into the drive. The cable is connected after the lid goes on (Stage 7).
+4. **Install Antennas & Power Control:**
+   - The original speakers are not used in v4 (audio goes out over HDMI).
    - Peel and stick the two **MHF4 Wi-Fi 6E antennas** along the inside face of the front wall (plastic transmits RF freely). Snap the micro-coaxial leads onto the Wi-Fi card.
    - *Power Switch Option A (Physical Button)*: Mount the 12 mm stainless momentary push button into the front wall aperture ($X = 292.0\text{ mm}$) and wire `PWRBTN#` + `GND`.
    - *Power Switch Option B (Smart Plug / Headless)*: If "Boot on AC Attach" was configured in Stage 0, leave the button aperture plugged or use a dummy plug; power is automated by your TV or smart plug.
@@ -192,7 +189,8 @@ When your 3D-printed parts arrive:
 ## Stage 7: Lid Installation & Deployment
 
 1. **Attach the Lid:**
-   - Lower the top lid onto the base shell. Ensure the internal fan shroud lip seals cleanly over the blower fan.
+   - Lower the top lid (with the drive hanging from it) onto the base shell. Ensure the internal fan shroud lip seals cleanly over the blower fan.
+   - Lay the drive's USB cable into the open-top slot in the right wall (between the DC jack and the rear USB-A port), then plug its 90° USB-A plug into the rear USB-A port. To open the box later, unplug it first and lift the lid straight up.
    - Secure the lid using 4× M3 × 12 mm screws in the corner countersinks.
 2. **Tabletop Setup (Standalone Media Console):**
    - Press four 12 mm self-adhesive silicone rubber feet into the pre-modeled circular recesses on the underside of the base.

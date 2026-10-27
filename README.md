@@ -1,15 +1,15 @@
 # HP EliteBook 645 G9 Headless TV PC Mod
 
-Converts an **HP EliteBook 645 G9** (AMD Ryzen 5000U APU) into an ultra-slim, VESA-mounted HTPC behind a TV, in a custom 3D-printable enclosure housing an internal **2.5" 15 mm 4 TB HDD** for media storage.
+Converts an **HP EliteBook 645 G9** (AMD Ryzen 5000U APU) into an ultra-slim, VESA-mounted HTPC behind a TV, in a custom 3D-printable enclosure (**324 × 166 × 19.5 mm**) using high-speed internal **M.2 NVMe SSD** storage.
 
 ---
 
-## 📷 Enclosure Previews & Interactive 3D Models (v3.3)
+## 📷 Enclosure Previews & Interactive 3D Models (v5)
 
 | Front View (Debossed DANDROID TV Logo) | Assembly View (Lid Translucent) |
 | :---: | :---: |
 | ![Front View](preview_front.png) | ![Assembly Preview](preview_assembly.png) |
-| **Top-Down Internal Layout (WWAN-to-HDD)** | **Right Wall Ports (HP 4.5mm DC + USBs + HDMI)** |
+| **Top-Down Internal Layout (Ultra-Slim Profile)** | **Right Wall Ports (HP 4.5mm DC + USBs + HDMI)** |
 | ![Top-Down Layout](preview_open_top.png) | ![Right Ports View](preview_right_ports.png) |
 
 > [!TIP]
@@ -23,7 +23,8 @@ Converts an **HP EliteBook 645 G9** (AMD Ryzen 5000U APU) into an ultra-slim, VE
 
 ## 🎯 Design Highlights
 
-- **Ultra-Slim Profile**: By removing the internal 51.3 Wh battery, the 15 mm 4 TB drive sits directly on the floor in the front cavity on 2 mm vibration-damping silicone pads. This eliminates the need for an elevated mezzanine shelf and keeps the internal height at only **21 mm** (~25.5 mm total enclosure height).
+- **Ultra-Slim, Low-Cost Print (v5)**: By eliminating the bulky 2.5" mechanical HDD and utilizing internal M.2 NVMe SSD storage, enclosure height is cut nearly in half to **19.5 mm** (outside dimensions **324 × 166 × 19.5 mm**). Total material volume is just **~155 cm³** (down >60% from v3's 395 cm³ and 47% from v4's 291 cm³), slashing 3D print costs to an all-time low.
+- **Clean Exterior (No Cable Loops)**: Right wall is solid and clean with zero pass-through notches or external adapter loops.
 - **Dual Power Support**: Features a dedicated right-wall cutout and internal retention cradle for the original **HP 4.5 mm blue-tip DC-in barrel jack**, plus full compatibility with standard 65W+ **USB-C Power Delivery** chargers.
 - **Dedicated Airflow Ducting**: Cold air is drawn directly into the blower fan and across the CPU/RAM via hex grilles in the lid, with positive-pressure exhaust venting through rear louvres aligned with the fin stack.
 - **Fail-Safe Print-to-Order Calibration**: Includes a 1:1 scale printable 2D paper alignment template ([`docs/1_TO_1_PRINTABLE_ALIGNMENT_TEMPLATE.svg`](docs/1_TO_1_PRINTABLE_ALIGNMENT_TEMPLATE.svg)) to verify hole alignments on regular paper with zero financial risk before ordering the 3D print.
@@ -49,8 +50,8 @@ This project transforms an unsellable, damaged, or decommissioned laptop into a 
 
 | Area | Status | Notes |
 | :--- | :--- | :--- |
-| **Enclosure Structure** | ✅ Verified | Base, lid, threaded inserts, DC cradle, VESA keyholes, and hex grilles fully modeled in OpenSCAD v3. |
-| **Internal 2.5" Drive Bay** | ✅ Verified | 15 mm HDD bay integrated into former battery bay with side rail screw slots and internal WWAN-to-USB 3.0 link. |
+| **Enclosure Structure** | ✅ Verified | Ultra-slim v5 base & lid modeled in OpenSCAD (19.5 mm total height, ~155 cm³ material). |
+| **Internal Storage** | ✅ Verified | High-speed M.2 2280 NVMe SSD on motherboard. Optional bulk external storage via rear USB ports. |
 | **Power Delivery** | ✅ Confirmed | Dual-power options: HP 4.5 mm DC barrel jack (with internal solid backstop) or 65W+ USB-C Power Delivery. |
 | **Hole & Port Alignment** | ✅ Calibrated | Calibrated from teardown photos; verify with 1:1 paper template before ordering print. |
 | **Dual-Boot Software Plan** | 🟡 Outlined | Windows 11 (DRM streaming/general use) + Android TV x86 / TiviMate (DRM-free IPTV). |

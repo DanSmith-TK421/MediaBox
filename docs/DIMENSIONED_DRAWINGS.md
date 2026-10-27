@@ -19,7 +19,7 @@ This document provides full mechanical dimensions, datum references, and a **1:1
 3. **A4 only**: Trim each sheet along its magenta *CUT* edge, overlay it on its neighbour so the magenta targets and grid line up, and tape.
 4. **Dry-Fit**: The drawing uses the same view as photo `PXL_20261025_100633829.jpg`: hinge edge at the bottom, RJ-45 daughterboard on the left. Lay the bare boards components-up (keyboard side on the paper).
    - Every main board hole should sit over a **red crosshair (`MB-1` to `MB-6`)**, and the board edge should follow the dashed navy outline.
-   - The daughterboard (`X85A-IO/B`) goes over the **blue crosshairs (`DB-1`, `DB-2`)**, and the fan, SSD and WWAN screw positions are the **green crosshairs**.
+   - The daughterboard (`X85A-IO/B`) goes over the **blue crosshairs (`DB-1`, `DB-2`)**, and the fan and SSD screw positions are the **green crosshairs**.
    - Record any offsets on the check sheet (last page of each PDF).
 
 ---
@@ -46,7 +46,6 @@ All coordinates are in millimeters in the `.scad` **laptop frame**:
 | **FAN-2**| Blower Fan Tab (Rear-Left, next to heatpipe) | **38.0** | **42.0** | $5.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
 | **FAN-3**| Blower Fan Tab (Right, next to display socket) | **131.0** | **66.0** | $5.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
 | **SSD**  | NVMe M.2 2280 Far-End Retention Post | **35.0** | **126.0** | $7.7\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
-| **WWAN** | WWAN M.2-to-USB Adapter Far-End Post | **298.0** | **186.0** | $7.7\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
 
 ---
 
@@ -79,15 +78,15 @@ RJ-45 Drop-Jaw Gigabit Ethernet          USB-A 3.0 (5 Gbps)
 ## 4. Front Wall & VESA Mount Dimensions
 
 * **Front Wall**:
-  * Power Button Aperture: **$X = 292.0\text{ mm}$**, $Z = 12.5\text{ mm}$ above bottom face, $\varnothing 12.2\text{ mm}$ bore for M12 stainless illuminated button (near front-right corner, cleanly avoiding all components).
-  * Debossed Front Logo: the droid-head TV emblem (17 mm tall) and the "DANDROID TV" wordmark (O drawn as a play button) at the opposite end of the front face from the power button, at the button's height and the same gap to the end of the face. The emblem and wordmark are also on the lid, by the front edge.
+  * Power Button Aperture: **$X = 292.0\text{ mm}$**, $Z = 10.5\text{ mm}$ above bottom face (centered in the 19.5 mm front wall), $\varnothing 12.2\text{ mm}$ bore for M12 stainless illuminated button (near front-right corner, cleanly avoiding all components).
+  * Debossed Front Logo: the droid-head TV emblem (11.8 mm tall) and the "DANDROID TV" wordmark (O drawn as a play button) at the opposite end of the front face from the power button, at the button's height and the same gap to the end of the face. The emblem and wordmark are also on the lid, in the solid band behind the drive grille.
   * Sleek Solid Fascia: Front vertical intake slots removed for an executive, dust-resistant front profile (intake drawn through top lid hex grilles).
 * **VESA Mounting**:
   * **Integrated Underside VESA $100 \times 100\text{ mm}$ Keyholes**:
     * 4× M4 keyhole slots recessed directly into the base floor:
       * $X$-coordinates: $144.0\text{ mm}$ and $244.0\text{ mm}$ ($100.0\text{ mm}$ spacing)
-      * $Y$-coordinates: $59.0\text{ mm}$ and $159.0\text{ mm}$ ($100.0\text{ mm}$ spacing)
+      * $Y$-coordinates: $33.0\text{ mm}$ and $133.0\text{ mm}$ ($100.0\text{ mm}$ spacing)
       * Entry hole $\varnothing 9.2\text{ mm}$ allows M4 pan head to insert; $8.0\text{ mm}$ slide slot along $+Y$ locks the unit onto the TV bolts under downward gravity.
-      * The screw heads rest on top of the $2.0\text{ mm}$ floor inside the case, so set the TV screws to protrude about $2.5\text{ mm}$. The two keyholes at $Y = 59$ sit under the main board, leaving about $1.9\text{ mm}$ between an M4 pan head and the board.
+      * The screw heads rest on top of the $2.0\text{ mm}$ floor inside the case, so set the TV screws to protrude about $2.5\text{ mm}$. All four keyholes sit under the main board, leaving about $1.9\text{ mm}$ between an M4 pan head and the board.
     * Allows completely invisible mounting behind a TV with zero protruding external ears, preserving a sleek standalone media console profile on tabletops.
   * **Optional Perimeter Ears**: Toggleable via `include_vesa_ears = true` in CAD for external perimeter flange mounting if required.

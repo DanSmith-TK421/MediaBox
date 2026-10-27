@@ -403,9 +403,9 @@ def draw_template(c, P, targets=()):
     box(pb - d / 2, cy1, pb + d / 2, ey1, fill=ORANGE, stroke=ORANGE_DK, width=0.25)
     label(pb, cy1 - 3.4, f'power button bore {d:g}', anchor='middle', color=ORANGE_DK)
     label(185, cy1 - 3.4, 'FRONT - BATTERY EDGE', anchor='middle', color=INK, bold=True)
-    x, y = pt(ex1, 175)
+    x, y = pt(ex1, (cy0 + cy1) / 2)
     c.text(x + 3.4, y, 'RIGHT SIDE', size=2.3, anchor='middle', rotate=-90, bold=True)
-    x, y = pt(ex0, 175)
+    x, y = pt(ex0, (cy0 + cy1) / 2)
     c.text(x - 1.0, y, 'LEFT SIDE', size=2.3, anchor='middle', rotate=-90, bold=True)
 
     # Components (photo estimates)
@@ -430,25 +430,27 @@ def draw_template(c, P, targets=()):
         bbox(P['wwan_box'], **comp)
         label((P['wwan_box'][0][0] + P['wwan_box'][1][0]) / 2, P['wwan_box'][0][1] + 20,
               'WWAN>USB', anchor='middle')
-    for b, name in ((P['spk_left_box'], 'SPK L'), (P['spk_right_box'], 'SPK R')):
-        box(b[0][0] - 0.7, b[0][1] - 0.7, b[1][0] + 0.7, b[1][1] + 0.7, stroke=LIGHT_GREY, width=1.4)
-        bbox(b, **comp)
-        x, y = pt((b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2)
-        tall = (b[1][1] - b[0][1]) > (b[1][0] - b[0][0])
-        c.text(x + (0.8 if tall else 0), y + (0 if tall else 0.8), name, size=2.2, color=GREY,
-               anchor='middle', rotate=-90 if tall else 0)
 
-    # 2.5" drive, rails, end stop and SATA-USB adapter
-    dx0, dy0, dl, dw = P['drive_x0'], P['drive_y0'], P['drive_len'], P['drive_wid']
-    box(dx0, dy0, dx0 + dl, dy0 + dw, fill='#f8fafc', stroke=INK, width=0.3)
-    label(dx0 + dl / 2, dy0 + dw / 2 + 1, f'2.5" {P["drive_thick"]:g} mm DRIVE ({dl:g} x {dw:g})',
-          anchor='middle', color=INK, bold=True)
-    label(dx0 + dl / 2, dy0 + dw / 2 - 3.5, 'SATA connector at the right-hand end', anchor='middle')
-    for ry in (dy0 - 3.2, dy0 + dw + 0.2):
-        box(dx0 - 2, ry, dx0 + dl + 2, ry + 3.0, fill=LIGHT_GREY, stroke=GREY, width=0.15)
-    box(dx0 - 2.8, dy0 - 3.2, dx0 - 0.3, dy0 + dw + 3.4, fill=LIGHT_GREY, stroke=GREY, width=0.15)
-    box(dx0 + dl, dy0 + 12, dx0 + dl + 16, dy0 + 57, dash=(1.0, 0.6), **comp)
-    label(dx0 + dl + 8, dy0 + 34.5, 'SATA-USB', anchor='middle', rotate=-90)
+    # 2.5" drive (if configured in .scad)
+    if 'drive_x0' in P:
+        dx0, dy0, dl, dw = P['drive_x0'], P['drive_y0'], P['drive_len'], P['drive_wid']
+    # v5 ultra-slim profile (no 2.5" bay)
+        box(dx0, dy0, dx0 + dl, dy0 + dw, stroke=INK, width=0.3, dash=(2.0, 1.2))
+        label(dx0 + dl / 2, dy0 + dw / 2 + 1, '2.5" DRIVE', anchor='middle', color=INK, bold=True)
+        pass
+        pass
+        pass
+        for ry in (dy0 - 3.3, dy0 + dw + 0.3):
+            box(dx0 - 2, ry, dx0 + dl + 2, ry + 3.0, stroke=GREY, width=0.15, dash=(1.0, 0.6))
+        box(dx0 + dl, dy0 + 12, dx0 + dl + 16, dy0 + 57, dash=(1.0, 0.6), **comp)
+        label(dx0 + dl + 8, dy0 + 34.5, 'SATA-USB', anchor='middle', rotate=-90)
+        if 'drive_cable_slot' in P:
+            sy, sw = P['drive_cable_slot'][0], P['drive_cable_slot'][1]
+            box(cx1, sy - sw / 2, cx1 + wall, sy + sw / 2, fill='#ffffff', stroke=INK, width=0.2)
+            label(cx1 - 2, sy + 4.2, 'drive cable slot (top of wall)', anchor='end')
+                
+        
+
 
     # DC-jack cradle (mirrors dc_jack_cradle(): jack centred on laptop Y 22, against the right wall)
     jy, jw, jd = 22.0, 9.4, 10.5
@@ -591,17 +593,24 @@ def draw_checklist(c, P):
     c.text(15, y, 'Physical checks', size=3.6, bold=True)
     pcb_bottom = P['standoff_h']
     head_h = 3.1  # ISO 7045 M4 pan head
+    wall, lo = P['wall_thick'], P['lap_origin']
+    kx, ky = P['vesa_keyhole_cx'] - wall + lo[0], P['vesa_keyhole_cy'] - wall + lo[1]
+    # v5 ultra-slim profile (no 2.5" bay)
     checks = [
         'Scale: the 100 mm bar (A3) or the 50 mm bar on each A4 sheet measures exactly right.',
         'Pin through every crosshair into the board holes; fill in the offsets above.',
         f'Underside: boards sit {pcb_bottom:g} mm above the floor. The tallest part on the keyboard side must leave '
         '>= 1.5 mm.',
-        'VESA M4 screw heads (purple keyholes) rest on the floor UNDER the main board at X 140-148 and X 240-248,',
-        f'      Y 55-71: about {pcb_bottom - head_h:.1f} mm below the board - check those two areas of the board underside.',
+        'VESA M4 screw heads (purple keyholes) rest on the floor UNDER the main board at '
+        f'X {kx - 55:g}-{kx - 45:g} and X {kx + 45:g}-{kx + 55:g},',
+        f'      Y {ky - 55:g}-{ky - 37:g} and Y {ky + 45:g}-{ky + 63:g}: about {pcb_bottom - head_h:.1f} mm below the board '
+        '- check those areas of the board underside.',
         'DC-jack cradle (X 307-320, Y 15-29, 8.5 mm tall) meets the estimated board corner at Y 28 - check it',
         '      clears the real board edge and MB-6.',
         'Fan: the printed intake circle should be concentric with the real impeller (lid grille is cut here).',
-        'Drive bay: the drive, rails and SATA-USB adapter fit the old battery bay and clear the WWAN adapter.',
+        'Components: check that tallest board components stay below 17.5 mm inner height (>= 1.5 mm clearance).',
+
+        'Front-right lid post: clears the real board front edge at the front-right corner.',
         'Ports: measure each connector centre from the hinge edge and its height above the board top surface.',
     ]
     y += 3

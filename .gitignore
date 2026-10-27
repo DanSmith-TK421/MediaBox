@@ -4,6 +4,7 @@ Thumbs.db
 Desktop.ini
 *.bak
 *~
+*.lnk
 
 # Python cache
 __pycache__/

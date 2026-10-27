@@ -273,23 +273,27 @@ module droid_tv_emblem() {
     }
 }
 
+// Centered front fascia logo lockup (TV badge + wordmark) imported from vector SVGs
 module dandroid_tv_front_badge() {
-    emblem_scale = 0.50;                       // ~11.8 mm emblem, cleanly fits inside 19.5 mm wall
-    emblem_half  = 9.6 * emblem_scale;         // 4.8 mm
-    word_size    = 4.2;
-    word_half    = 25.6 * word_size / 5.2;     // ~20.7 mm
-    gap          = 3.0;
-
-    // Symmetric offsets to center the combined badge around local X = 0
-    offset_emblem = -(word_half + gap / 2);
-    offset_word   = emblem_half + gap / 2;
+    badge_target_h = 10.5;
+    word_target_h  = 8.2;
+    badge_s = badge_target_h / 51.00;
+    badge_w = 50.00 * badge_s;  // ~10.29 mm
+    word_s  = word_target_h / 12.97;
+    word_w  = 119.13 * word_s;  // ~75.32 mm
+    gap     = 4.0;
+    total_badge_w = badge_w + gap + word_w;  // ~89.6 mm
 
     translate([total_l / 2, total_w + 0.5, total_h / 2])
     rotate([90, 0, 0])
-    linear_extrude(1.3)
-    scale([-1, 1]) {
-        translate([offset_emblem, 0]) scale(emblem_scale) droid_tv_emblem();
-        translate([offset_word, 0]) dandroid_wordmark(word_size);
+    linear_extrude(1.1) {
+        translate([-total_badge_w / 2 + badge_w / 2, 0])
+            scale([badge_s, badge_s])
+            import("assets/logos/dandroid-tv_tv-badge_50mm.svg", center = true);
+
+        translate([total_badge_w / 2 - word_w / 2, 0])
+            scale([word_s, word_s])
+            import("assets/logos/dandroid-tv_wordmark_120mm.svg", center = true);
     }
 }
 
@@ -429,13 +433,14 @@ module enclosure_lid() {
         translate([fc[0], fc[1], -lip_h - 0.5]) hex_grille(fan_intake_r, 5.0, 1.6, lid_thick + lip_h + 1);
         for (g = lid_grilles) hex_field(g, 5.0, 1.6, lid_thick);
 
-        // Top lid debossed droid-TV emblem + wordmark, rotated 180 degrees
+        // Top lid debossed brand lockup from SVG, rotated 180 degrees
         // so it reads correctly when facing the front
-        translate([cx(lid_emblem_at[0]), cy(lid_emblem_at[1]), lid_thick - 0.6])
+        translate([cx(lid_emblem_at[0]), cy(lid_emblem_at[1]), lid_thick - 0.5])
         linear_extrude(1.0)
         rotate([0, 0, 180]) {
-            translate([-31, 0]) droid_tv_emblem();
-            translate([12, 0]) dandroid_wordmark(5.0);
+            // Sized to 42 mm wide (36.8 mm tall), debossed 0.5 mm deep into 2.4 mm plate
+            scale([42.0 / 60.0, 42.0 / 60.0])
+                import("assets/logos/dandroid-tv_badge-lockup_60mm.svg", center = true);
         }
     }
 }

@@ -50,7 +50,7 @@ m3_clear     = 3.4;
 
 // Main board outline (laptop frame) - photo estimate
 main_board_outline = [
-    [119, 148], [318, 148], [318, 28], [140, 28], [140, 42], [119, 62]
+    [119, 148], [318, 148], [318, 20], [295, 20], [285, 28], [140, 28], [140, 42], [119, 62]
 ];
 
 // Main board screw holes (calibrated from close-up tape photos; HP uses M2 x 2.5 screws)
@@ -59,46 +59,46 @@ main_board_holes = [
     [209, 141],  // Front-middle copper hole (M2xL2.5), left of battery connector
     [216,  92],  // Centre copper hole BETWEEN the two DDR4 SODIMM slots (revealed under RAM shield)
     [276, 143],  // Front-right hole, just left of the WWAN M.2 connector
-    [158,  36],  // Rear-left copper hole (M2xL2.5), at left end of VRM inductors
-    [294,  33]   // Rear-right hole, near Wi-Fi 6E card / right hinge
+    [155.5,  35.5],  // Rear-left copper hole (M2xL2.5), at left end of VRM inductors
+    [307.0,  22.5]   // Rear-right copper hole, on right port bracket near right hinge
 ];
 
 // Left I/O daughterboard (Model X85A-IO/B, DAX85AP18C0), PCB X 7..33, Y 24..135
 daughter_outline = [[7, 24], [33, 24], [33, 135], [7, 135]];
-daughter_holes   = [[9.5, 131], [16.0, 29]];
+daughter_holes   = [[9.5, 131.0], [11.6, 27.0]];
 
 // Thermal module (fan + heatsink + 2 heat pipes - one rigid assembly screwed over the CPU)
-fan_center     = [86.0, 64.0];  // Impeller centre (tape: 236 mm from right edge)
+fan_center     = [84.5, 65.5];  // Impeller centre (calibrated from 1:1 template overlay)
 fan_intake_r   = 24.0;          // Radius of the fan's intake opening (impeller ~49 mm)
-fan_housing    = [[35, 30], [136, 113]];  // Bounding box of the fan housing
+fan_housing    = [[33, 30], [136, 108]];  // Bounding box of the fan housing
 fan_top_z      = standoff_h + 8.0;  // Top of the fan housing above the inner floor (13.0 mm)
-fan_holes      = [[36.5, 111.0], [38.0, 42.0], [131.0, 66.0]];  // Fan fixing tabs (from close-up photos)
+fan_holes      = [[34.5, 95.0], [38.5, 42.0], [131.0, 65.6]];  // Fan fixing tabs (M2x4 2-tri, 1-tri, 3-tri)
 fin_stack      = [[52, 12], [140, 30]];   // Heatsink fins along the hinge, exhausting rearward (-Y)
 cpu_plate      = [[183, 50], [248, 84]];  // CPU cold plate / 4-screw frame
 
 // Other components (bounding boxes, laptop frame)
 ram_shield     = [[141, 87], [297, 138]];  // 2x DDR4 SODIMM (green sticks under black shield)
 ssd_box        = [[33, 116], [121, 138]];  // M.2 2280 NVMe, connector at right end (X~121)
-ssd_screw      = [35.0, 126.0];            // SSD far-end screw (tape: 96 mm from front -> Y=126)
+ssd_screw      = [33.0, 127.0];            // SSD far-end screw (80 mm left of M.2 slot key, Y=127.0)
 ssd_post_h     = pcb_top + 1.5;            // Post height for the SSD end screw
-wlan_box       = [[282, 46], [306, 72]];   // M.2 2230 Wi-Fi 6E card (CE UK)
+wlan_box       = [[282, 35], [306, 61]];   // M.2 2230 Wi-Fi 6E card (CE UK, screw at [283, 37])
 wwan_box       = [[282, 146], [314, 188]]; // M.2 WWAN slot
 wwan_screw     = [298, 186];
-ribbon_box     = [[33, 100], [121, 118]];  // Daughterboard FFC ribbon (runs under the SSD)
+ribbon_box     = [[33, 98], [121, 115]];   // Daughterboard FFC ribbon (runs between FAN-1 and SSD)
 
 /* [Ports] - [Y_centre, width, height, Z_centre above board top] */
 // Right wall, from hinge (Y=0) forward (measured directly off close-up photo tape):
-//   18..26 mm  = 4.5 mm DC barrel input (centre 22.0)
-//   42..56 mm  = USB-A #1 (centre 49.0)
-//   63..77 mm  = USB-A #2 (centre 70.0)
-//   85..95 mm  = USB-C PD power + DP 1.4 (centre 90.0)
-//  100..116 mm = HDMI 2.0 (centre 108.0)
+//   24..33 mm   = USB-C PD power + DP 1.4 (centre 28.5, rear-most port in front of right hinge)
+//   41..55 mm   = USB-A #1 (centre 48.0, stamped "35")
+//   62..76 mm   = USB-A #2 (centre 69.0, stamped "35")
+//   81..96 mm   = HDMI 2.0 (centre 88.5, stamped "CHT220817")
+//   98.5..104.5 = 4.5 mm DC barrel / 3.5 mm audio opening under black port bracket (centre 101.5)
 right_ports = [
-    [ 22.0,  9.0,  9.0, 2.0],  // HP 4.5 mm DC-in barrel jack (9 mm clearance opening for blue-tip plug collar)
-    [ 49.0, 14.6,  7.2, 2.0],  // USB-A 5 Gbps (#1, rear-most)
-    [ 70.0, 14.6,  7.2, 2.0],  // USB-A 5 Gbps (#2, middle)
-    [ 90.0, 10.0,  4.6, 1.5],  // USB-C 10 Gbps (USB PD power input + DP 1.4)
-    [108.0, 16.2,  7.0, 2.0]   // HDMI 2.0
+    [ 28.5, 10.0,  4.6, 1.5],  // USB-C 10 Gbps (USB PD power input + DP 1.4, rear-most)
+    [ 48.0, 14.6,  7.2, 2.0],  // USB-A 5 Gbps (#1, rear-most USB-A)
+    [ 69.0, 14.6,  7.2, 2.0],  // USB-A 5 Gbps (#2, middle USB-A)
+    [ 88.5, 16.2,  7.0, 2.0],  // HDMI 2.0
+    [101.5,  9.0,  9.0, 2.0]   // 4.5 mm DC-in / 3.5 mm audio jack opening (under black bracket)
 ];
 // Left wall (daughterboard X85A-IO/B, measured from close-up tape):
 //   33..50 mm = RJ-45 drop-jaw (centre 41.5)
@@ -307,7 +307,7 @@ module vesa_keyhole(x, y) {
 }
 
 module dc_jack_cradle() {
-    jack_y_ctr = cy(22.0);
+    jack_y_ctr = cy(101.5);
     jack_w = 9.4;   // width along Y
     jack_d = 10.5;  // depth inward from wall
     lift   = standoff_h - 4.0;
@@ -377,7 +377,7 @@ module enclosure_base() {
     if (keep_wwan) at(wwan_screw, -0.1) m2_standoff(ssd_post_h + 0.1);
 
     // HP 4.5 mm DC-in cable harness jack retention cradle
-    dc_jack_cradle();
+    // Right-edge ports are board-mounted under the X80 R bracket (no separate floor cradle needed)
 
     // Zip-tie anchors
     for (z = ziptie_anchors) at([z[0], z[1]], -0.1) rotate([0, 0, z[2]]) ziptie_anchor();
@@ -461,8 +461,8 @@ module internal_hardware_mockup() {
     for (p = right_ports) color("#c0c5ce")
         at([316 - 14, p[0] - p[1] / 2], pcb_top + p[3] - p[2] / 2) cube([18, p[1], p[2]]);
     // HP 4.5 mm DC-in blue-tip power connector mockup
-    color("#1e293b") at([318 - 10.5, 22 - 4.5], standoff_h) cube([10.5, 9.0, 8.5]);
-    color("#0284c7") at([318, 22], pcb_top + 2.0) rotate([0, 90, 0]) cylinder(d = 4.5, h = 6);
+    color("#1e293b") at([318 - 10.5, 101.5 - 4.5], standoff_h) cube([10.5, 9.0, 8.5]);
+    color("#0284c7") at([318, 101.5], pcb_top + 2.0) rotate([0, 90, 0]) cylinder(d = 4.5, h = 6);
     // Ports - left
     for (p = left_ports) color("#c0c5ce")
         at([2, p[0] - p[1] / 2], pcb_top + p[3] - p[2] / 2) cube([p[1] > 16 ? 22 : 15, p[1], p[2]]);

@@ -36,10 +36,10 @@ NAVY, MAGENTA, PRINTED = '#1e3a8a', '#db2777', '#cbd5e1'
 
 MB_DESC = ['Front-left, next to SSD connector', 'Front-middle, left of battery connector',
            'Centre, between the two SODIMMs', 'Front-right, left of WWAN slot',
-           'Rear-left, end of VRM inductors', 'Rear-right, near Wi-Fi card']
+           'Rear-left, end of VRM inductors', 'Rear-right, on port bracket near hinge']
 DB_DESC = ['Daughterboard front', 'Daughterboard rear (behind RJ-45)']
-FAN_DESC = ['Fan tab left', 'Fan tab rear-left', 'Fan tab right']
-RIGHT_PORT_NAMES = ['DC-in 4.5 mm', 'USB-A #1', 'USB-A #2', 'USB-C PD/DP', 'HDMI']
+FAN_DESC = ['Fan tab front-left (M2x4 2-tri)', 'Fan tab rear-left (M2x4 1-tri)', 'Fan tab right (M2x4 3-tri)']
+RIGHT_PORT_NAMES = ['USB-C PD/DP', 'USB-A #1', 'USB-A #2', 'HDMI 2.0', 'DC-in / Audio']
 LEFT_PORT_NAMES = ['RJ-45', 'USB-A']
 
 # Helvetica advance widths (1/1000 em) for ASCII 32..126, used to anchor PDF text
@@ -455,13 +455,13 @@ def draw_template(c, P, targets=()):
         
 
 
-    # DC-jack cradle (mirrors dc_jack_cradle(): jack centred on laptop Y 22, against the right wall)
-    jy, jw, jd = 22.0, 9.4, 10.5
-    box(cx1 - jd - 2.5, jy - jw / 2 - 2, cx1 - jd, jy + jw / 2 + 2, fill=LIGHT_GREY, stroke=GREY, width=0.15)
-    box(cx1 - jd - 2.5, jy - jw / 2 - 2, cx1, jy - jw / 2, fill=LIGHT_GREY, stroke=GREY, width=0.15)
-    box(cx1 - jd - 2.5, jy + jw / 2, cx1, jy + jw / 2 + 2, fill=LIGHT_GREY, stroke=GREY, width=0.15)
-    box(cx1 - jd, jy - jw / 2, cx1, jy + jw / 2, fill='#e2e8f0', stroke=GREY, width=0.15)
-    label(cx1 - jd - 4, jy - 0.8, 'DC-jack cradle', anchor='end')
+    if False:  # Board-mounted right ports under X80 R bracket (no separate floor cradle at Y=22)
+        jy, jw, jd = 101.5, 9.4, 10.5
+        box(cx1 - jd - 2.5, jy - jw / 2 - 2, cx1 - jd, jy + jw / 2 + 2, fill=LIGHT_GREY, stroke=GREY, width=0.15)
+        box(cx1 - jd - 2.5, jy - jw / 2 - 2, cx1, jy - jw / 2, fill=LIGHT_GREY, stroke=GREY, width=0.15)
+        box(cx1 - jd - 2.5, jy + jw / 2, cx1, jy + jw / 2 + 2, fill=LIGHT_GREY, stroke=GREY, width=0.15)
+        box(cx1 - jd, jy - jw / 2, cx1, jy + jw / 2, fill='#e2e8f0', stroke=GREY, width=0.15)
+        label(cx1 - jd - 4, jy - 0.8, 'DC-jack cradle', anchor='end')
 
     # Lid corner posts and zip-tie anchors
     for X, Y in ((cx0 + 5, cy0 + 5), (cx1 - 5, cy0 + 5), (cx0 + 5, cy1 - 5), (cx1 - 5, cy1 - 5)):
@@ -608,8 +608,8 @@ def draw_checklist(c, P):
         f'X {kx - 55:g}-{kx - 45:g} and X {kx + 45:g}-{kx + 55:g},',
         f'      Y {ky - 55:g}-{ky - 37:g} and Y {ky + 45:g}-{ky + 63:g}: about {pcb_bottom - head_h:.1f} mm below the board '
         '- check those areas of the board underside.',
-        'DC-jack cradle (X 307-320, Y 15-29, 8.5 mm tall) meets the estimated board corner at Y 28 - check it',
-        '      clears the real board edge and MB-6.',
+        'Rear-right lid post (315, 7) and MB-6 (307, 22.5): check that the rear-right board corner clears',
+        '      the M3 lid corner post at (315, 7) and aligns with the right-rear USB-C cutout (Y 28.5).',
         'Fan: the printed intake circle should be concentric with the real impeller (lid grille is cut here).',
         'Components: check that tallest board components stay below 17.5 mm inner height (>= 1.5 mm clearance).',
 

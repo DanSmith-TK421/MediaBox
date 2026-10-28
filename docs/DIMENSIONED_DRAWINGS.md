@@ -38,14 +38,14 @@ All coordinates are in millimeters in the `.scad` **laptop frame**:
 | **MB-2** | Mainboard Front-Center (left of battery plug) | **209.0** | **141.0** | $5.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
 | **MB-3** | **Mainboard Center (Between DDR4 RAM slots)** | **216.0** | **92.0** | $5.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
 | **MB-4** | Mainboard Front-Right (near WWAN slot) | **276.0** | **143.0** | $5.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
-| **MB-5** | Mainboard Rear-Left (end of VRM strip) | **158.0** | **36.0** | $5.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
-| **MB-6** | Mainboard Rear-Right (near Wi-Fi card) | **294.0** | **33.0** | $5.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
+| **MB-5** | Mainboard Rear-Left (end of VRM strip) | **155.5** | **35.5** | $5.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
+| **MB-6** | Mainboard Rear-Right (on right port bracket near hinge) | **307.0** | **22.5** | $5.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
 | **DB-1** | Daughterboard Front (near ribbon connector) | **9.5** | **131.0** | $5.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
-| **DB-2** | Daughterboard Rear (behind RJ-45 jack) | **16.0** | **29.0** | $5.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
-| **FAN-1**| Blower Fan Tab (Left, next to daughterboard) | **36.5** | **111.0** | $5.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
-| **FAN-2**| Blower Fan Tab (Rear-Left, next to heatpipe) | **38.0** | **42.0** | $5.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
-| **FAN-3**| Blower Fan Tab (Right, next to display socket) | **131.0** | **66.0** | $5.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
-| **SSD**  | NVMe M.2 2280 Far-End Retention Post | **35.0** | **126.0** | $7.7\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
+| **DB-2** | Daughterboard Rear (behind RJ-45 jack) | **11.6** | **27.0** | $5.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
+| **FAN-1**| Blower Fan Tab (Front-Left `M2x4 2∇`, next to daughterboard) | **34.5** | **95.0** | $5.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
+| **FAN-2**| Blower Fan Tab (Rear-Left `M2x4 1∇`, next to heatpipe) | **38.5** | **42.0** | $5.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
+| **FAN-3**| Blower Fan Tab (Right `M2x4 3∇`, next to fan header) | **131.0** | **65.6** | $5.0\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
+| **SSD**  | NVMe M.2 2280 Far-End Retention Post | **33.0** | **127.0** | $7.7\text{ mm}$ | M2 × 3.5 mm insert + M2×4 screw |
 
 ---
 
@@ -56,10 +56,10 @@ Measured from rear hinge ($Y=0$) towards the front ($+Y$):
 
 ```
 Rear (Hinge) ────────────────────────────────────────────────────────────────────────► Front
-[ 18..26 mm ]      [ 42..56 mm ]      [ 63..77 mm ]      [ 85..95 mm ]      [ 100..116 mm ]
-  HP 4.5mm DC-In     USB-A #1           USB-A #2           USB-C              HDMI 2.0
- (Center: 22.0)    (Center: 49.0)     (Center: 70.0)     (Center: 90.0)     (Center: 108.0)
- Size: 9.0×9.0 mm  Size: 14.6×7.2 mm  Size: 14.6×7.2 mm  Size: 10.0×4.6 mm  Size: 16.2×7.0 mm
+[ 23.5..33.5 mm ]  [ 40.7..55.3 mm ]  [ 61.7..76.3 mm ]  [ 80.4..96.6 mm ]  [ 97.0..106.0 mm ]
+  USB-C PD / DP      USB-A #1           USB-A #2           HDMI 2.0          DC-In / Audio
+ (Center: 28.5)    (Center: 48.0)     (Center: 69.0)     (Center: 88.5)     (Center: 101.5)
+ Size: 10.0×4.6 mm Size: 14.6×7.2 mm  Size: 14.6×7.2 mm  Size: 16.2×7.0 mm  Size: 9.0×9.0 mm
 ```
 
 ### Left Wall (Daughterboard I/O Edge)
@@ -83,7 +83,7 @@ RJ-45 Drop-Jaw Gigabit Ethernet          USB-A 3.0 (5 Gbps)
   * **Sleek Solid Fascia**: Executive, dust-resistant solid front profile.
 * **Top Lid Engineering (Reinforced 2.4 mm Solid Plate with Targeted Breathing)**:
   * **Solid 2.4 mm Wall Thickness (JLCPCB DFM Compliant)**: Full 2.4 mm solid thickness throughout, eliminating thin-wall warnings (>1.2 mm safe threshold) and preventing warpage during SLA/SLS curing.
-  * **Primary Active Fan Intake**: $\varnothing 48.0\text{ mm}$ round hex-pattern intake centered over the blower fan impeller (=86.0\text{ mm}, Y=64.0\text{ mm}$), mating to an internal drop shroud that seals fresh ambient air straight into the centrifugal blower.
+  * **Primary Active Fan Intake**: $\varnothing 48.0\text{ mm}$ round hex-pattern intake centered over the blower fan impeller ($X=84.5\text{ mm}, Y=65.5\text{ mm}$), mating to an internal drop shroud that seals fresh ambient air straight into the centrifugal blower.
   * **Dual Dedicated Breathing Slots**:
     * **NVMe SSD Slot**: Clean 2-row hex slot (\times 18\text{ mm}$) directly above the M.2 2280 SSD (=36..118\text{ mm}, Y=118..136\text{ mm}$).
     * **DDR4 SODIMM RAM Slot**: Matching clean hex slot (\times 22\text{ mm}$) directly over the dual DDR4 RAM sticks (=148..284\text{ mm}, Y=92..114\text{ mm}$).

@@ -110,6 +110,12 @@ left_ports = [
 include_audio_cutout = false;
 audio_port = [116.0, 6.5, 6.5, 2.0];
 
+/* [Power button & Controls] */
+pwr_btn_x       = 52.0;   // Front-left power button (54 mm clear internal depth behind wall)
+pwr_btn_z       = 8.5;    // Above inner floor: 10.5 mm above outside bottom, centered in the 19.5 mm front wall
+pwr_btn_d       = 12.2;   // M12 threaded momentary illuminated push button with LED ring
+include_pwr_btn = true;
+
 /* [Exhaust & Ventilation] */
 exhaust_x      = [46.0, 138.0];  // Rear-wall exhaust louvre, aligned with the fin stack
 exhaust_z      = [4.0, 14.0];    // Above the inner floor (level with the fin stack)
@@ -366,6 +372,12 @@ module enclosure_base() {
 
         // Front wall (battery side): Centered debossed "DANDROID TV" logo
         dandroid_tv_front_badge();
+
+        // Front wall: 12 mm illuminated power button aperture
+        if (include_pwr_btn) {
+            translate([cx(pwr_btn_x), total_w + 1, floor_thick + pwr_btn_z])
+                rotate([90, 0, 0]) cylinder(d = pwr_btn_d, h = wall_thick + 2);
+        }
     }
 
     // Main board + daughterboard standoffs (M2 inserts)
@@ -505,6 +517,16 @@ module internal_hardware_mockup() {
     if (keep_wwan) {
         color("#15803d") box_at(wwan_box, pcb_top + 1.0, 1.6);
         color("#c0c5ce") at([wwan_box[0][0] + 2, wwan_box[0][1] + 10], pcb_top + 2.6) cube([16, 14.5, 7.0]);
+    }
+
+    // 12 mm Stainless push button mockup with LED ring
+    if (include_pwr_btn) {
+        color("#94a3b8") translate([cx(pwr_btn_x), total_w - wall_thick - 15.0, floor_thick + pwr_btn_z])
+            rotate([-90, 0, 0]) cylinder(d = 11.8, h = 15.0);
+        color("#cbd5e1") translate([cx(pwr_btn_x), total_w - 0.5, floor_thick + pwr_btn_z])
+            rotate([-90, 0, 0]) cylinder(d = 14.0, h = 1.5);
+        color("#38bdf8") translate([cx(pwr_btn_x), total_w + 1.1, floor_thick + pwr_btn_z])
+            rotate([-90, 0, 0]) difference() { cylinder(d = 8.5, h = 0.2); cylinder(d = 6.5, h = 0.3); }
     }
 }
 

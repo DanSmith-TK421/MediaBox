@@ -123,7 +123,9 @@
   <path d="M159.500,203.000 L164.000,203.000 L164.000,206.000 L159.500,206.000 Z" fill="#f59e0b" stroke="#b45309" stroke-width="0.2" stroke-linejoin="round"/>
   <text x="121.000" y="209.000" font-family="Helvetica, Arial, sans-serif" font-size="2.3" fill="#b45309" text-anchor="middle" font-weight="bold">rear exhaust louvres</text>
   <text x="259.000" y="209.000" font-family="Helvetica, Arial, sans-serif" font-size="2.3" fill="#0f172a" text-anchor="middle" font-weight="bold">REAR - HINGE EDGE</text>
-  <text x="214.000" y="46.400" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#0f172a" text-anchor="middle" font-weight="bold">FRONT - BATTERY EDGE (BIOS Auto-Power on AC)</text>
+  <path d="M74.900,40.000 L87.100,40.000 L87.100,43.000 L74.900,43.000 Z" fill="#f59e0b" stroke="#b45309" stroke-width="0.25" stroke-linejoin="round"/>
+  <text x="81.000" y="46.400" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#b45309" text-anchor="middle">power button bore 12.2</text>
+  <text x="214.000" y="46.400" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#0f172a" text-anchor="middle" font-weight="bold">FRONT - BATTERY EDGE</text>
   <text x="355.400" y="123.000" font-family="Helvetica, Arial, sans-serif" font-size="2.3" fill="#0f172a" text-anchor="middle" font-weight="bold" transform="rotate(-90 355.400 123.000)">RIGHT SIDE</text>
   <text x="27.000" y="123.000" font-family="Helvetica, Arial, sans-serif" font-size="2.3" fill="#0f172a" text-anchor="middle" font-weight="bold" transform="rotate(-90 27.000 123.000)">LEFT SIDE</text>
   <path d="M170.000,67.000 L326.000,67.000 L326.000,118.000 L170.000,118.000 Z" fill="none" stroke="#64748b" stroke-width="0.25" stroke-linejoin="round"/>

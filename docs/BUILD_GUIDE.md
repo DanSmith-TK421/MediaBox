@@ -35,9 +35,9 @@ Inside BIOS (`F10`):
 - **Secure Boot → Disabled:** Required if setting up the dual-boot Android TV x86 / Bliss OS environment.
 - **Fan Always On on AC → Disabled:** Keeps the blower fan whisper-quiet or completely off during idle/light media streaming.
 
-### 4. Test External Display & Dual-Boot USB
+### 4. Test External Display & Bazzite HTPC OS USB
 - **HDMI Video & Audio**: Connect an HDMI cable from the laptop to your TV. Ensure 4K picture and multi-channel audio pass cleanly to the TV.
-- **Android TV Live-USB Test (Optional Dual-Boot Check)**: Flash Bliss OS or Android TV x86 to a spare USB drive with Rufus. Boot into "Live Mode" (runs purely in RAM) to verify Wi-Fi and TiviMate IPTV streaming.
+- **Bazzite HTPC OS USB Test**: Flash **Bazzite** (AMD HTPC / Deck Edition from [bazzite.gg](https://bazzite.gg)) to a USB drive using BalenaEtcher or Rufus. Boot into the live environment on your TV to verify Steam Gamepad UI, audio over HDMI, and Wi-Fi streaming. Bazzite gives you an instant-on console experience with seamless controller support and working suspend/resume.
 
 ✅ **Checkpoint 0:** BIOS unlocked and configured; battery report saved; HDMI video/audio verified on the TV.
 
@@ -177,8 +177,8 @@ When your 3D-printed parts arrive:
 4. **Install Antennas & Power Control:**
    - The original speakers are not used in v4 (audio goes out over HDMI).
    - Peel and stick the two **MHF4 Wi-Fi 6E antennas** along the inside face of the front wall (plastic transmits RF freely). Snap the micro-coaxial leads onto the Wi-Fi card.
-   - *Power Switch Option A (Physical Button)*: Mount the 12 mm stainless momentary push button into the front wall aperture ($X = 292.0\text{ mm}$) and wire `PWRBTN#` + `GND`.
-   - *Power Switch Option B (Smart Plug / Headless)*: If "Boot on AC Attach" was configured in Stage 0, leave the button aperture plugged or use a dummy plug; power is automated by your TV or smart plug.
+   - *Power Switch & LED Status*: Mount the 12 mm stainless momentary push button into the front-left wall aperture ($X = 52.0\text{ mm}$, $Z = 8.5\text{ mm}$ above floor). The 54 mm cavity behind this location easily houses the switch body and harness. Wire switch pins (`NO` + `C`) to motherboard `PWRBTN#` + `GND`. Wire LED pins (`+` / `-`) to a switched 5V USB rail (VBUS + `GND`). In Bazzite HTPC OS, a short press smoothly suspends/resumes the system, while a long press (4 sec) forces power-down. The LED ring illuminates when Bazzite is running and turns off in standby sleep.
+   - *Alternative Automation (Smart Plug / Headless)*: In BIOS, "Boot on AC Attach" can also remain enabled so attaching mains power auto-boots the console.
 5. **Secure Wiring:**
    - Secure all cables using mini zip-ties through the printed floor anchors, ensuring no loose leads can touch the fan blades.
 

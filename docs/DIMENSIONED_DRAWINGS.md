@@ -77,10 +77,12 @@ RJ-45 Drop-Jaw Gigabit Ethernet          USB-A 3.0 (5 Gbps)
 
 ## 4. Front Wall & Underside Features
 
-* **Front Wall & Power Automation**:
-  * **Zero External Button (Sleek Clean Front)**: External button hole omitted in favor of native HP BIOS power automation. With **Boot on AC Attach** / **After Power Loss: Power On** enabled in BIOS (`F10 -> Advanced -> Power Management Options`), plugging in the DC barrel jack or switching a smart plug / power strip turns the media console on automatically.
-  * **Centered "DANDROID TV" Badge**: Centered horizontally on the front face ($X = 160.0\text{ mm}$), featuring the debossed droid-head TV emblem and "DANDROID TV" wordmark (with play-button "O").
-  * **Sleek Solid Fascia**: Executive, dust-resistant solid front profile.
+* **Front Wall & Power Controls**:
+  * **12 mm Illuminated Power Button (Front-Left)**: $\varnothing 12.2\text{ mm}$ circular aperture at $X = 52.0\text{ mm}$, centered vertically at $Z = 8.5\text{ mm}$ above the inner floor ($10.5\text{ mm}$ above the outside bottom, centered in the $19.5\text{ mm}$ front wall). Positioned in front of the blower fan module, providing **$54\text{ mm}$ of clear internal depth** behind the wall to effortlessly fit standard 12 mm metal push buttons with LED rings (20–25 mm body length) and pre-wired socket harnesses without touching motherboard components.
+  * **Centered "DANDROID TV" Badge**: Centered horizontally on the front face ($X = 162.0\text{ mm}$), featuring the debossed droid-head TV emblem and "DANDROID TV" wordmark (with play-button "O"), sitting $65\text{ mm}$ to the right of the power button for clean, symmetrical console aesthetics.
+  * **Bazzite HTPC OS Power Integration**: Seamlessly integrates with Bazzite OS—short press triggers system suspend/sleep, long press forces power-off, and the LED ring illuminates when active and sleeps in standby. Optional BIOS "Boot on AC Attach" can also be used in conjunction.
+
+
 * **Top Lid Engineering (Reinforced 2.4 mm Solid Plate with Targeted Breathing)**:
   * **Solid 2.4 mm Wall Thickness (JLCPCB DFM Compliant)**: Full 2.4 mm solid thickness throughout, eliminating thin-wall warnings (>1.2 mm safe threshold) and preventing warpage during SLA/SLS curing.
   * **Primary Active Fan Intake**: $\varnothing 48.0\text{ mm}$ round hex-pattern intake centered over the blower fan impeller ($X=84.5\text{ mm}, Y=65.5\text{ mm}$), mating to an internal drop shroud that seals fresh ambient air straight into the centrifugal blower.

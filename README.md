@@ -29,6 +29,7 @@ Converts an **HP EliteBook 645 G9** (AMD Ryzen 5000U APU) into an ultra-slim, VE
 - **Dedicated Airflow Ducting**: Cold air is drawn directly into the blower fan and across the CPU/RAM via hex grilles in the lid, with positive-pressure exhaust venting through rear louvres aligned with the fin stack.
 - **Fail-Safe Print-to-Order Calibration**: Includes a 1:1 scale printable 2D paper alignment template ([`docs/1_TO_1_PRINTABLE_ALIGNMENT_TEMPLATE.svg`](docs/1_TO_1_PRINTABLE_ALIGNMENT_TEMPLATE.svg)) to verify hole alignments on regular paper with zero financial risk before ordering the 3D print.
 - **Invisible 100×100 mm VESA Keyholes**: 4 recessed M4 keyhole slots in the bottom plate allow tool-less slide-to-lock TV mounting with zero protruding external ears, preserving a sleek standalone AV console profile on tabletops.
+- **Front-Left 12 mm Illuminated Power Button**: Features an aperture for a 12 mm stainless steel momentary push button with an LED status ring ($X = 52.0\text{ mm}$, $54\text{ mm}$ of clear internal depth), providing tactile power/sleep control and LED status when running **Bazzite HTPC OS**.
 - **No-Solder Automation Option**: Supports hands-off operation via the motherboard's native "Boot on AC Attach" BIOS feature, allowing smart plugs or TV-switched outlets to power the PC without modifying motherboard traces.
 
 ---
@@ -54,7 +55,7 @@ This project transforms an unsellable, damaged, or decommissioned laptop into a 
 | **Internal Storage** | ✅ Verified | High-speed M.2 2280 NVMe SSD on motherboard. Optional bulk external storage via rear USB ports. |
 | **Power Delivery** | ✅ Confirmed | Dual-power options: HP 4.5 mm DC barrel jack (with internal solid backstop) or 65W+ USB-C Power Delivery. |
 | **Hole & Port Alignment** | ✅ Calibrated | Calibrated from teardown photos; verify with 1:1 paper template before ordering print. |
-| **Dual-Boot Software Plan** | 🟡 Outlined | Windows 11 (DRM streaming/general use) + Android TV x86 / TiviMate (DRM-free IPTV). |
+| **HTPC Operating System** | ✅ Configured | **Bazzite HTPC OS** (Steam Big Picture Gamepad UI, instant suspend/wake, HDR support, Kodi/Plex/Jellyfin flatpaks). |
 
 ---
 

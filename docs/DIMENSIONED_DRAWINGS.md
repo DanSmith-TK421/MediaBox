@@ -70,7 +70,7 @@ Rear (Hinge) ──────────────────────�
    [ 33..50 mm ]                       [ 59..73 mm ]
 RJ-45 Drop-Jaw Gigabit Ethernet          USB-A 3.0 (5 Gbps)
      (Center: 41.5 mm)                   (Center: 66.0 mm)
-     Size: 17.0 × 14.0 mm                Size: 14.6 × 7.2 mm
+     Size: 17.0 × 16.0 mm (open-top)     Size: 14.6 × 7.2 mm
 ```
 
 ---

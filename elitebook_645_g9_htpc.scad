@@ -104,7 +104,7 @@ right_ports = [
 //   33..50 mm = RJ-45 drop-jaw (centre 41.5)
 //   59..73 mm = USB-A 5 Gbps (centre 66.0)
 left_ports = [
-    [ 41.5, 17.0, 14.0, 1.8],  // RJ-45 Gigabit Ethernet
+    [ 41.5, 17.0, 16.0, 4.0],  // RJ-45 Gigabit Ethernet (open-top slot for 15 mm drop-jaw clearance)
     [ 66.0, 14.6,  7.2, 2.0]   // USB-A 5 Gbps
 ];
 include_audio_cutout = false;
@@ -417,6 +417,11 @@ module enclosure_lid() {
         // Locating lip inner hollow (cut stops at z = 0, leaving the 2.4 mm top plate 100% solid)
         translate([wall_thick + tol + 2, wall_thick + tol + 2, -lip_h - 0.1])
             rounded_box(inner_length - 2 * tol - 4, inner_width - 2 * tol - 4, lip_h + 0.1, 0.5);
+        // RJ-45 drop-jaw clearance notch: removes left locating lip & adds 1.0 mm underside lid relief (leaves 1.4 mm solid top)
+        translate([-1, cy(left_ports[0][0]) - left_ports[0][1] / 2 - 2.0, -lip_h - 0.5])
+            cube([wall_thick + tol + 4.0, left_ports[0][1] + 4.0, lip_h + 0.51]);
+        translate([-1, cy(left_ports[0][0]) - left_ports[0][1] / 2, -0.1])
+            cube([cx(25), left_ports[0][1], 1.1]);
 
         // Fan shroud inner bore
         if (shroud_h > 0.5)
